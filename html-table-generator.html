@@ -1,0 +1,95 @@
+<style>.ht{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.ht *{box-sizing:border-box}.ht-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.ht-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.ht label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.ht textarea,.ht input,.ht select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.ht textarea{min-height:120px;resize:vertical;line-height:1.6}.ht-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ht-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ht button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.ht button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.ht-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.ht-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.ht-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.ht-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.ht-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.ht-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.ht-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.ht-art h2{font-size:1.4rem;margin:28px 0 14px}.ht-art h3{font-size:1.1rem;margin:22px 0 8px}.ht-art p,.ht-art li{color:var(--text-secondary,#d6d2c6)}.ht-art a{color:#fb923c}.ht-prev{overflow:auto;max-height:480px;margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px}.ht-prev table{border-collapse:collapse;width:100%;font-size:14px}.ht-prev th,.ht-prev td{border:1px solid rgba(255,255,255,.2);padding:8px 10px;text-align:left;white-space:nowrap}.ht-prev th{background:rgba(249,115,22,.18);position:sticky;top:0;cursor:pointer;min-height:44px}.ht-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.ht-check input{width:22px;height:22px;min-height:22px;flex:0 0 auto}@media(max-width:640px){.ht-card{padding:16px}.ht-row,.ht-grid{grid-template-columns:1fr}.ht button{flex:1 1 42%}}</style><div class="ht"><div class="ht-card">
+<div class="ht-sub">Paste CSV or TSV data, or generate a blank grid, then copy clean HTML table code with a live preview. Choose a header row, caption, alignment and styling. Everything runs in your browser and nothing is uploaded.</div>
+<label for="ht-input">Table data, first row is the header</label><textarea id="ht-input" placeholder="Name, Price, Stock">Name, Price, Stock
+Keyboard, 49, 120
+Mouse, 25, 340</textarea>
+<div class="ht-row"><div><label for="ht-rows">Blank grid rows</label><input id="ht-rows" type="number" min="1" max="50" value="3"></div>
+<div><label for="ht-cols">Blank grid columns</label><input id="ht-cols" type="number" min="1" max="12" value="3"></div></div>
+<div class="ht-row"><div><label for="ht-caption">Caption, optional</label><input id="ht-caption" type="text" placeholder="Pricing plans"></div>
+<div><label for="ht-align">Cell alignment</label><select id="ht-align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div></div>
+<label for="ht-style">Styling</label><select id="ht-style"><option value="none">No styling, plain semantic HTML</option><option value="classes">CSS classes, Bootstrap style names</option><option value="inline">Inline styles, works anywhere</option></select>
+<div class="ht-row"><label class="ht-check"><input id="ht-header" type="checkbox" checked> First row is header</label>
+<label class="ht-check"><input id="ht-bordered" type="checkbox" checked> Borders</label></div>
+<label class="ht-check"><input id="ht-striped" type="checkbox"> Striped rows</label>
+<div class="ht-btns"><button id="ht-copy" type="button">Copy HTML</button><button id="ht-download" type="button" class="sec">Download .html</button><button id="ht-grid" type="button" class="sec">Generate blank grid</button><button id="ht-sample" type="button" class="sec">Sample</button><button id="ht-clear" type="button" class="sec">Clear</button></div>
+<div class="ht-prev" id="ht-preview"></div>
+<label for="ht-output">HTML code</label><textarea id="ht-output" readonly placeholder="Your HTML table code appears here"></textarea>
+<div class="ht-msg" id="ht-msg" role="status"></div>
+</div></div><script>(function(){
+function detectDelimiter(text){var line=String(text||"").split(/\r?\n/)[0]||"";
+var cands=[",",";","\t","|"];var best=",",bestN=-1;
+cands.forEach(function(d){var n=line.split(d).length-1;if(n>bestN){bestN=n;best=d;}});return best;}
+function parseData(text,delim){var s=String(text||"");if(s.charCodeAt(0)===0xFEFF)s=s.slice(1);
+if(!delim||delim==="auto")delim=detectDelimiter(s);
+var rows=[],row=[],field="",inQ=false,i=0;
+function endField(){row.push(field.trim());field="";}
+function endRow(){endField();rows.push(row);row=[];}
+while(i<s.length){var c=s[i];
+if(inQ){if(c==='"'){if(s[i+1]==='"'){field+='"';i+=2;}else{inQ=false;i++;}}else{field+=c;i++;}}
+else if(c==='"'&&field.trim()===""){inQ=true;field="";i++;}
+else if(c===delim){endField();i++;}
+else if(c==="\r"){if(s[i+1]==="\n")i++;endRow();i++;}
+else if(c==="\n"){endRow();i++;}
+else{field+=c;i++;}}
+if(field!==""||row.length)endRow();
+rows=rows.filter(function(r){return r.some(function(c){return c!=="";});});
+var width=0;rows.forEach(function(r){width=Math.max(width,r.length);});
+rows.forEach(function(r){while(r.length<width)r.push("");});
+return rows;}
+function escapeHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function generateHtmlTable(rows,opts){opts=opts||{};
+var header=opts.header!==false,caption=opts.caption||"",mode=opts.styleMode||"none";
+var align=opts.alignment||"left",striped=!!opts.striped,bordered=!!opts.bordered;
+if(!rows||!rows.length)return "";
+var tableAttr="",cellStyle="";
+if(mode==="classes"){var cls=["table"];if(bordered)cls.push("table-bordered");if(striped)cls.push("table-striped");
+tableAttr=' class="'+cls.join(" ")+'"';}
+if(mode==="inline"){tableAttr=' style="border-collapse:collapse;width:100%"';}
+function cell(tag,val,stripeRow){var attrs="";
+if(mode==="inline"){var st="padding:8px 12px;text-align:"+align;
+if(bordered)st+=";border:1px solid #ccc";
+if(stripeRow)st+=";background:#f5f5f5";
+attrs=' style="'+st+'"';}
+else if(align!=="left"){attrs=' style="text-align:'+align+'"';}
+return "<"+tag+attrs+">"+escapeHtml(val)+"</"+tag+">";}
+var lines=[];
+lines.push("<table"+tableAttr+">");
+if(caption)lines.push("  <caption>"+escapeHtml(caption)+"</caption>");
+var bodyRows=rows;
+if(header){lines.push("  <thead>");
+lines.push("    <tr>"+rows[0].map(function(c){return cell("th",c,false);}).join("")+"</tr>");
+lines.push("  </thead>");bodyRows=rows.slice(1);}
+lines.push("  <tbody>");
+bodyRows.forEach(function(r,i){var stripe=mode==="inline"&&striped&&i%2===1;
+lines.push("    <tr>"+r.map(function(c){return cell("td",c,stripe);}).join("")+"</tr>");});
+lines.push("  </tbody>");
+lines.push("</table>");
+return lines.join("\n");}
+function blankGrid(r,c){var rows=[];for(var i=0;i<r;i++){var row=[];
+for(var j=0;j<c;j++)row.push(i===0?("Column "+(j+1)):("Row "+i+" Col "+(j+1)));rows.push(row);}return rows;}
+window.__toolboxHtmlTable={parseData:parseData,detectDelimiter:detectDelimiter,escapeHtml:escapeHtml,generateHtmlTable:generateHtmlTable,blankGrid:blankGrid};
+var input=document.getElementById("ht-input"),output=document.getElementById("ht-output"),prev=document.getElementById("ht-preview"),msg=document.getElementById("ht-msg");
+var captionEl=document.getElementById("ht-caption"),styleSel=document.getElementById("ht-style"),alignSel=document.getElementById("ht-align");
+var headerEl=document.getElementById("ht-header"),borderedEl=document.getElementById("ht-bordered"),stripedEl=document.getElementById("ht-striped");
+function opts(){return{header:!!headerEl.checked,caption:captionEl.value.trim(),styleMode:styleSel.value||"none",
+alignment:alignSel.value||"left",bordered:!!borderedEl.checked,striped:!!stripedEl.checked};}
+function render(){var rows=parseData(input.value,"auto");
+var html=generateHtmlTable(rows,opts());output.value=html;prev.innerHTML=html;
+msg.textContent=rows.length?(rows.length+" rows, "+rows[0].length+" columns. Preview above, clean HTML code below. Cell text is escaped for you."):"Paste CSV or TSV data above, or generate a blank grid.";}
+[input,captionEl].forEach(function(el){el.addEventListener("input",render);});
+[styleSel,alignSel,headerEl,borderedEl,stripedEl].forEach(function(el){el.addEventListener("change",render);});
+document.getElementById("ht-grid").addEventListener("click",function(e){e.currentTarget.blur();
+var r=Math.min(50,Math.max(1,parseInt(document.getElementById("ht-rows").value,10)||3));
+var c=Math.min(12,Math.max(1,parseInt(document.getElementById("ht-cols").value,10)||3));
+input.value=blankGrid(r+1,c).map(function(row){return row.join(", ");}).join("\n");render();});
+document.getElementById("ht-copy").addEventListener("click",function(e){e.currentTarget.blur();if(!output.value){msg.textContent="Nothing to copy yet.";return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(function(){msg.textContent="HTML copied. Paste it into your page.";},function(){msg.textContent="Copy failed. Select the code and copy it manually.";});}
+else{output.select();msg.textContent="Code selected. Copy it with your keyboard.";}});
+document.getElementById("ht-download").addEventListener("click",function(e){e.currentTarget.blur();if(!output.value){msg.textContent="Nothing to download yet.";return;}
+var blob=new Blob([output.value],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="table.html";a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},500);});
+document.getElementById("ht-sample").addEventListener("click",function(e){e.currentTarget.blur();
+input.value="Plan, Price, Storage\nFree, 0, 1 GB\nPro, 499, 100 GB\nTeam, 1499, 1 TB";captionEl.value="Pricing plans";render();});
+document.getElementById("ht-clear").addEventListener("click",function(e){e.currentTarget.blur();input.value="";captionEl.value="";render();});
+render();
+})();</script><div class="ht-art"><h2>How to use the HTML table generator</h2><p>Paste your data into the top box. Copying cells from Excel, Google Sheets or LibreOffice works because spreadsheet copies arrive tab separated, and plain CSV with commas or semicolons works too. The first row becomes the header inside a thead section, which screen readers and search engines use to understand the table. Add a caption if the table needs a title, pick an alignment, and choose styling. Plain mode gives clean semantic HTML with no classes or styles, ready for your own stylesheet. Classes mode adds Bootstrap style class names. Inline mode puts the styles on the elements themselves, so the table looks right even in an email or a page you do not control. Check the preview, then copy the code or download it.</p><h2>How the generated code is built</h2><p>The output is a standard table element with an optional caption, a thead for the header row, and a tbody for the data rows. Header cells use th tags and data cells use td tags, which is the accessible, correct structure. Every cell value is escaped before it goes into the code, so a value containing an angle bracket, an ampersand or a quote shows as text instead of breaking your page or injecting markup. Quoted CSV fields are understood, so a value with a comma inside quotes stays in one cell. Short rows are padded with empty cells so the grid stays rectangular. The blank grid button fills the box with placeholder rows and columns you can edit, which suits building a table from scratch without a spreadsheet.</p><h2>Common use cases</h2><ul><li><strong>Pricing and feature tables.</strong> Turn a spreadsheet of plans into paste ready HTML for a landing page.</li><li><strong>Blog and docs tables.</strong> Publish comparison or specification data with a proper header and caption.</li><li><strong>Email tables.</strong> Inline style mode survives email clients that strip external stylesheets.</li><li><strong>Quick prototypes.</strong> Generate a blank grid, edit the placeholders, and drop real structure into a mockup in seconds.</li></ul><h2>Honest limits</h2><p>This generator builds simple rectangular tables. There are no merged cells, row spans, column spans, nested tables or sortable columns in the output, and cells hold plain text only, not links or images. If you need those, edit the copied code by hand or use a table library. Wide tables will still scroll sideways on phones wherever you publish them, so keep column counts modest or add your own responsive wrapper. Classes mode only names the classes. Your page still needs CSS that styles them, such as Bootstrap, or the table renders plain. Nothing is uploaded. Parsing, preview and code generation all happen in your browser on your device.</p><h2>FAQ</h2><h3>Can I paste from Excel or Google Sheets?</h3><p>Yes. Copied spreadsheet cells arrive tab separated and are detected automatically. CSV and semicolon separated data work as well.</p><h3>What is the difference between classes and inline styles?</h3><p>Classes mode adds class names your stylesheet must define. Inline mode writes styles directly on each element, so it works standalone, including in email.</p><h3>What happens to special characters in my data?</h3><p>They are escaped. An ampersand becomes an entity, angle brackets become text, and quotes are made safe, so your data cannot break the page.</p><h3>Is anything uploaded?</h3><p>No. The table is built in your browser and your data stays on your device.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/markdown-to-html-and-html-to-markdown.html">Markdown to HTML Converter</a></li><li><a href="https://tools.sreecharan.in/2026/05/html-entity-encoder-and-decoder-online.html">HTML Entity Encoder and Decoder</a></li><li><a href="https://tools.sreecharan.in/2026/05/css-grid-generator-visual-layout.html">CSS Grid Generator</a></li><li><a href="https://tools.sreecharan.in/2026/05/spreadsheet-excel-formulas-charts-xlsx.html">Spreadsheet</a></li></ul></div>
