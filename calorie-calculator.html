@@ -1,0 +1,53 @@
+<style>.cc{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.cc *{box-sizing:border-box}.cc-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.cc-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cc label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.cc input,.cc select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.cc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cc button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.cc button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.cc-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.cc-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.cc-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.cc-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.cc-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.cc-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.cc-art h2{font-size:1.4rem;margin:28px 0 14px}.cc-art h3{font-size:1.1rem;margin:22px 0 8px}.cc-art p,.cc-art li{color:var(--text-secondary,#d6d2c6)}.cc-art a{color:#fb923c}.cc-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.cc-check input{width:22px;height:22px;min-height:22px;flex:0 0 auto}@media(max-width:640px){.cc-card{padding:16px}.cc-row,.cc-grid{grid-template-columns:1fr}.cc button{flex:1 1 42%}}</style><div class="cc"><div class="cc-card">
+<div class="cc-sub">Estimate your BMR and daily calorie needs (TDEE) with the Mifflin-St Jeor formula, plus targets to lose, maintain or gain weight. Everything runs in your browser.</div>
+<div class="cc-row"><div><label for="cc-sex">Sex (used by the formula)</label><select id="cc-sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+<div><label for="cc-age">Age (years)</label><input id="cc-age" type="number" step="1" min="1" value="30"></div></div>
+<div class="cc-row"><div><label for="cc-weight">Weight (kg)</label><input id="cc-weight" type="number" step="any" min="0" value="80"></div>
+<div><label for="cc-height">Height (cm)</label><input id="cc-height" type="number" step="any" min="0" value="180"></div></div>
+<label for="cc-activity">Activity level</label>
+<select id="cc-activity">
+<option value="1.2">Sedentary: desk job, little or no exercise (x1.2)</option>
+<option value="1.375">Light: exercise 1 to 3 days a week (x1.375)</option>
+<option value="1.55" selected>Moderate: exercise 3 to 5 days a week (x1.55)</option>
+<option value="1.725">Active: hard exercise 6 to 7 days a week (x1.725)</option>
+<option value="1.9">Very active: physical job plus hard training (x1.9)</option>
+</select>
+<div class="cc-grid" id="cc-grid"></div>
+<div class="cc-msg" id="cc-msg" role="status"></div>
+<div class="cc-warn">This is an estimate, not medical advice. The formula can be off by about 10 percent for any one person. If you have a medical condition, are pregnant, or have a history of disordered eating, talk to a doctor or dietitian before changing how much you eat.</div>
+</div></div><script>(function(){
+var ACTIVITY={sedentary:1.2,light:1.375,moderate:1.55,active:1.725,veryActive:1.9};
+function bmr(opts){opts=opts||{};
+var weight=parseFloat(opts.weightKg)||0,height=parseFloat(opts.heightCm)||0,age=parseFloat(opts.age)||0;
+var base=10*weight+6.25*height-5*age;
+return opts.sex==="female"?base-161:base+5;}
+function calculate(opts){opts=opts||{};
+var b=bmr(opts);
+var multiplier=parseFloat(opts.activityMultiplier);
+if(!isFinite(multiplier)||multiplier<=0)multiplier=1.55;
+var tdee=b*multiplier;
+return{bmr:b,multiplier:multiplier,tdee:tdee,
+loseHalfKg:tdee-550,maintain:tdee,gainSlow:tdee+275,gainFast:tdee+550};}
+function fmt(n){if(!isFinite(n))return "-";return String(Math.round(n));}
+window.__toolboxCalorie={bmr:bmr,calculate:calculate,ACTIVITY:ACTIVITY};
+var sexEl=document.getElementById("cc-sex"),ageEl=document.getElementById("cc-age"),
+weightEl=document.getElementById("cc-weight"),heightEl=document.getElementById("cc-height"),
+activityEl=document.getElementById("cc-activity");
+var grid=document.getElementById("cc-grid"),msg=document.getElementById("cc-msg");
+function card(k,v){return '<div class="cc-item"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+function render(){var r=calculate({sex:sexEl.value,age:ageEl.value,weightKg:weightEl.value,
+heightCm:heightEl.value,activityMultiplier:activityEl.value});
+grid.innerHTML=card("BMR (resting calories)",fmt(r.bmr)+" kcal/day")+
+card("TDEE (daily calories to maintain)",fmt(r.tdee)+" kcal/day")+
+card("Lose about 0.5 kg per week",fmt(r.loseHalfKg)+" kcal/day")+
+card("Maintain weight",fmt(r.maintain)+" kcal/day")+
+card("Gain slowly (about 0.25 kg/week)",fmt(r.gainSlow)+" kcal/day")+
+card("Gain faster (about 0.5 kg/week)",fmt(r.gainFast)+" kcal/day");
+msg.textContent="Your estimated BMR is "+fmt(r.bmr)+" kcal per day. With an activity multiplier of "+
+r.multiplier+", your estimated daily burn (TDEE) is "+fmt(r.tdee)+" kcal. Eating about 550 kcal below "+
+"that targets roughly 0.5 kg of loss per week. Treat every number here as a starting estimate, then "+
+"adjust based on your real weight trend over two to three weeks.";}
+[ageEl,weightEl,heightEl].forEach(function(el){el.addEventListener("input",render);});
+sexEl.addEventListener("change",render);activityEl.addEventListener("change",render);
+render();
+})();</script><div class="cc-art"><h2>How to use the calorie calculator</h2><p>Enter your sex, age, weight in kilograms and height in centimetres. Then pick the activity level that honestly matches your week, not your best week. The calculator first works out your BMR, which is the calories your body burns at complete rest just staying alive. It then multiplies BMR by your activity level to estimate your TDEE, the total calories you burn in a normal day. Eating at your TDEE should roughly maintain your weight. Eating about 550 calories below it targets roughly half a kilogram of loss per week, because a kilogram of body fat stores roughly 7,700 calories. Eating 275 or 550 calories above targets slow or faster gain.</p><h2>The Mifflin-St Jeor formula</h2><p>This calculator uses the Mifflin-St Jeor equation, published in 1990 and still one of the most accurate simple formulas for most adults. For men it is 10 times weight in kg, plus 6.25 times height in cm, minus 5 times age, plus 5. For women the same sum ends with minus 161 instead of plus 5. A 30 year old man at 80 kg and 180 cm gives 800 plus 1,125 minus 150 plus 5, which is a BMR of 1,780 calories per day. At a moderate activity multiplier of 1.55, his TDEE is about 2,759 calories. The activity multipliers run from 1.2 for sedentary desk work up to 1.9 for a physical job combined with hard daily training. Most people overestimate their activity level, so when in doubt, pick the lower option and adjust later.</p><h2>Common use cases</h2><ul><li><strong>Starting a weight loss plan.</strong> Get a sane first calorie target instead of copying a random number from social media.</li><li><strong>Muscle gain.</strong> Add a small surplus of about 275 calories to gain slowly with less fat.</li><li><strong>Checking a diet app.</strong> Compare the target your app gave you against an independent estimate.</li><li><strong>Maintenance after a diet.</strong> Find the intake that should hold your new weight steady.</li></ul><h2>Honest limits</h2><p>Every number here is an estimate. Studies of the Mifflin-St Jeor formula find errors of about 10 percent for many individuals, and the activity multiplier adds more uncertainty on top. Muscle mass, genetics, medication, thyroid health, sleep and plain daily movement all shift your real burn in ways a formula cannot see. The 550 calorie deficit maths also assumes weight change is pure fat at a steady rate, which real bodies do not follow: water weight swings, adaptation and adherence all bend the line. This tool is not medical advice. If you have diabetes, thyroid issues, kidney or heart conditions, are pregnant or breastfeeding, or have any history of disordered eating, speak to a doctor or a registered dietitian before following a calorie target. If tracking calories makes you anxious or obsessive, stop tracking and get support. Nothing you enter is uploaded. The maths runs in your browser.</p><h2>FAQ</h2><h3>What is the difference between BMR and TDEE?</h3><p>BMR is what you burn at complete rest. TDEE is BMR multiplied by your activity level, so it estimates your full daily burn including movement and exercise.</p><h3>How accurate is this calorie calculator?</h3><p>It is a good starting estimate, usually within about 10 percent. Your real maintenance calories are best found by tracking intake and weight for two to three weeks.</p><h3>How fast should I lose weight?</h3><p>About 0.5 kg per week, from a deficit near 550 calories a day, is a common sustainable pace for many adults. Faster is not automatically better.</p><h3>Why does the formula ask for sex?</h3><p>The Mifflin-St Jeor equation uses a different constant for men and women because average body composition differs. It is a formula input, nothing more.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/12/bmi-calculator-body-mass-index-healthy.html">BMI Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/12/age-calculator-exact-age-in-years.html">Age Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/05/habit-tracker-build-daily-streaks-track.html">Habit Tracker</a></li><li><a href="https://tools.sreecharan.in/2026/12/percentage-calculator-percent-of.html">Percentage Calculator</a></li></ul></div>
