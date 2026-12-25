@@ -1,0 +1,62 @@
+<style>.cc{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.cc *{box-sizing:border-box}.cc-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.cc-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cc label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.cc textarea,.cc input,.cc select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.cc textarea{min-height:110px;resize:vertical;line-height:1.6}.cc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cc button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.cc button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.cc-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.cc-out{margin-top:16px;border:1px solid rgba(249,115,22,.5);border-radius:12px;padding:16px;font-size:18px;font-weight:700;line-height:1.6;word-break:break-word;white-space:pre-wrap}.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.cc-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.cc-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.cc-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.cc-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.cc-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.cc-art h2{font-size:1.4rem;margin:28px 0 14px}.cc-art h3{font-size:1.1rem;margin:22px 0 8px}.cc-art p,.cc-art li{color:var(--text-secondary,#d6d2c6)}.cc-art a{color:#fb923c}@media(max-width:640px){.cc-card{padding:16px}.cc-row,.cc-grid{grid-template-columns:1fr}.cc button{flex:1 1 42%}.cc-out{font-size:16px}}</style><div class="cc"><div class="cc-card">
+<div class="cc-sub">Learn how the Luhn check works, using published test numbers only. The check runs on your device. Nothing is stored and nothing is sent anywhere.</div>
+<div class="cc-warn"><strong>Test numbers only. Never enter a real card number into any website, including this one.</strong> A real card number belongs only in a checkout you trust and started yourself. This page is for learning and for checking test numbers while you build payment forms.</div>
+<label for="cc-num">Test card number</label><input id="cc-num" inputmode="numeric" autocomplete="off" placeholder="For example 4242 4242 4242 4242">
+<div class="cc-btns"><button id="cc-sample-visa" type="button" class="sec">Sample Visa test</button><button id="cc-sample-amex" type="button" class="sec">Sample Amex test</button><button id="cc-sample-discover" type="button" class="sec">Sample Discover test</button><button id="cc-clear" type="button" class="sec">Clear</button></div>
+<div class="cc-out" id="cc-out" role="status">Type a test number above.</div>
+<div class="cc-grid" id="cc-grid"></div>
+<div class="cc-msg" id="cc-msg" role="status"></div>
+</div></div><script>(function(){
+function digitsOnly(s){return String(s).replace(/[\s-]/g,"");}
+function luhnValid(input){var s=digitsOnly(input);if(!/^\d+$/.test(s)||s.length<12)return false;var sum=0;
+for(var i=0;i<s.length;i++){var d=parseInt(s[s.length-1-i],10);if(i%2===1){d=d*2;if(d>9)d=d-9;}sum+=d;}return sum%10===0;}
+function detectBrand(input){var s=digitsOnly(input);var n=s.length;
+if(/^4/.test(s)&&[13,16,19].indexOf(n)>=0)return"Visa";
+if(/^3[47]/.test(s)&&n===15)return"American Express";
+var two=parseInt(s.slice(0,2),10),four=parseInt(s.slice(0,4),10),six=parseInt(s.slice(0,6),10);
+if(n===16&&((two>=51&&two<=55)||(four>=2221&&four<=2720)))return"Mastercard";
+if((n===16||n===19)&&(four===6011||two===65||(parseInt(s.slice(0,3),10)>=644&&parseInt(s.slice(0,3),10)<=649)||(six>=622126&&six<=622925)))return"Discover";
+if(n===16&&(two===60||two===81||two===82||s.slice(0,3)==="508"))return"RuPay";
+return"Unknown";}
+function formatCard(input){var s=digitsOnly(input);if(detectBrand(s)==="American Express"||/^3[47]/.test(s)){return [s.slice(0,4),s.slice(4,10),s.slice(10,15)].filter(Boolean).join(" ");}
+var parts=[];for(var i=0;i<s.length;i+=4)parts.push(s.slice(i,i+4));return parts.join(" ");}
+function validateCard(input){var s=digitsOnly(input);
+if(!s)return{error:"",valid:false};
+if(!/^\d+$/.test(s))return{error:"Use digits, spaces or hyphens only. Test numbers only, never a real card number.",valid:false};
+if(s.length<13||s.length>19)return{error:"Card numbers are usually 13 to 19 digits. This one has "+s.length+". Check the test number and try again.",valid:false,digits:s,brand:detectBrand(s),formatted:formatCard(s)};
+return{error:"",valid:luhnValid(s),digits:s,brand:detectBrand(s),formatted:formatCard(s),length:s.length};}
+window.__toolboxCreditCard={luhnValid:luhnValid,detectBrand:detectBrand,formatCard:formatCard,validateCard:validateCard};
+var numEl=document.getElementById("cc-num"),out=document.getElementById("cc-out"),grid=document.getElementById("cc-grid"),msg=document.getElementById("cc-msg");
+function item(k,v){return '<div class="cc-item"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+function render(){var r=validateCard(numEl.value);
+if(!numEl.value.trim()){out.textContent="Type a test number above.";grid.innerHTML="";msg.textContent="";return;}
+if(r.error){out.textContent=r.error;grid.innerHTML=r.brand?item("Likely brand",r.brand)+item("Grouped",r.formatted):"";msg.textContent="";return;}
+out.textContent=r.valid?"Luhn check passed. This number is shaped correctly.":"Luhn check failed. A digit is likely mistyped.";
+grid.innerHTML=item("Likely brand",r.brand)+item("Grouped",r.formatted)+item("Digits",String(r.length))+item("Luhn result",r.valid?"Pass":"Fail");
+msg.textContent="A Luhn pass does not mean a card is real, active, or has funds. It only means the digits satisfy the checksum. Never enter a real card number here.";}
+numEl.addEventListener("input",render);
+function sample(v){numEl.value=v;render();}
+document.getElementById("cc-sample-visa").addEventListener("click",function(e){e.currentTarget.blur();sample("4242 4242 4242 4242");});
+document.getElementById("cc-sample-amex").addEventListener("click",function(e){e.currentTarget.blur();sample("378282246310005");});
+document.getElementById("cc-sample-discover").addEventListener("click",function(e){e.currentTarget.blur();sample("6011111111111117");});
+document.getElementById("cc-clear").addEventListener("click",function(e){e.currentTarget.blur();numEl.value="";render();});
+render();
+})();</script><div class="cc-art"><h2>How to use this validator safely</h2>
+<p>Use only published test numbers, like the sample buttons above. Payment companies publish test numbers so developers can build checkout forms without touching real money. Type or paste a test number and this tool groups the digits, guesses the brand from the opening digits and length, and runs the Luhn checksum. Spaces and hyphens are fine. When you finish, clear the box. Never enter a real card number into any website that asks you to validate it, including this one. A real number belongs only in a checkout you opened yourself, on a site you trust, for a purchase you intend to make.</p>
+<h2>What the Luhn check actually does</h2>
+<p>The Luhn check is a small checksum built into card numbers. Starting from the rightmost digit and moving left, every second digit is doubled, and if doubling gives a two digit result its digits are added together, which is the same as subtracting 9. All the results are added up. If the total ends in zero, the number passes. The last digit of a card number is chosen to make that happen, so the check catches most single digit typos and many swapped neighbouring digits. The well known Visa test number 4242 4242 4242 4242 passes. Change its last digit to 1 and it fails. That is the whole trick. It is error detection for typing, in the same family as the check digit in a barcode.</p>
+<h2>Brand detection from opening digits</h2>
+<p>Brands claim ranges of opening digits, often called the issuer identification number. Visa starts with 4. Mastercard uses 51 to 55 and the newer 2221 to 2720 range. American Express uses 34 and 37 with 15 digits, grouped 4, 6 and 5. Discover uses 6011, 65 and a few neighbouring ranges. RuPay, the Indian card network, uses ranges including 60, 81, 82 and 508. Ranges overlap between networks in places, so this tool reports a likely brand, not a certain one. Length matters too, which is why detection here checks both the prefix and the digit count.</p>
+<h2>Common use cases</h2>
+<ul><li><strong>Building a checkout form.</strong> Check that your form accepts valid test numbers and rejects a mistyped one before it reaches a payment provider.</li>
+<li><strong>Learning how checksums work.</strong> Change one digit of a test number and watch the Luhn result flip.</li>
+<li><strong>Testing brand display logic.</strong> Feed Visa, Amex and Discover test numbers and confirm your interface shows the right brand and grouping.</li>
+<li><strong>Teaching payment safety.</strong> Show why a checksum pass proves nothing about a real account.</li></ul>
+<h2>Honest limits</h2>
+<p>A Luhn pass does not mean a card is real, active, unexpired, or has funds or credit. Anyone can write down digits that pass, and test numbers pass by design while being useless for buying anything. This tool cannot check a balance, an expiry date, a security code, or whether a bank will approve a payment, and you should be suspicious of any site that claims it can. Brand detection is a best guess from public prefix ranges and can be wrong where ranges overlap. This page runs locally, stores nothing and sends nothing, and the safe habit still stands: test numbers only, here and everywhere else that is not your own checkout.</p>
+<h2>FAQ</h2>
+<h3>Is it safe to type my real card number here?</h3><p>No. Never enter a real card number into any validator website, including this one. Use published test numbers only.</p>
+<h3>What test numbers can I try?</h3><p>4242 4242 4242 4242 for Visa, 378282246310005 for American Express, and 6011111111111117 for Discover. The sample buttons fill these in.</p>
+<h3>Does a Luhn pass mean the card works?</h3><p>No. It only means the digits satisfy the checksum. It says nothing about a real account, funds, expiry or approval.</p>
+<h3>Is anything stored or sent?</h3><p>No. The check runs in your browser. Nothing is stored and nothing is sent anywhere.</p>
+<h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/password-strength-tester-analyze_0646814733.html">Password Strength Tester</a></li><li><a href="https://tools.sreecharan.in/2026/12/password-generator-strong-random.html">Password Generator</a></li><li><a href="https://tools.sreecharan.in/2026/05/hash-generator-sha-256-sha-512-checksum.html">Hash Generator</a></li><li><a href="https://tools.sreecharan.in/2026/05/invoice-generator-create-professional.html">Invoice Generator</a></li></ul></div>
