@@ -1,0 +1,58 @@
+<style>.bc{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.bc *{box-sizing:border-box}.bc-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.bc-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.bc label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.bc textarea,.bc input,.bc select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.bc textarea{min-height:96px;resize:vertical;line-height:1.6}.bc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.bc button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.bc button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.bc-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.bc-out{margin-top:16px;border:1px solid rgba(249,115,22,.5);border-radius:12px;padding:16px;font-size:20px;font-weight:700;line-height:1.6;word-break:break-word;white-space:pre-wrap}.bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.bc-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.bc-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.bc-item .v{font-size:19px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.bc-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.bc-art h2{font-size:1.4rem;margin:28px 0 14px}.bc-art h3{font-size:1.1rem;margin:22px 0 8px}.bc-art p,.bc-art li{color:var(--text-secondary,#d6d2c6)}.bc-art a{color:#fb923c}@media(max-width:640px){.bc-card{padding:16px}.bc-row,.bc-grid{grid-template-columns:1fr}.bc button{flex:1 1 42%}.bc-out{font-size:17px}}</style><div class="bc"><div class="bc-card">
+<div class="bc-sub">Turn text into binary and back, using UTF-8 bytes so emoji and other languages survive the round trip. Below that, convert whole numbers between decimal, binary, hex and octal. Everything runs in your browser.</div>
+<label for="bc-text">Text</label><textarea id="bc-text" placeholder="Type text here, for example Hello"></textarea>
+<label for="bc-binary">Binary, 8 bits per byte</label><textarea id="bc-binary" placeholder="01001000 01100101 01101100 01101100 01101111"></textarea>
+<div class="bc-btns"><button id="bc-copy-binary" type="button">Copy binary</button><button id="bc-copy-text" type="button" class="sec">Copy text</button><button id="bc-sample" type="button" class="sec">Sample Hello</button><button id="bc-clear" type="button" class="sec">Clear</button></div>
+<div class="bc-msg" id="bc-msg" role="status"></div>
+<label for="bc-num">Whole number to convert</label>
+<div class="bc-row"><input id="bc-num" inputmode="text" placeholder="For example 255"><select id="bc-base" aria-label="Number base"><option value="10" selected>Decimal, base 10</option><option value="2">Binary, base 2</option><option value="16">Hex, base 16</option><option value="8">Octal, base 8</option></select></div>
+<div class="bc-grid" id="bc-grid"></div>
+<div class="bc-msg" id="bc-num-msg" role="status"></div>
+</div></div><script>(function(){
+function textToBinary(text){var bytes=new TextEncoder().encode(String(text));var out=[];bytes.forEach(function(b){out.push(b.toString(2).padStart(8,'0'));});return out.join(' ');}
+function binaryToText(binary){var clean=String(binary).replace(/\s+/g,'');if(!clean)return{text:'',error:''};
+if(/[^01]/.test(clean))return{text:'',error:'Binary can only contain the digits 0 and 1. Remove any other characters.'};
+if(clean.length%8!==0)return{text:'',error:'Binary length must be a multiple of 8 bits, one byte at a time. You have '+clean.length+' bits.'};
+var bytes=new Uint8Array(clean.length/8);for(var i=0;i<bytes.length;i++){bytes[i]=parseInt(clean.substr(i*8,8),2);}
+try{return{text:new TextDecoder('utf-8',{fatal:true}).decode(bytes),error:''};}
+catch(e){return{text:'',error:'Those bytes are not valid UTF-8 text. Check for a mistyped bit.'};}}
+var DIGITS={2:/^-?[01]+$/,8:/^-?[0-7]+$/,10:/^-?\d+$/,16:/^-?[0-9a-fA-F]+$/};
+function convertNumber(value,base){var s=String(value).trim().replace(/[\s_]/g,'');base=parseInt(base,10);
+if(!s)return{error:''};
+if(!DIGITS[base]||!DIGITS[base].test(s))return{error:'That is not a valid base '+base+' whole number. Check the digits for the base you picked.'};
+var neg=s[0]==='-';var digits=neg?s.slice(1):s;var n=BigInt(base===10?digits:base===16?'0x'+digits:base===8?'0o'+digits:'0b'+digits);
+var sign=neg&&n!==0n?'-':'';return{error:'',decimal:sign+n.toString(10),binary:sign+n.toString(2),hex:sign+n.toString(16).toUpperCase(),octal:sign+n.toString(8)};}
+var textEl=document.getElementById('bc-text'),binEl=document.getElementById('bc-binary'),msg=document.getElementById('bc-msg');
+textEl.addEventListener('input',function(){binEl.value=textToBinary(textEl.value);msg.textContent=textEl.value?('That is '+new TextEncoder().encode(textEl.value).length+' UTF-8 bytes.'):'';});
+binEl.addEventListener('input',function(){var r=binaryToText(binEl.value);if(r.error){msg.textContent=r.error;}else{textEl.value=r.text;msg.textContent=r.text?'Decoded.':'';}});
+function copyText(value,label){if(!value){msg.textContent='Nothing to copy yet.';return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){msg.textContent=label+' copied.';},function(){msg.textContent=value;});}else{msg.textContent=value;}}
+document.getElementById('bc-copy-binary').addEventListener('click',function(e){e.currentTarget.blur();copyText(binEl.value,'Binary');});
+document.getElementById('bc-copy-text').addEventListener('click',function(e){e.currentTarget.blur();copyText(textEl.value,'Text');});
+document.getElementById('bc-sample').addEventListener('click',function(e){e.currentTarget.blur();textEl.value='Hello';textEl.dispatchEvent(new Event('input'));});
+document.getElementById('bc-clear').addEventListener('click',function(e){e.currentTarget.blur();textEl.value='';binEl.value='';msg.textContent='';});
+var numEl=document.getElementById('bc-num'),baseEl=document.getElementById('bc-base'),grid=document.getElementById('bc-grid'),numMsg=document.getElementById('bc-num-msg');
+function item(k,v){return '<div class="bc-item"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
+function renderNum(){var r=convertNumber(numEl.value,baseEl.value);
+if(r.error){grid.innerHTML='';numMsg.textContent=r.error;return;}
+numMsg.textContent='';
+grid.innerHTML=numEl.value.trim()?item('Decimal, base 10',r.decimal)+item('Binary, base 2',r.binary)+item('Hex, base 16',r.hex)+item('Octal, base 8',r.octal):'';}
+numEl.addEventListener('input',renderNum);baseEl.addEventListener('change',renderNum);
+window.__toolboxBinary={textToBinary:textToBinary,binaryToText:binaryToText,convertNumber:convertNumber};
+})();</script><div class="bc-art"><h2>How to use the binary converter</h2>
+<p>Type text in the top box and its binary form appears below, one group of 8 bits per byte. Paste binary into the lower box and the text comes back. Spaces between byte groups are fine either way. For a plain number, type it in the number box, pick the base you typed it in, and read the same value in decimal, binary, hex and octal at once. The number converter accepts very large whole numbers because it counts with exact big integer maths instead of rounding.</p>
+<h2>Text, bytes and UTF-8</h2>
+<p>Computers store text as bytes, and UTF-8 is the standard map from characters to bytes. Plain English letters take one byte each, so Hello is five bytes and forty bits: 01001000 01100101 01101100 01101100 01101111. Characters from other scripts and emoji take two to four bytes each, which is why a short message can produce a long binary string. This tool encodes with UTF-8 and decodes strictly, so a mistyped bit that breaks the UTF-8 pattern gives you an error message instead of silent gibberish.</p>
+<h2>Common use cases</h2>
+<ul><li><strong>Learning how computers store text.</strong> See the exact bits behind a word, a name or an emoji.</li>
+<li><strong>Programming and debugging.</strong> Check a byte value, a bitmask or a register reading in every base at once.</li>
+<li><strong>Classes and homework.</strong> Verify a hand conversion between decimal, binary, hex and octal.</li>
+<li><strong>Puzzles.</strong> Decode a binary clue back into readable text.</li></ul>
+<h2>Honest limits</h2>
+<p>Binary here is an encoding, not encryption. Anyone can decode it, so never treat binary text as secret. The text side works in whole bytes, so a bit count that is not a multiple of 8 is rejected with an explanation. The number side converts whole numbers only. Fractions need a different treatment in binary, and this tool says so through its validation instead of rounding your value. Nothing you type is uploaded. Conversion happens on your device.</p>
+<h2>FAQ</h2>
+<h3>How many bits is one character?</h3><p>English letters, digits and basic punctuation take 8 bits, one byte. Many other characters take 16, 24 or 32 bits in UTF-8.</p>
+<h3>Why does my binary need a multiple of 8 bits?</h3><p>Text is stored byte by byte. A leftover partial byte cannot be a character, so the tool asks you to check for a missing or extra bit.</p>
+<h3>What is 255 in binary and hex?</h3><p>255 in decimal is 11111111 in binary, FF in hex and 377 in octal. Try it in the number box above.</p>
+<h3>Is anything uploaded?</h3><p>No. The converter runs fully in your browser and your input stays on your device.</p>
+<h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/cipher-workbench-80-decoder-encoder-ops.html">Cipher Workbench - 80+ Decoder Encoder Ops</a></li><li><a href="https://tools.sreecharan.in/2026/05/hash-generator-sha-256-sha-512-checksum.html">Hash Generator</a></li><li><a href="https://tools.sreecharan.in/2026/05/json-formatter-and-validator-pretty.html">JSON Formatter and Validator</a></li><li><a href="https://tools.sreecharan.in/2026/05/uuid-generator-uuid-v4-v7-ulid-nanoid.html">UUID Generator</a></li></ul></div>
