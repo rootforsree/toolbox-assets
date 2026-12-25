@@ -1,0 +1,65 @@
+<style>.mt{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.mt *{box-sizing:border-box}.mt-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.mt-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.mt label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.mt textarea,.mt input,.mt select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.mt textarea{min-height:110px;resize:vertical;line-height:1.6}.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.mt button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.mt button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.mt-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.mt-out{margin-top:16px;border:1px solid rgba(249,115,22,.5);border-radius:12px;padding:16px;font-size:18px;font-weight:700;line-height:1.6;word-break:break-word;white-space:pre-wrap}.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.mt-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.mt-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.mt-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.mt-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.mt-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.mt-art h2{font-size:1.4rem;margin:28px 0 14px}.mt-art h3{font-size:1.1rem;margin:22px 0 8px}.mt-art p,.mt-art li{color:var(--text-secondary,#d6d2c6)}.mt-art a{color:#fb923c}.mt-prev{overflow-x:auto;margin-top:16px}.mt-prev table{border-collapse:collapse;width:100%;font-size:14px}.mt-prev th,.mt-prev td{border:1px solid rgba(255,255,255,.2);padding:8px 10px;text-align:left}.mt-prev th{background:rgba(249,115,22,.15)}.mt-align{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.mt-align label{margin:0}.mt-align select{width:auto}@media(max-width:640px){.mt-card{padding:16px}.mt-row,.mt-grid{grid-template-columns:1fr}.mt button{flex:1 1 42%}.mt-out{font-size:16px}}</style><div class="mt"><div class="mt-card">
+<div class="mt-sub">Paste rows from a spreadsheet, CSV or TSV data, or type rows separated by commas, tabs or pipes. The first row becomes the header. Set alignment per column, preview the table, and copy clean Markdown. Everything runs in your browser.</div>
+<label for="mt-input">Table data, first row is the header</label><textarea id="mt-input" placeholder="Name, Price, Stock">Name, Price, Stock
+Keyboard, 49, 120
+Mouse, 25, 340</textarea>
+<label>Column alignment</label><div class="mt-align" id="mt-align"></div>
+<div class="mt-btns"><button id="mt-copy" type="button">Copy Markdown</button><button id="mt-sample" type="button" class="sec">Sample with pipes</button><button id="mt-clear" type="button" class="sec">Clear</button></div>
+<label for="mt-output">Markdown output</label><textarea id="mt-output" readonly placeholder="Your Markdown table appears here"></textarea>
+<div class="mt-prev" id="mt-preview"></div>
+<div class="mt-msg" id="mt-msg" role="status"></div>
+</div></div><script>(function(){
+function escapeCell(cell){return String(cell).trim().replace(/\|/g,"\\|").replace(/\r?\n/g,"<br>");}
+function parseTable(text){var lines=String(text).split(/\r?\n/).filter(function(l){return l.trim()!=="";});
+if(!lines.length)return[];
+var delim=lines[0].indexOf("\t")>=0?"\t":(lines[0].indexOf("|")>=0?"|":",");
+var rows=lines.map(function(line){var cells=line.split(delim).map(function(c){return c.trim();});
+if(delim==="|"){if(cells[0]==="")cells.shift();if(cells.length&&cells[cells.length-1]==="")cells.pop();}return cells;});
+var width=0;rows.forEach(function(r){width=Math.max(width,r.length);});
+rows.forEach(function(r){while(r.length<width)r.push("");});
+return rows;}
+function separator(align){if(align==="center")return":---:";if(align==="right")return"---:";if(align==="left")return":---";return"---";}
+function toMarkdown(rows,alignments){if(!rows.length)return"";
+alignments=alignments||[];
+var head="| "+rows[0].map(escapeCell).join(" | ")+" |";
+var sep="| "+rows[0].map(function(_,i){return separator(alignments[i]||"none");}).join(" | ")+" |";
+var body=rows.slice(1).map(function(r){return"| "+r.map(escapeCell).join(" | ")+" |";});
+return [head,sep].concat(body).join("\n");}
+window.__toolboxMarkdownTable={parseTable:parseTable,toMarkdown:toMarkdown,escapeCell:escapeCell};
+var input=document.getElementById("mt-input"),output=document.getElementById("mt-output"),preview=document.getElementById("mt-preview"),alignBox=document.getElementById("mt-align"),msg=document.getElementById("mt-msg");
+var alignments=[];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function render(){var rows=parseTable(input.value);
+if(rows.length&&alignments.length!==rows[0].length){var next=[];for(var i=0;i<rows[0].length;i++)next.push(alignments[i]||"none");alignments=next;
+alignBox.innerHTML=rows[0].map(function(h,i){return '<label>'+esc(h||("Column "+(i+1)))+' <select data-col="'+i+'" aria-label="Alignment for column '+(i+1)+'"><option value="none">Default</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>';}).join("");
+alignBox.querySelectorAll("select").forEach(function(sel){sel.value=alignments[parseInt(sel.getAttribute("data-col"),10)];
+sel.addEventListener("change",function(){alignments[parseInt(sel.getAttribute("data-col"),10)]=sel.value;render();});});}
+output.value=toMarkdown(rows,alignments);
+if(!rows.length){preview.innerHTML="";msg.textContent=input.value.trim()?"":"Paste table data above. The first row becomes the header.";return;}
+var html="<table><thead><tr>"+rows[0].map(function(h,i){return '<th style="text-align:'+(alignments[i]==="none"?"left":alignments[i])+'">'+esc(h)+"</th>";}).join("")+"</tr></thead><tbody>";
+rows.slice(1).forEach(function(r){html+="<tr>"+r.map(function(c,i){return '<td style="text-align:'+(alignments[i]==="none"?"left":alignments[i])+'">'+esc(c)+"</td>";}).join("")+"</tr>";});
+preview.innerHTML=html+"</tbody></table>";
+msg.textContent=rows.length+" rows including the header, "+rows[0].length+" columns. Pipes inside cells are escaped for you.";}
+input.addEventListener("input",render);
+document.getElementById("mt-copy").addEventListener("click",function(e){e.currentTarget.blur();if(!output.value){msg.textContent="Nothing to copy yet.";return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(function(){msg.textContent="Markdown copied. Paste it into your README or docs.";},function(){msg.textContent=output.value;});}else{output.select();msg.textContent="Markdown selected. Copy it with your keyboard.";}});
+document.getElementById("mt-sample").addEventListener("click",function(e){e.currentTarget.blur();input.value="Command, Meaning\nls | grep txt, Filter a listing\ncat file, Show a file";alignments=[];render();});
+document.getElementById("mt-clear").addEventListener("click",function(e){e.currentTarget.blur();input.value="";alignments=[];alignBox.innerHTML="";render();});
+render();
+})();</script><div class="mt-art"><h2>How to use the Markdown table generator</h2>
+<p>Paste your data into the top box. Copying cells straight from Excel, Google Sheets or LibreOffice works, because spreadsheet copies arrive as tab separated values. Plain CSV with commas works too, and so do rows you type with pipe characters. The first row becomes the table header, which Markdown requires. Short rows are padded with empty cells so every row has the same number of columns. Pick an alignment for each column if you want one, check the preview, then copy the Markdown into your README, documentation, blog draft or issue comment.</p>
+<h2>How Markdown tables work</h2>
+<p>A Markdown table is plain text that renderers like GitHub turn into a real table. The header row names the columns. The second row is a separator of dashes, and colons in that separator set alignment: a colon on the left means left aligned, colons on both sides mean centered, and a colon on the right means right aligned, which suits numbers and prices. Every other row is data. The pipe character separates cells, so a pipe inside your actual content, like a shell command with ls piped to grep, must be escaped with a backslash or the renderer will split the cell in two. This tool escapes pipes for you, which is the step people most often forget when they write tables by hand.</p>
+<h2>Common use cases</h2>
+<ul><li><strong>README files.</strong> Turn a feature list, pricing grid or compatibility matrix into a clean GitHub table.</li>
+<li><strong>Documentation.</strong> Paste settings, API parameters or keyboard shortcuts from a spreadsheet without reformatting by hand.</li>
+<li><strong>Issues and pull requests.</strong> Share test results or benchmark numbers in a table reviewers can read at a glance.</li>
+<li><strong>Notes and blogs.</strong> Draft a comparison table once and reuse the Markdown anywhere Markdown is accepted.</li></ul>
+<h2>Honest limits</h2>
+<p>Markdown tables are simple on purpose. There are no merged cells, no row spans, and no multi line cells in the standard syntax, so long paragraphs inside a cell get hard to read. This tool keeps each cell on one line and escapes pipes, and very wide tables will still scroll sideways on a phone wherever you publish them. Commas inside CSV cells need care: a value like 1,000 typed with commas will be read as two cells, so paste from a spreadsheet as tabs or remove thousands separators first. Alignment is a hint that some renderers honour and a few ignore. Nothing is uploaded. Parsing and preview happen on your device.</p>
+<h2>FAQ</h2>
+<h3>Can I paste directly from Excel or Google Sheets?</h3><p>Yes. Copied spreadsheet cells arrive tab separated, and this tool detects tabs automatically.</p>
+<h3>What happens to a pipe character in my data?</h3><p>It is escaped as a backslash pipe in the Markdown, so the cell stays in one piece when rendered. The preview shows the original text.</p>
+<h3>How do I right align a price column?</h3><p>Set that column alignment to Right. The separator becomes dashes with a colon on the right, and numbers line up on their right edge.</p>
+<h3>Is anything uploaded?</h3><p>No. The table is built in your browser and your data stays on your device.</p>
+<h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/markdown-to-html-and-html-to-markdown.html">Markdown to HTML Converter</a></li><li><a href="https://tools.sreecharan.in/2026/05/spreadsheet-excel-formulas-charts-xlsx.html">Spreadsheet</a></li><li><a href="https://tools.sreecharan.in/2026/05/json-formatter-and-validator-pretty.html">JSON Formatter and Validator</a></li><li><a href="https://tools.sreecharan.in/2026/05/word-counter-live-word-character.html">Word Counter</a></li></ul></div>
