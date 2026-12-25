@@ -1,0 +1,78 @@
+<style>.cv{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.cv *{box-sizing:border-box}.cv-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.cv-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cv label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.cv textarea,.cv input,.cv select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.cv textarea{min-height:120px;resize:vertical;line-height:1.6}.cv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cv-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cv button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.cv button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.cv-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.cv-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.cv-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.cv-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.cv-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.cv-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.cv-art h2{font-size:1.4rem;margin:28px 0 14px}.cv-art h3{font-size:1.1rem;margin:22px 0 8px}.cv-art p,.cv-art li{color:var(--text-secondary,#d6d2c6)}.cv-art a{color:#fb923c}.cv-prev{overflow:auto;max-height:480px;margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px}.cv-prev table{border-collapse:collapse;width:100%;font-size:14px}.cv-prev th,.cv-prev td{border:1px solid rgba(255,255,255,.2);padding:8px 10px;text-align:left;white-space:nowrap}.cv-prev th{background:rgba(249,115,22,.18);position:sticky;top:0;cursor:pointer;min-height:44px}.cv-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.cv-check input{width:22px;height:22px;min-height:22px;flex:0 0 auto}@media(max-width:640px){.cv-card{padding:16px}.cv-row,.cv-grid{grid-template-columns:1fr}.cv button{flex:1 1 42%}}</style><div class="cv"><div class="cv-card">
+<div class="cv-sub">Paste CSV or TSV data, or drop a .csv file onto the box. Quoted fields with commas, line breaks and doubled quotes are parsed properly. Search rows, tap a column header to sort, and download the data as CSV or JSON. Everything runs in your browser and nothing is uploaded.</div>
+<label for="cv-input">CSV or TSV data, first row is the header</label><textarea id="cv-input" placeholder="name,city,score">name,city,score
+Asha,Hyderabad,92
+Ravi,Chennai,85
+Meera,Pune,97</textarea>
+<div class="cv-row"><div><label for="cv-delim">Delimiter</label><select id="cv-delim"><option value="auto">Auto detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="	">Tab</option><option value="|">Pipe</option></select></div>
+<div><label for="cv-search">Search rows</label><input id="cv-search" type="search" placeholder="Type to filter rows"></div></div>
+<label for="cv-file">Or choose a CSV file</label><input id="cv-file" type="file" accept=".csv,.tsv,.txt,text/csv">
+<div class="cv-btns"><button id="cv-dl-json" type="button">Download JSON</button><button id="cv-dl-csv" type="button" class="sec">Download CSV</button><button id="cv-sample" type="button" class="sec">Sample with quotes</button><button id="cv-clear" type="button" class="sec">Clear</button></div>
+<div class="cv-prev" id="cv-preview"></div>
+<div class="cv-msg" id="cv-msg" role="status"></div>
+</div></div><script>(function(){
+function detectDelimiter(text){var s=String(text||"");var inQ=false;var line="";
+for(var i=0;i<s.length;i++){var c=s[i];if(c==='"'){if(inQ&&s[i+1]==='"'){i++;}else{inQ=!inQ;}}
+if(!inQ&&(c==="\n"||c==="\r"))break;line+=c;}
+var cands=[",",";","\t","|"];var best=",",bestN=-1;
+cands.forEach(function(d){var n=0,q=false;for(var i=0;i<line.length;i++){var c=line[i];
+if(c==='"')q=!q;else if(c===d&&!q)n++;}if(n>bestN){bestN=n;best=d;}});
+return best;}
+function parseCsv(text,delim){var s=String(text||"");if(s.charCodeAt(0)===0xFEFF)s=s.slice(1);
+if(!delim||delim==="auto")delim=detectDelimiter(s);
+var rows=[],row=[],field="",inQ=false,i=0;
+function endField(){row.push(field);field="";}
+function endRow(){endField();rows.push(row);row=[];}
+while(i<s.length){var c=s[i];
+if(inQ){if(c==='"'){if(s[i+1]==='"'){field+='"';i+=2;}else{inQ=false;i++;}}else{field+=c;i++;}}
+else if(c==='"'&&field===""){inQ=true;i++;}
+else if(c===delim){endField();i++;}
+else if(c==="\r"){if(s[i+1]==="\n")i++;endRow();i++;}
+else if(c==="\n"){endRow();i++;}
+else{field+=c;i++;}}
+if(field!==""||row.length)endRow();
+return rows;}
+function filterRows(rows,query){var q=String(query||"").trim().toLowerCase();if(!q)return rows.slice();
+return rows.filter(function(r){return r.join(" ").toLowerCase().indexOf(q)>=0;});}
+function sortRows(rows,col,dir){var out=rows.slice();var mul=dir==="desc"?-1:1;
+out.sort(function(a,b){var x=a[col]==null?"":String(a[col]),y=b[col]==null?"":String(b[col]);
+var nx=parseFloat(x),ny=parseFloat(y);
+if(/^-?\d+(\.\d+)?$/.test(x.trim())&&/^-?\d+(\.\d+)?$/.test(y.trim())){return (nx-ny)*mul;}
+return x.localeCompare(y)*mul;});return out;}
+function toJson(rows){if(!rows.length)return "[]";var head=rows[0];var seen={};var keys=head.map(function(h,i){var k=String(h||("column"+(i+1)));if(seen[k]){seen[k]++;k=k+"_"+seen[k];}else seen[k]=1;return k;});
+var objs=rows.slice(1).map(function(r){var o={};keys.forEach(function(k,i){o[k]=r[i]==null?"":r[i];});return o;});
+return JSON.stringify(objs,null,2);}
+function toCsv(rows){return rows.map(function(r){return r.map(function(c){var v=String(c==null?"":c);
+return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}).join("\n");}
+window.__toolboxCsvViewer={detectDelimiter:detectDelimiter,parseCsv:parseCsv,filterRows:filterRows,sortRows:sortRows,toJson:toJson,toCsv:toCsv};
+var input=document.getElementById("cv-input"),delimSel=document.getElementById("cv-delim"),search=document.getElementById("cv-search"),prev=document.getElementById("cv-preview"),msg=document.getElementById("cv-msg"),file=document.getElementById("cv-file");
+var sortCol=-1,sortDir="asc";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function currentRows(){var d=delimSel.value==="auto"?"auto":delimSel.value;return parseCsv(input.value,d);}
+function render(){var rows=currentRows();
+if(!rows.length||(rows.length===1&&rows[0].length===1&&rows[0][0]==="")){prev.innerHTML="";msg.textContent="Paste CSV or TSV data above, or drop a file onto the box.";return;}
+var head=rows[0],data=rows.slice(1);
+var shown=filterRows(data,search.value);
+if(sortCol>=0)shown=sortRows(shown,sortCol,sortDir);
+var capped=shown.slice(0,1000);
+var html="<table><thead><tr>"+head.map(function(h,i){var arrow=sortCol===i?(sortDir==="asc"?" up":" down"):"";return '<th data-col="'+i+'" title="Tap to sort">'+esc(h)+arrow+"</th>";}).join("")+"</tr></thead><tbody>";
+capped.forEach(function(r){html+="<tr>"+head.map(function(_,i){return "<td>"+esc(r[i]==null?"":r[i])+"</td>";}).join("")+"</tr>";});
+prev.innerHTML=html+"</tbody></table>";
+prev.querySelectorAll("th").forEach(function(th){th.addEventListener("click",function(){var c=parseInt(th.getAttribute("data-col"),10);
+if(sortCol===c)sortDir=sortDir==="asc"?"desc":"asc";else{sortCol=c;sortDir="asc";}render();});});
+var dname=delimSel.value==="auto"?("auto detected "+JSON.stringify(detectDelimiter(input.value))):delimSel.value;
+msg.textContent=data.length+" data rows, "+head.length+" columns, delimiter "+dname+". Showing "+capped.length+" of "+shown.length+" matching rows."+(shown.length>1000?" Only the first 1000 matching rows are drawn so the page stays fast.":"");}
+function download(name,text,type){var blob=new Blob([text],{type:type});var a=document.createElement("a");
+a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+input.addEventListener("input",render);delimSel.addEventListener("change",render);search.addEventListener("input",render);
+input.addEventListener("dragover",function(e){e.preventDefault();});
+input.addEventListener("drop",function(e){e.preventDefault();var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)readFile(f);});
+function readFile(f){var r=new FileReader();r.onload=function(){input.value=String(r.result||"");sortCol=-1;render();};r.readAsText(f);}
+file.addEventListener("change",function(){if(file.files&&file.files[0])readFile(file.files[0]);});
+document.getElementById("cv-dl-csv").addEventListener("click",function(e){e.currentTarget.blur();download("data.csv",toCsv(currentRows()),"text/csv");});
+document.getElementById("cv-dl-json").addEventListener("click",function(e){e.currentTarget.blur();download("data.json",toJson(currentRows()),"application/json");});
+document.getElementById("cv-sample").addEventListener("click",function(e){e.currentTarget.blur();
+input.value='name,city,note\n"Asha, K",Hyderabad,"Says ""hello"" often"\nRavi,Chennai,"Line one\nLine two"\nMeera,Pune,Plain note';sortCol=-1;render();});
+document.getElementById("cv-clear").addEventListener("click",function(e){e.currentTarget.blur();input.value="";search.value="";sortCol=-1;render();});
+render();
+})();</script><div class="cv-art"><h2>How to use the CSV viewer</h2><p>Paste your data into the top box, or drop a CSV file straight onto it, or pick a file with the file button. The first row is treated as the header and stays pinned at the top while you scroll, so wide and tall tables stay readable. Leave the delimiter on auto detect for most files. Comma, semicolon, tab and pipe files are all recognised from the first row. Type in the search box to filter rows as you type, and tap any column header to sort by that column. Tap the same header again to reverse the order. When the view looks right, download the data as JSON for code or as a clean CSV file for a spreadsheet.</p><h2>How CSV parsing works here</h2><p>CSV looks simple until a value contains a comma. The format solves that with quotes: a field wrapped in double quotes may hold commas, semicolons and even line breaks, and a doubled double quote inside a quoted field means one literal quote character. This viewer uses a proper character by character parser, so a note like a quoted address with commas stays in one cell instead of spilling into the next columns. Spreadsheet copies arrive as tab separated values, many European exports use semicolons because commas mark decimals there, and some log files use pipes. Auto detect counts each candidate delimiter outside quotes in the first row and picks the most common one. If it ever guesses wrong, set the delimiter yourself and the table redraws at once.</p><h2>Common use cases</h2><ul><li><strong>Quick file check.</strong> Open an export from a bank, shop or analytics tool and confirm the columns look sane before you import it anywhere.</li><li><strong>Finding one row.</strong> Search a customer list, order dump or inventory sheet without opening a full spreadsheet program.</li><li><strong>Sorting by a column.</strong> Tap a price, date or score header to see the biggest and smallest values first.</li><li><strong>CSV to JSON.</strong> Download the parsed rows as JSON objects keyed by the header names, ready for a script or API test.</li></ul><h2>Honest limits</h2><p>Every value is text. The viewer does not guess numbers, dates or currencies, so sorting treats a column as numeric only when the values are plain numbers, and dates sort as text unless they use a year first format. Very large files are parsed in full, but only the first 1000 matching rows are drawn on screen so your phone stays responsive. Search and sort still cover every row. There is no cell editing, no formula support and no column type conversion. For that, use a spreadsheet. Your file is read on your device only. Nothing is uploaded, stored or sent anywhere, which makes this safe for exports you would not paste into a random website.</p><h2>FAQ</h2><h3>Why did my columns split in the wrong place?</h3><p>The delimiter guess may be wrong, or the file may use quotes around fields that contain the delimiter. Set the delimiter manually first. If cells still split, check that quoted fields in the file are wrapped in straight double quotes.</p><h3>Can it open TSV files from Excel or Google Sheets?</h3><p>Yes. Tab separated data is detected automatically, and you can also paste copied spreadsheet cells directly into the box.</p><h3>Does sorting change my downloaded file?</h3><p>No. Sorting and searching only change the view. Downloads always contain every row in the original order.</p><h3>Is my data uploaded?</h3><p>No. Parsing, searching and sorting all happen in your browser on your device. The file never leaves it.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/spreadsheet-excel-formulas-charts-xlsx.html">Spreadsheet</a></li><li><a href="https://tools.sreecharan.in/2026/05/json-formatter-and-validator-pretty.html">JSON Formatter and Validator</a></li><li><a href="https://tools.sreecharan.in/2026/05/excel-to-pdf-convert-xlsx-to-pdf-online.html">Excel to PDF Converter</a></li><li><a href="https://tools.sreecharan.in/2026/05/word-counter-live-word-character.html">Word Counter</a></li></ul></div>
