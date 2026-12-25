@@ -1,0 +1,79 @@
+<style>.nw{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.nw *{box-sizing:border-box}.nw-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.nw-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.nw label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.nw textarea,.nw input,.nw select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.nw textarea{min-height:96px;resize:vertical;line-height:1.6}.nw-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nw-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.nw button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.nw button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.nw-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.nw-out{margin-top:16px;border:1px solid rgba(249,115,22,.5);border-radius:12px;padding:16px;font-size:20px;font-weight:700;line-height:1.6;word-break:break-word;white-space:pre-wrap}.nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.nw-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.nw-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.nw-item .v{font-size:19px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.nw-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.nw-art h2{font-size:1.4rem;margin:28px 0 14px}.nw-art h3{font-size:1.1rem;margin:22px 0 8px}.nw-art p,.nw-art li{color:var(--text-secondary,#d6d2c6)}.nw-art a{color:#fb923c}@media(max-width:640px){.nw-card{padding:16px}.nw-row,.nw-grid{grid-template-columns:1fr}.nw button{flex:1 1 42%}.nw-out{font-size:17px}}</style><div class="nw"><div class="nw-card">
+<div class="nw-sub">Write an amount in words for a cheque, invoice or form. The Indian system with lakh and crore is the default, and you can switch to the international system with million and billion. Everything runs in your browser.</div>
+<label for="nw-amount">Amount</label><input id="nw-amount" inputmode="decimal" placeholder="For example 1234567.50">
+<div class="nw-row"><div><label for="nw-system">Number system</label><select id="nw-system"><option value="indian" selected>Indian, lakh and crore</option><option value="international">International, million and billion</option></select></div>
+<div><label for="nw-format">Output style</label><select id="nw-format"><option value="cheque" selected>Cheque style, Rupees and Paise</option><option value="plain">Plain number in words</option></select></div></div>
+<div class="nw-out" id="nw-out">Type an amount above.</div>
+<div class="nw-msg" id="nw-msg" role="status"></div>
+<div class="nw-btns"><button id="nw-copy" type="button">Copy words</button><button id="nw-sample1" type="button" class="sec">Sample 12,34,567</button><button id="nw-sample2" type="button" class="sec">Sample 1 lakh</button><button id="nw-sample3" type="button" class="sec">Sample 1 crore</button><button id="nw-clear" type="button" class="sec">Clear</button></div>
+</div></div><script>(function(){
+var ONES=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+var TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function below100(n){if(n<20)return ONES[n];var t=Math.floor(n/10),r=n%10;return TENS[t]+(r?' '+ONES[r]:'');}
+function below1000(n){var h=Math.floor(n/100),r=n%100;var parts=[];if(h)parts.push(ONES[h]+' Hundred');if(r)parts.push(below100(r));return parts.join(' ');}
+var INDIAN=[[100000000000000000n,'Shankh'],[1000000000000000n,'Padma'],[10000000000000n,'Neel'],[100000000000n,'Kharab'],[1000000000n,'Arab'],[10000000n,'Crore'],[100000n,'Lakh'],[1000n,'Thousand']];
+var INTL=[[1000000000000000000n,'Quintillion'],[1000000000000000n,'Quadrillion'],[1000000000000n,'Trillion'],[1000000000n,'Billion'],[1000000n,'Million'],[1000n,'Thousand']];
+function wordsFromBig(n,scales){if(n===0n)return 'Zero';var parts=[];
+for(var i=0;i<scales.length;i++){var value=scales[i][0],name=scales[i][1];
+if(n>=value){var q=n/value;n=n%value;parts.push(below1000(Number(q))+' '+name);}}
+if(n>0n)parts.push(below1000(Number(n)));return parts.join(' ');}
+function toWordsIndian(n){return wordsFromBig(BigInt(n),INDIAN);}
+function toWordsInternational(n){return wordsFromBig(BigInt(n),INTL);}
+function groupIndian(digits){if(digits.length<=3)return digits;var last=digits.slice(-3),rest=digits.slice(0,-3),parts=[];
+while(rest.length>2){parts.unshift(rest.slice(-2));rest=rest.slice(0,-2);}
+if(rest)parts.unshift(rest);return parts.join(',')+','+last;}
+function groupIntl(digits){var parts=[];while(digits.length>3){parts.unshift(digits.slice(-3));digits=digits.slice(0,-3);}
+if(digits)parts.unshift(digits);return parts.join(',');}
+function convert(input,system,format){var s=String(input).trim().replace(/[,\s]/g,'');
+if(!s)return{error:'',words:'',grouped:''};
+if(!/^-?\d+(\.\d+)?$/.test(s))return{error:'Type a number like 1234567 or 1234567.50. Letters and symbols are not accepted.',words:'',grouped:''};
+var neg=s[0]==='-';if(neg)s=s.slice(1);
+var dot=s.indexOf('.');var intPart=dot<0?s:s.slice(0,dot);var frac=dot<0?'':s.slice(dot+1);
+intPart=intPart.replace(/^0+(?=\d)/,'');
+if(intPart.length>19)return{error:'That number is too large for this tool. The limit is just under 100 Shankh in the Indian system.',words:'',grouped:''};
+var toWords=system==='international'?toWordsInternational:toWordsIndian;
+var grouped=(system==='international'?groupIntl(intPart):groupIndian(intPart));
+if(format==='cheque'){
+if(neg)return{error:'A cheque amount cannot be negative. Remove the minus sign.',words:'',grouped:grouped};
+if(frac.length>2)return{error:'Paise can have at most two decimal digits. Round the amount to two decimals first.',words:'',grouped:grouped};
+var paise=frac?(frac+'0').slice(0,2):'00';var paiseNum=parseInt(paise,10);
+var words='Rupees '+toWords(intPart);
+if(paiseNum>0)words+=' and Paise '+below100(paiseNum);
+words+=' Only';return{error:'',words:words,grouped:grouped};}
+var plain=(neg?'Minus ':'')+toWords(intPart);
+if(frac){plain+=' Point '+frac.split('').map(function(d){return ONES[parseInt(d,10)];}).join(' ');}
+return{error:'',words:plain,grouped:grouped};}
+function amountInWords(input,system){var r=convert(input,system||'indian','cheque');if(r.error)throw new Error(r.error);return r.words;}
+var amountEl=document.getElementById('nw-amount'),sysEl=document.getElementById('nw-system'),fmtEl=document.getElementById('nw-format'),out=document.getElementById('nw-out'),msg=document.getElementById('nw-msg');
+function render(){var r=convert(amountEl.value,sysEl.value,fmtEl.value);
+if(r.error){out.textContent='Check the amount.';msg.textContent=r.error;return;}
+if(!r.words){out.textContent='Type an amount above.';msg.textContent='';return;}
+out.textContent=r.words;
+msg.textContent='Grouped digits: '+r.grouped+(sysEl.value==='indian'?' in Indian grouping, where commas sit at thousand, lakh and crore.':' in international grouping, with a comma every three digits.');}
+amountEl.addEventListener('input',render);sysEl.addEventListener('change',render);fmtEl.addEventListener('change',render);
+function sample(v){amountEl.value=v;render();}
+document.getElementById('nw-copy').addEventListener('click',function(e){e.currentTarget.blur();var r=convert(amountEl.value,sysEl.value,fmtEl.value);
+if(!r.words){msg.textContent='Nothing to copy yet.';return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(r.words).then(function(){msg.textContent='Words copied.';},function(){msg.textContent=r.words;});}else{msg.textContent=r.words;}});
+document.getElementById('nw-sample1').addEventListener('click',function(e){e.currentTarget.blur();sample('1234567');});
+document.getElementById('nw-sample2').addEventListener('click',function(e){e.currentTarget.blur();sample('100000');});
+document.getElementById('nw-sample3').addEventListener('click',function(e){e.currentTarget.blur();sample('10000000');});
+document.getElementById('nw-clear').addEventListener('click',function(e){e.currentTarget.blur();amountEl.value='';render();});
+window.__toolboxNumberWords={toWordsIndian:toWordsIndian,toWordsInternational:toWordsInternational,amountInWords:amountInWords,groupIndian:groupIndian,groupIntl:groupIntl,convert:convert};
+})();</script><div class="nw-art"><h2>How to write an amount in words</h2>
+<p>Type the amount in digits, with paise after a decimal point if you need them. The words appear at once in cheque style: Rupees, then the amount, then Paise when there are any, then Only at the end. So 1234567 becomes Rupees Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven Only. Switch the output style to plain number in words when you need the number itself for a form, a contract or a school exercise, with decimals read digit by digit after the word Point. Copy words puts the result on your clipboard, ready to paste or to copy onto paper.</p>
+<h2>Indian system versus international system</h2>
+<p>The Indian system groups digits as thousand, lakh and crore. One lakh is 1,00,000 and one crore is 1,00,00,000, and the commas in Indian grouping show those steps: 12,34,567 is twelve lakh and a bit. The international system groups by thousand, million and billion, so the same value reads One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven. Indian bank cheques, invoices and government forms expect the Indian system. Use the international toggle only when the document you are filling asks for million and billion wording. This tool also goes past crore into arab, kharab, neel, padma and shankh for very large amounts.</p>
+<h2>Common use cases</h2>
+<ul><li><strong>Bank cheques.</strong> Get the amount in words exactly right, with paise and the closing Only.</li>
+<li><strong>Invoices and receipts.</strong> Add the standard amount in words line that customers and auditors expect.</li>
+<li><strong>Forms and agreements.</strong> Write a salary, a rent figure or a loan amount in words without a grouping mistake.</li>
+<li><strong>Learning place value.</strong> Compare lakh and crore wording against million and billion for the same digits.</li></ul>
+<h2>Honest limits</h2>
+<p>The tool writes words, and your bank still reads the cheque. Match the words against the digits yourself before you sign, because a mismatch between words and figures can make a bank return the cheque. Paise allow at most two decimal digits, and the tool asks you to round rather than rounding silently. Very large amounts stop just under 100 Shankh, far past any real cheque. Spelling follows the common Indian convention, lakh and crore, and some banks also accept lac style spellings. Nothing you type is uploaded. Conversion happens on your device.</p>
+<h2>FAQ</h2>
+<h3>How do I write 100000 in words?</h3><p>In the Indian system it is One Lakh, so a cheque reads Rupees One Lakh Only. In the international system the same digits are One Hundred Thousand.</p>
+<h3>How are paise written?</h3><p>Type two decimal digits, like 500.75, and the tool writes Rupees Five Hundred and Paise Seventy Five Only.</p>
+<h3>Why does the cheque line end with Only?</h3><p>Only closes the amount so nobody can add extra words after it. It is standard practice on Indian cheques and invoices.</p>
+<h3>Is anything uploaded?</h3><p>No. The converter runs fully in your browser and your amount stays on your device.</p>
+<h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/invoice-generator-create-professional.html">Invoice Generator</a></li><li><a href="https://tools.sreecharan.in/2026/05/compound-interest-calculator-investment.html">Compound Interest Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/05/loan-mortgage-calculator-amortization.html">Loan and Mortgage Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/05/expense-tracker-track-spending-by.html">Expense Tracker</a></li></ul></div>
