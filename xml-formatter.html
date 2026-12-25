@@ -1,0 +1,88 @@
+<style>.xf{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.xf *{box-sizing:border-box}.xf-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.xf-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.xf label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.xf textarea,.xf input,.xf select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.xf textarea{min-height:120px;resize:vertical;line-height:1.6}.xf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.xf-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.xf button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.xf button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.xf-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.xf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.xf-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.xf-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.xf-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.xf-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.xf-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.xf-art h2{font-size:1.4rem;margin:28px 0 14px}.xf-art h3{font-size:1.1rem;margin:22px 0 8px}.xf-art p,.xf-art li{color:var(--text-secondary,#d6d2c6)}.xf-art a{color:#fb923c}.xf-prev{overflow:auto;max-height:480px;margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px}.xf-prev table{border-collapse:collapse;width:100%;font-size:14px}.xf-prev th,.xf-prev td{border:1px solid rgba(255,255,255,.2);padding:8px 10px;text-align:left;white-space:nowrap}.xf-prev th{background:rgba(249,115,22,.18);position:sticky;top:0;cursor:pointer;min-height:44px}.xf-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.xf-check input{width:22px;height:22px;min-height:22px;flex:0 0 auto}@media(max-width:640px){.xf-card{padding:16px}.xf-row,.xf-grid{grid-template-columns:1fr}.xf button{flex:1 1 42%}}</style><div class="xf"><div class="xf-card">
+<div class="xf-sub">Paste XML and format it with clean indentation, minify it to one line, or check that it is well formed. Errors are explained in plain words with a line number where possible. Everything runs in your browser and nothing is uploaded.</div>
+<label for="xf-input">XML input</label><textarea id="xf-input" placeholder="&lt;root&gt;&lt;item&gt;value&lt;/item&gt;&lt;/root&gt;">&lt;catalog&gt;&lt;book id="1"&gt;&lt;title&gt;Toolbox Guide&lt;/title&gt;&lt;price currency="INR"&gt;499&lt;/price&gt;&lt;/book&gt;&lt;/catalog&gt;</textarea>
+<label for="xf-indent">Indent size</label><select id="xf-indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
+<div class="xf-btns"><button id="xf-format" type="button">Format XML</button><button id="xf-minify" type="button" class="sec">Minify</button><button id="xf-validate" type="button" class="sec">Validate</button><button id="xf-copy" type="button" class="sec">Copy output</button><button id="xf-download" type="button" class="sec">Download .xml</button><button id="xf-sample" type="button" class="sec">Sample</button><button id="xf-clear" type="button" class="sec">Clear</button></div>
+<label for="xf-output">Output</label><textarea id="xf-output" readonly placeholder="Formatted or minified XML appears here"></textarea>
+<div class="xf-prev" id="xf-preview"></div>
+<div class="xf-msg" id="xf-msg" role="status"></div>
+</div></div><script>(function(){
+function lineOf(s,idx){return String(s).slice(0,idx).split("\n").length;}
+function tokenize(s){var tokens=[],i=0;
+while(i<s.length){
+if(s.slice(i,i+4)==="<!--"){var e=s.indexOf("-->",i+4);if(e<0)return{error:"Unclosed comment starting at line "+lineOf(s,i)+"."};
+tokens.push({type:"comment",text:s.slice(i,e+3),index:i});i=e+3;}
+else if(s.slice(i,i+9)==="<![CDATA["){var e2=s.indexOf("]]>",i+9);if(e2<0)return{error:"Unclosed CDATA section starting at line "+lineOf(s,i)+"."};
+tokens.push({type:"cdata",text:s.slice(i,e2+3),index:i});i=e2+3;}
+else if(s.slice(i,i+2)==="<?"){var e3=s.indexOf("?>",i+2);if(e3<0)return{error:"Unclosed processing instruction starting at line "+lineOf(s,i)+"."};
+tokens.push({type:"pi",text:s.slice(i,e3+2),index:i});i=e3+2;}
+else if(s.slice(i,i+2)==="<!"){var e4=s.indexOf(">",i+2);if(e4<0)return{error:"Unclosed declaration starting at line "+lineOf(s,i)+"."};
+tokens.push({type:"decl",text:s.slice(i,e4+1),index:i});i=e4+1;}
+else if(s[i]==="<"){var e5=i+1,q=null;
+while(e5<s.length){var c=s[e5];if(q){if(c===q)q=null;}else if(c==='"'||c==="'")q=c;else if(c===">")break;e5++;}
+if(e5>=s.length)return{error:"Unclosed tag starting at line "+lineOf(s,i)+"."};
+var raw=s.slice(i,e5+1);
+if(raw.slice(0,2)==="</"){var nm=raw.slice(2,-1).trim();tokens.push({type:"close",name:nm,text:raw,index:i});}
+else if(raw.slice(-2)==="/>"){var nm2=raw.slice(1,-2).trim().split(/\s+/)[0];tokens.push({type:"self",name:nm2,text:raw,index:i});}
+else{var nm3=raw.slice(1,-1).trim().split(/\s+/)[0];tokens.push({type:"open",name:nm3,text:raw,index:i});}
+i=e5+1;}
+else{var e6=s.indexOf("<",i);if(e6<0)e6=s.length;var txt=s.slice(i,e6);
+if(txt.trim()!=="")tokens.push({type:"text",text:txt.trim(),index:i});i=e6;}}
+return{tokens:tokens};}
+function validateXml(s){s=String(s||"");
+if(!s.trim())return{valid:false,error:"Paste some XML first. The box is empty."};
+if(typeof DOMParser!=="undefined"){try{var doc=new DOMParser().parseFromString(s,"text/xml");
+var err=doc.getElementsByTagName("parsererror")[0];
+if(err){var m=String(err.textContent||"").replace(/\s+/g," ").trim();
+return{valid:false,error:"This XML is not well formed. Browser parser said: "+m};}
+return{valid:true,error:""};}catch(e){}}
+var t=tokenize(s);if(t.error)return{valid:false,error:t.error};
+var stack=[],roots=0;
+for(var i=0;i<t.tokens.length;i++){var tok=t.tokens[i];
+if(tok.type==="open"){if(!stack.length)roots++;stack.push(tok);}
+else if(tok.type==="self"){if(!stack.length)roots++;}
+else if(tok.type==="close"){var top=stack.pop();
+if(!top)return{valid:false,error:"Closing tag </"+tok.name+"> at line "+lineOf(s,tok.index)+" has no matching opening tag."};
+if(top.name!==tok.name)return{valid:false,error:"Mismatched tags at line "+lineOf(s,tok.index)+": expected </"+top.name+"> but found </"+tok.name+">."};}}
+if(stack.length){var un=stack[stack.length-1];
+return{valid:false,error:"Tag <"+un.name+"> opened at line "+lineOf(s,un.index)+" is never closed."};}
+if(roots===0)return{valid:false,error:"No root element found. XML needs one root element wrapping everything."};
+if(roots>1)return{valid:false,error:"Found "+roots+" root elements. XML allows exactly one root element."};
+return{valid:true,error:""};}
+function indentStr(kind){if(kind==="4")return "    ";if(kind==="tab")return "\t";return "  ";}
+function formatXml(s,kind){s=String(s||"");var v=validateXml(s);if(!v.valid)return{ok:false,error:v.error,output:""};
+var t=tokenize(s);var unit=indentStr(kind||"2");var lines=[],depth=0;var toks=t.tokens;
+for(var i=0;i<toks.length;i++){var tok=toks[i];
+if(tok.type==="close"){depth=Math.max(0,depth-1);lines.push(unit.repeat(depth)+tok.text);}
+else if(tok.type==="open"){
+var n1=toks[i+1],n2=toks[i+2];
+if(n1&&n1.type==="text"&&n2&&n2.type==="close"&&n2.name===tok.name){
+lines.push(unit.repeat(depth)+tok.text+n1.text+n2.text);i+=2;}
+else if(n1&&n1.type==="close"&&n1.name===tok.name){
+lines.push(unit.repeat(depth)+tok.text+n1.text);i+=1;}
+else{lines.push(unit.repeat(depth)+tok.text);depth++;}}
+else{lines.push(unit.repeat(depth)+tok.text);}}
+return{ok:true,error:"",output:lines.join("\n")};}
+function minifyXml(s){s=String(s||"");var v=validateXml(s);if(!v.valid)return{ok:false,error:v.error,output:""};
+return{ok:true,error:"",output:s.replace(/>\s+</g,"><").trim()};}
+function highlightXml(s){var esc=String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+return esc.replace(/(&lt;\/?)([A-Za-z_][\w:.-]*)/g,'$1<span style="color:#fb923c">$2</span>');}
+window.__toolboxXmlFormatter={validateXml:validateXml,formatXml:formatXml,minifyXml:minifyXml,highlightXml:highlightXml,tokenize:tokenize};
+var input=document.getElementById("xf-input"),output=document.getElementById("xf-output"),indentSel=document.getElementById("xf-indent"),msg=document.getElementById("xf-msg"),prev=document.getElementById("xf-preview");
+function show(r,verb){if(!r.ok){output.value="";prev.innerHTML="";msg.textContent=r.error;return;}
+output.value=r.output;prev.innerHTML="<pre style=\"margin:0;padding:14px;overflow:auto;font-size:13px;line-height:1.6\">"+highlightXml(r.output)+"</pre>";
+msg.textContent=verb+" done. "+r.output.split("\n").length+" lines, "+r.output.length+" characters. The XML is well formed.";}
+document.getElementById("xf-format").addEventListener("click",function(e){e.currentTarget.blur();show(formatXml(input.value,indentSel.value),"Formatting");});
+document.getElementById("xf-minify").addEventListener("click",function(e){e.currentTarget.blur();show(minifyXml(input.value),"Minifying");});
+document.getElementById("xf-validate").addEventListener("click",function(e){e.currentTarget.blur();var v=validateXml(input.value);
+msg.textContent=v.valid?"Valid. This XML is well formed: tags nest correctly and there is one root element. That is not the same as schema valid.":v.error;});
+document.getElementById("xf-copy").addEventListener("click",function(e){e.currentTarget.blur();if(!output.value){msg.textContent="Format or minify first, then copy.";return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(function(){msg.textContent="XML copied.";},function(){msg.textContent="Copy failed. Select the output and copy it manually.";});}
+else{output.select();msg.textContent="Output selected. Copy it with your keyboard.";}});
+document.getElementById("xf-download").addEventListener("click",function(e){e.currentTarget.blur();if(!output.value){msg.textContent="Format or minify first, then download.";return;}
+var blob=new Blob([output.value],{type:"application/xml"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="formatted.xml";a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},500);});
+document.getElementById("xf-sample").addEventListener("click",function(e){e.currentTarget.blur();
+input.value='<catalog><book id="1"><title>Toolbox Guide</title><price currency="INR">499</price></book><book id="2"><title>XML Basics</title><price currency="INR">299</price></book></catalog>';});
+document.getElementById("xf-clear").addEventListener("click",function(e){e.currentTarget.blur();input.value="";output.value="";prev.innerHTML="";msg.textContent="";});
+})();</script><div class="xf-art"><h2>How to use the XML formatter</h2><p>Paste your XML into the top box. Pick an indent size, then tap Format XML to spread the document over readable lines with each nested level stepped in. Tap Minify to squeeze it back to a compact form with the whitespace between tags removed, which is what you want before sending it over a network or pasting it into a config value. Tap Validate when you only need to know whether the document is well formed. The highlighted preview colours tag names so structure is easy to scan on a phone. Copy the output or download it as an .xml file. If something is wrong, the message names the problem and the line, instead of dumping a raw parser error at you.</p><h2>What well formed actually means</h2><p>XML has strict housekeeping rules. Every opening tag needs a matching closing tag with the same spelling and case, tags must nest without crossing, attribute values need quotes, and exactly one root element wraps the whole document. A document that follows those rules is called well formed, and that is what this tool checks, using the browser parser where available. Well formed is not the same as schema valid. A schema, such as an XSD file, adds meaning rules on top: which elements are allowed, in what order, and whether a price must be a number. This tool does not load schemas, so a well formed result means the document will parse, not that a receiving system will accept its contents. Text only elements stay on one line when formatted, which keeps leaf values readable.</p><h2>Common use cases</h2><ul><li><strong>Reading an API response.</strong> Turn a one line XML payload from a payment, shipping or government API into something you can actually inspect.</li><li><strong>Fixing a config file.</strong> Find the unclosed or mismatched tag in a sitemap, feed or Android layout file from the line number in the error.</li><li><strong>Shrinking before sending.</strong> Minify a feed or request body to cut its size without changing its meaning.</li><li><strong>Checking a sitemap or RSS feed.</strong> Confirm the file parses before you submit it to a search console or feed reader.</li></ul><h2>Honest limits</h2><p>Formatting changes whitespace only. Element order, attribute order, comments, CDATA sections and processing instructions are kept as they are. Mixed content, where text and child elements sit side by side in one parent, is laid out line by line, which can change how that text reads when rendered, so check mixed documents after formatting. The validator reports the first problem it finds, not every problem, so fix one error and validate again. There is no schema validation, no XPath querying and no conversion to JSON here. Very large documents, several megabytes of XML, may feel slow on a phone because everything runs locally. Nothing is uploaded. Your XML, which may contain keys or customer data, stays on your device.</p><h2>FAQ</h2><h3>Why does it say mismatched tags?</h3><p>A closing tag does not match the most recent opening tag. The message names both tags and the line. XML is case sensitive, so a capital letter difference counts as a mismatch.</p><h3>Does formatting change my data?</h3><p>Only whitespace between tags changes. Tag names, attributes, text values, comments and CDATA are preserved exactly.</p><h3>Is well formed the same as valid?</h3><p>No. Well formed means the syntax parses. Schema valid means the contents also follow a schema such as XSD. This tool checks the first, not the second.</p><h3>Is my XML uploaded?</h3><p>No. Formatting, minifying and validation all run in your browser. Nothing leaves your device.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/json-formatter-and-validator-pretty.html">JSON Formatter and Validator</a></li><li><a href="https://tools.sreecharan.in/2026/05/sql-formatter-and-beautifier-online-free.html">SQL Formatter and Beautifier</a></li><li><a href="https://tools.sreecharan.in/2026/05/css-js-html-minifier-and-beautifier.html">CSS JS HTML Minifier and Beautifier</a></li><li><a href="https://tools.sreecharan.in/2026/05/yaml-to-json-and-json-to-yaml-converter.html">YAML to JSON Converter</a></li></ul></div>
