@@ -1,0 +1,63 @@
+<style>.tr{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.tr *{box-sizing:border-box}.tr-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.tr-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.tr label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.tr textarea,.tr input[type=text],.tr input[type=number],.tr select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.tr textarea{min-height:90px;resize:vertical}.tr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.tr button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.tr button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.tr-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.tr-out{width:100%;min-height:140px;margin-top:8px;white-space:pre-wrap;word-break:break-word}.tr-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.tr-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.tr-art h2{font-size:1.4rem;margin:28px 0 14px}.tr-art h3{font-size:1.1rem;margin:22px 0 8px}.tr-art p,.tr-art li{color:var(--text-secondary,#d6d2c6)}.tr-art a{color:#fb923c}.tr-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.tr-check input{width:22px;height:22px;flex:0 0 auto}@media(max-width:640px){.tr-card{padding:16px}.tr-row{grid-template-columns:1fr}.tr button{flex:1 1 42%}}</style><div class="tr"><div class="tr-card">
+<div class="tr-sub">Repeat any text, word, emoji or line as many times as you need, with spaces, new lines or your own separator. Copy the result or download it as a text file. Everything runs in your browser.</div>
+<label for="tr-text">Text to repeat</label><textarea id="tr-text">Happy Birthday!</textarea>
+<div class="tr-row"><div><label for="tr-count">How many times</label><input type="number" id="tr-count" value="10" min="1" max="10000"></div>
+<div><label for="tr-sep">Separator</label><select id="tr-sep"><option value="space">Space</option><option value="newline">New line</option><option value="none">Nothing, joined directly</option><option value="comma">Comma and space</option><option value="custom">Custom text</option></select></div></div>
+<div id="tr-custom-wrap" style="display:none"><label for="tr-custom">Custom separator</label><input type="text" id="tr-custom" value=" | "></div>
+<div class="tr-check"><input type="checkbox" id="tr-number"><label for="tr-number" style="margin:0">Number each repeat, like 1. text 2. text</label></div>
+<label for="tr-out">Result</label><textarea class="tr-out" id="tr-out" readonly></textarea>
+<div class="tr-btns"><button id="tr-copy" type="button">Copy result</button><button id="tr-download" type="button" class="sec">Download .txt</button></div>
+<div class="tr-msg" id="tr-msg" role="status"></div>
+<div class="tr-warn">Output is capped at 200,000 characters so the page stays fast. Flooding chats, comments or inboxes with repeated text can get accounts muted or banned. Use it for testing, design filler and fun messages to people who will enjoy them.</div>
+</div></div>
+<article class="tr-art">
+<h2>How to repeat text</h2>
+<p>Sometimes you need the same word or line many times: a birthday message wall, filler for a design mockup, test data for a form, or a hundred lines of practice writing. Typing it by hand is slow and copy-paste on a phone is worse. This tool repeats your text instantly, exactly the count you ask for, in the layout you choose.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Type or paste the text. It can be one word, a sentence, an emoji or several lines.</li>
+<li>Set how many times, from 1 to 10,000.</li>
+<li>Pick a separator. Space suits messages, new line suits lists, nothing joins the repeats into one long string, and custom lets you put anything between repeats, like a heart or a pipe symbol.</li>
+<li>Tick numbering if you want each repeat labelled, which helps when you are checking counts in test data.</li>
+<li>Tap Copy result and paste anywhere, or download a .txt file for larger output.</li>
+</ol>
+<p>The result updates as you type, and the message under the buttons tells you the final character and word count. If your text times the count would pass 200,000 characters, the tool stops at the cap and says so, instead of freezing your browser tab.</p>
+<h2>Common uses</h2>
+<ul>
+<li>Birthday, anniversary and festival messages with a name or wish repeated in a pattern.</li>
+<li>Placeholder text for posters, banners and app mockups when lorem ipsum looks too plain.</li>
+<li>Test data: long inputs for checking character limits, wrapping and scrolling in forms.</li>
+<li>Practice sheets, affirmations and lines for handwriting or typing drills.</li>
+<li>Building separator lines, borders and ASCII style decoration for notes and READMEs.</li>
+<li>Checking how a chat app, comment box or caption handles very long text.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>Repeated text is still just text. It will not bypass character limits, spam filters or rate limits on any platform, and many apps collapse or truncate long repeated messages. Sending huge blocks to people who did not ask for them is spam, and platforms punish it. Keep the fun consensual.</p>
+<p>The 200,000 character cap is deliberate. Bigger output makes phones stutter and clipboards fail silently. If you truly need megabytes of repeated text for load testing, a one line script on a computer is the right tool, not a browser page. Also note that emoji and some scripts count as multiple characters in the cap, so the repeat count may stop earlier than the raw number suggests.</p>
+<h2>Frequently asked questions</h2>
+<h3>How many times can I repeat?</h3>
+<p>Up to 10,000 repeats, as long as the total stays under 200,000 characters. A short word like hi can repeat the full 10,000 times. A long paragraph will hit the character cap first, and the tool tells you the count it actually produced.</p>
+<h3>Can I repeat emojis?</h3>
+<p>Yes. Paste any emoji and it repeats like normal text. With no separator you get a solid emoji wall, which is the classic use. Keep the count reasonable, because some chat apps render thousands of emojis very slowly.</p>
+<h3>What does numbering do exactly?</h3>
+<p>Each repeat gets its position in front, like 1. Happy Birthday! then 2. Happy Birthday! with your chosen separator between items. It is handy for test lists where you need to see at a glance whether item 500 rendered correctly.</p>
+<h3>Is my text sent anywhere?</h3>
+<p>No. The repetition happens in your browser and the download is generated on your device. Nothing is uploaded or stored.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://tools.sreecharan.in/2026/05/word-counter-live-word-character.html">Word Counter</a> to count words and characters in any text.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/lorem-ipsum-generator-placeholder-text.html">Lorem Ipsum Generator</a> for classic placeholder paragraphs.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/text-to-handwriting-converter.html">Text to Handwriting Converter</a> to turn repeated lines into a handwritten page.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/case-converter-uppercase-lowercase.html">Case Converter</a> to change uppercase, lowercase and title case.</li>
+</ul>
+</article>
+<script>(function(){var textEl=document.getElementById('tr-text'),countEl=document.getElementById('tr-count'),sepEl=document.getElementById('tr-sep'),customEl=document.getElementById('tr-custom'),customWrap=document.getElementById('tr-custom-wrap'),numEl=document.getElementById('tr-number'),out=document.getElementById('tr-out'),msg=document.getElementById('tr-msg');var CAP=200000;
+function separator(){var v=sepEl.value;if(v==='space')return' ';if(v==='newline')return'\n';if(v==='comma')return', ';if(v==='custom')return customEl.value;return'';}
+function repeatText(text,count,sep,numbered){var parts=[],total=0,made=0;for(var i=1;i<=count;i++){var item=numbered?(i+'. '+text):text;var add=item.length+(made?sep.length:0);if(total+add>CAP)break;parts.push(item);total+=add;made++;}return{result:parts.join(sep),made:made};}
+function render(){customWrap.style.display=sepEl.value==='custom'?'block':'none';var count=Math.max(1,Math.min(10000,Math.floor(Number(countEl.value)||1)));var r=repeatText(textEl.value,count,separator(),numEl.checked);out.value=r.result;var words=r.result.trim()?r.result.trim().split(/\s+/).length:0;msg.textContent='Repeated '+r.made+' time(s). Result is '+r.result.length+' characters, about '+words+' words.'+(r.made<count?' Stopped at the 200,000 character cap.':'');}
+[textEl,countEl,sepEl,customEl,numEl].forEach(function(el){el.addEventListener('input',render);});
+document.getElementById('tr-copy').addEventListener('click',function(){out.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(function(){msg.textContent='Copied. Paste it anywhere.';});}else{document.execCommand('copy');msg.textContent='Copied. Paste it anywhere.';}});
+document.getElementById('tr-download').addEventListener('click',function(){var blob=new Blob([out.value],{type:'text/plain'});var a=document.createElement('a');a.download='repeated-text.txt';a.href=URL.createObjectURL(blob);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});
+render();
+window.__toolboxTextRepeater={repeatText:repeatText,CAP:CAP};
+})();</script>

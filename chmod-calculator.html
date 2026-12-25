@@ -1,0 +1,108 @@
+<style>.cm{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.cm *{box-sizing:border-box}.cm-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.cm-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cm label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.cm textarea,.cm input[type=text],.cm input[type=number],.cm input[type=url],.cm select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.cm textarea{min-height:90px;resize:vertical}.cm-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cm-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.cm-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cm button,.cm-dl{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;text-decoration:none}.cm button.sec,.cm-dl.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.cm-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cm-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.cm-out{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;margin-top:10px;line-height:1.65;word-break:break-word}.cm-out b{color:#fb923c}.cm table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.cm td,.cm th{border:1px solid rgba(255,255,255,.14);padding:10px;text-align:left;word-break:break-all}.cm th{color:#fb923c;width:38%}.cm-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700}.cm-check input{width:22px;height:22px;flex:0 0 auto}.cm-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.cm-art h2{font-size:1.4rem;margin:28px 0 14px}.cm-art h3{font-size:1.1rem;margin:22px 0 8px}.cm-art p,.cm-art li{color:var(--text-secondary,#d6d2c6)}.cm-art a{color:#fb923c}.cm img{max-width:100%;height:auto;border-radius:10px;display:block}@media(max-width:640px){.cm-card{padding:16px}.cm-row,.cm-row3{grid-template-columns:1fr}.cm button{flex:1 1 42%}}</style><div class="cm"><div class="cm-card">
+<div class="cm-sub">Convert Linux file permissions between the number form like 755, the letter form like rwxr-xr-x, and tick boxes. Get the exact chmod command and a plain English reading. Everything runs in your browser.</div>
+<div class="cm-row"><div><label for="cm-num">Numeric mode (3 or 4 digits)</label><input type="text" id="cm-num" value="755"></div>
+<div><label for="cm-sym">Symbolic mode (9 or 10 characters)</label><input type="text" id="cm-sym" value="rwxr-xr-x"></div></div>
+<div class="cm-row3" id="cm-boxes"></div>
+<div class="cm-row3">
+<div class="cm-check"><input type="checkbox" id="cm-setuid"><label for="cm-setuid" style="margin:0">Setuid (4000)</label></div>
+<div class="cm-check"><input type="checkbox" id="cm-setgid"><label for="cm-setgid" style="margin:0">Setgid (2000)</label></div>
+<div class="cm-check"><input type="checkbox" id="cm-sticky"><label for="cm-sticky" style="margin:0">Sticky bit (1000)</label></div></div>
+<label for="cm-file">File or folder name for the command</label><input type="text" id="cm-file" value="file.txt">
+<div id="cm-results"></div>
+<div class="cm-btns"><button id="cm-copy" type="button">Copy chmod command</button></div>
+<div class="cm-msg" id="cm-msg" role="status"></div>
+<div class="cm-warn">Permissions decide who can read, change or run a file. 777 lets everyone do everything and is almost never the right answer on a server. This tool only converts notation; it does not touch any real file.</div>
+</div></div>
+<article class="cm-art">
+<h2>How to use the chmod calculator</h2>
+<p>Every file on Linux and macOS carries nine permission bits: read, write and execute for the owner, for the group, and for everyone else. The chmod command sets those bits, and it accepts two notations. The numeric form packs each set of three bits into one digit, because read is worth 4, write is worth 2 and execute is worth 1. The symbolic form writes the letters out, like rwxr-xr-x. Both mean the same thing, and this calculator converts between them in both directions while explaining in plain words who gets which access.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Type a numeric mode such as 755 or 644, or type the symbolic form such as rwxr-xr-x. The other box, the tick boxes and the command all update together.</li>
+<li>Or tick and untick read, write and execute for owner, group and others, and watch the number change. This is the fastest way to learn what each digit means.</li>
+<li>Add the special bits only if you need them: setuid, setgid and the sticky bit become a fourth leading digit.</li>
+<li>Type your file or folder name, then copy the finished chmod command and paste it into your terminal.</li>
+<li>Read the plain English summary before you run anything, so you know exactly who can do what.</li>
+</ol>
+<p>The two modes you will meet most are 755 and 644. 755 is rwxr-xr-x: the owner can do everything, everyone else can read and run but not change. That suits programs and folders. 644 is rw-r--r--: the owner can read and write, everyone else can only read. That suits normal documents and web files. If a guide tells you to use 777, stop and think, because that gives every user on the machine full access including write.</p>
+<h2>Common uses</h2>
+<ul>
+<li>Fixing a script that will not run because the execute bit is missing, usually chmod 755.</li>
+<li>Setting web server files to 644 and folders to 755, the standard pairing most hosts expect.</li>
+<li>Locking down a private key or config file to 600 so only the owner can read it.</li>
+<li>Reading an ls -l listing and turning rwxr-x--- into the number 750 for a config file.</li>
+<li>Checking what a permission string in a tutorial really grants before you copy the command.</li>
+<li>Learning the 4, 2, 1 values for exams and interviews with instant feedback from the tick boxes.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>This tool converts notation only. It cannot see your files, your user accounts or your groups, and it does not run chmod for you. Ownership, access control lists and SELinux or AppArmor rules can all restrict access further than these nine bits suggest, so a file can still refuse access even with generous permissions.</p>
+<p>The special bits need care. Setuid on a program runs it with the file owner powers, which is useful for a few system tools and dangerous elsewhere. The sticky bit on a shared folder such as /tmp stops users deleting each other files. The symbolic form here is the plain nine or ten character string from ls -l; the other symbolic syntax, like chmod u+x or chmod go-w, changes bits relative to the current state and is not converted here because it depends on the starting mode.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is each digit worked out?</h3>
+<p>Add 4 for read, 2 for write and 1 for execute. Read plus write is 6, read plus execute is 5, all three is 7, and none is 0. The three digits are owner, group and others, in that order.</p>
+<h3>What do the s and t letters mean in a listing?</h3>
+<p>An s in an execute position means setuid or setgid is on. A t in the last execute position means the sticky bit is on. Capital S or T means the special bit is on but execute is off, which is usually a mistake worth fixing.</p>
+<h3>Is 777 ever safe?</h3>
+<p>On a throwaway test folder on your own machine, maybe. On a server, a shared host or anything holding private data, no. Give the narrowest access that works: 755 for folders and programs, 644 for files, 600 for secrets.</p>
+<h3>Does this change permissions on my computer?</h3>
+<p>No. Everything runs in your browser and only produces text for you to copy. Nothing is uploaded and no file is touched.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://tools.sreecharan.in/2026/05/cron-schedule-visualizer-visual-cron.html">Cron Schedule Visualizer</a> for the other classic Unix notation.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/regex-tester.html">Regex Tester</a> for testing patterns before they hit your scripts.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/hash-generator-sha-256-sha-512-checksum.html">Hash Generator</a> to checksum files you download.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/password-generator-strong-random.html">Password Generator</a> for strong server passwords.</li>
+</ul>
+</article>
+<script>(function(){
+var WHO=['Owner','Group','Others'],BITS=[['r',4,'read'],['w',2,'write'],['x',1,'execute']];
+function numToSym(num){
+ if(!/^[0-7]{3,4}$/.test(String(num).trim()))return null;
+ var s=String(num).trim(),special=s.length===4?Number(s.charAt(0)):0,digits=s.slice(-3),out='';
+ for(var i=0;i<3;i++){var d=Number(digits.charAt(i));out+=(d&4)?'r':'-';out+=(d&2)?'w':'-';
+  var x=(d&1)?'x':'-';
+  if(i===0&&(special&4))x=(d&1)?'s':'S';
+  if(i===1&&(special&2))x=(d&1)?'s':'S';
+  if(i===2&&(special&1))x=(d&1)?'t':'T';
+  out+=x;}
+ return out;
+}
+function symToNum(sym){
+ var s=String(sym).trim();if(s.length===10)s=s.slice(1);
+ if(!/^[r-][w-][xXsS-][r-][w-][xXsS-][r-][w-][xXtT-]$/.test(s))return null;
+ var special=0,digits='';
+ if(s.charAt(2)==='s'||s.charAt(2)==='S')special+=4;
+ if(s.charAt(5)==='s'||s.charAt(5)==='S')special+=2;
+ if(s.charAt(8)==='t'||s.charAt(8)==='T')special+=1;
+ for(var i=0;i<3;i++){var d=0;if(s.charAt(i*3)==='r')d+=4;if(s.charAt(i*3+1)==='w')d+=2;if('xst'.indexOf(s.charAt(i*3+2))>=0)d+=1;digits+=d;}
+ return (special?String(special):'')+digits;
+}
+function describe(num){var s=String(num).slice(-3),parts=[];for(var i=0;i<3;i++){var d=Number(s.charAt(i)),acts=[];BITS.forEach(function(b){if(d&b[1])acts.push(b[2]);});parts.push(WHO[i]+' can '+(acts.length?acts.join(', '):'do nothing'));}return parts.join('. ')+'.';}
+var boxes=document.getElementById('cm-boxes'),html='';
+WHO.forEach(function(w,i){html+='<div><label>'+w+'</label>';BITS.forEach(function(b){html+='<div class="cm-check"><input type="checkbox" id="cm-'+i+'-'+b[0]+'"><label for="cm-'+i+'-'+b[0]+'" style="margin:0">'+b[2]+' ('+b[1]+')</label></div>';});html+='</div>';});
+boxes.innerHTML=html;
+var numEl=document.getElementById('cm-num'),symEl=document.getElementById('cm-sym'),fileEl=document.getElementById('cm-file');
+function currentNum(){var n=numEl.value.trim();return numToSym(n)?n:null;}
+function syncFromNum(){
+ var n=currentNum(),msg=document.getElementById('cm-msg');
+ if(!n){msg.textContent='Enter a numeric mode with 3 or 4 digits, each digit 0 to 7, or a symbolic mode like rwxr-xr-x.';document.getElementById('cm-results').innerHTML='';return;}
+ msg.textContent='';var sym=numToSym(n);if(document.activeElement!==symEl)symEl.value=sym;
+ var digits=n.slice(-3),special=n.length===4?Number(n.charAt(0)):0;
+ WHO.forEach(function(w,i){var d=Number(digits.charAt(i));BITS.forEach(function(b){document.getElementById('cm-'+i+'-'+b[0]).checked=!!(d&b[1]);});});
+ document.getElementById('cm-setuid').checked=!!(special&4);document.getElementById('cm-setgid').checked=!!(special&2);document.getElementById('cm-sticky').checked=!!(special&1);
+ var cmd='chmod '+n+' '+(fileEl.value.trim()||'file.txt');
+ document.getElementById('cm-results').innerHTML='<div class="cm-out"><b>'+n+'</b> is <b>'+sym+'</b><br>'+describe(n)+'<br><code>'+cmd.replace(/</g,'&lt;')+'</code></div>';
+}
+function syncFromBoxes(){
+ var special=(document.getElementById('cm-setuid').checked?4:0)+(document.getElementById('cm-setgid').checked?2:0)+(document.getElementById('cm-sticky').checked?1:0),digits='';
+ WHO.forEach(function(w,i){var d=0;BITS.forEach(function(b){if(document.getElementById('cm-'+i+'-'+b[0]).checked)d+=b[1];});digits+=d;});
+ numEl.value=(special?String(special):'')+digits;syncFromNum();
+}
+numEl.addEventListener('input',syncFromNum);fileEl.addEventListener('input',syncFromNum);
+symEl.addEventListener('input',function(){var n=symToNum(symEl.value);if(n){numEl.value=n;syncFromNum();}else{document.getElementById('cm-msg').textContent='Symbolic mode needs 9 characters like rwxr-xr-x, with r, w, x or a dash in each position.';}});
+WHO.forEach(function(w,i){BITS.forEach(function(b){document.getElementById('cm-'+i+'-'+b[0]).addEventListener('change',syncFromBoxes);});});
+['cm-setuid','cm-setgid','cm-sticky'].forEach(function(id){document.getElementById(id).addEventListener('change',syncFromBoxes);});
+document.getElementById('cm-copy').addEventListener('click',function(){var n=currentNum();if(!n)return;var cmd='chmod '+n+' '+(fileEl.value.trim()||'file.txt');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cmd);}document.getElementById('cm-msg').textContent='Copied: '+cmd;});
+syncFromNum();
+window.__toolboxChmod={numToSym:numToSym,symToNum:symToNum,describe:describe};
+})();</script>

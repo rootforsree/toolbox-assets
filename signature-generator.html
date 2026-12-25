@@ -1,0 +1,69 @@
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Great+Vibes&family=Kalam&display=swap" rel="stylesheet"><style>.sg{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.sg *{box-sizing:border-box}.sg-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.sg-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.sg label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.sg input[type=text],.sg select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.sg input[type=color]{width:64px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:transparent}.sg input[type=range]{width:100%;min-height:44px}.sg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sg button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.sg button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.sg-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.sg canvas{width:100%;height:auto;border:1px dashed rgba(255,255,255,.35);border-radius:12px;background:#fff;touch-action:none;margin-top:8px}.sg-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.sg-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.sg-art h2{font-size:1.4rem;margin:28px 0 14px}.sg-art h3{font-size:1.1rem;margin:22px 0 8px}.sg-art p,.sg-art li{color:var(--text-secondary,#d6d2c6)}.sg-art a{color:#fb923c}.sg-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.sg-check input{width:22px;height:22px;flex:0 0 auto}@media(max-width:640px){.sg-card{padding:16px}.sg-row{grid-template-columns:1fr}.sg button{flex:1 1 42%}}</style><div class="sg"><div class="sg-card">
+<div class="sg-sub">Type your name and turn it into a signature image, or draw your signature with a mouse or finger. Download a PNG and paste it into documents. Everything runs in your browser.</div>
+<label for="sg-name">Your name</label><input type="text" id="sg-name" value="Sree Charan" maxlength="60" autocomplete="off">
+<div class="sg-row"><div><label for="sg-font">Signature style</label><select id="sg-font"><option value="Caveat">Caveat, casual handwriting</option><option value="Dancing Script">Dancing Script, flowing</option><option value="Great Vibes">Great Vibes, formal script</option><option value="Kalam">Kalam, marker style</option></select></div>
+<div><label for="sg-color">Ink color</label><input type="color" id="sg-color" value="#1a1a2e"></div></div>
+<label for="sg-size">Size</label><input type="range" id="sg-size" min="40" max="140" value="84">
+<canvas id="sg-canvas" width="900" height="300" aria-label="Signature preview and drawing pad"></canvas>
+<div class="sg-check"><input type="checkbox" id="sg-transparent" checked><label for="sg-transparent" style="margin:0">Transparent background in the PNG</label></div>
+<div class="sg-btns"><button id="sg-download" type="button">Download PNG</button><button id="sg-draw" type="button" class="sec">Draw my own instead</button><button id="sg-clear" type="button" class="sec">Clear drawing</button></div>
+<div class="sg-msg" id="sg-msg" role="status"></div>
+<div class="sg-warn">A typed signature image is a picture of a name, not a secure digital signature. It carries no identity proof and no tamper protection. Banks, courts and employers may reject it. For anything that matters, check what the receiver accepts first, and never sign a document you have not read.</div>
+</div></div>
+<article class="sg-art">
+<h2>How to make a signature image</h2>
+<p>Many forms, offer letters, school documents and internal approvals only need a picture of your signature placed on a line. Printing the page, signing it with a pen and scanning it back takes ten minutes and a printer you may not own. This tool makes that picture in seconds, two ways: type your name in a handwriting style font, or draw your real signature on the pad with a mouse, trackpad or finger.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Type your name in the name box. Use the exact spelling the document expects.</li>
+<li>Pick a style. Caveat looks like quick everyday handwriting, Dancing Script flows more, Great Vibes is formal and loopy, and Kalam looks like a marker.</li>
+<li>Choose an ink color. Dark blue or black reads as pen ink on white paper and survives printing and photocopying best.</li>
+<li>Move the size slider until the signature fills the box without touching the edges. Long names shrink automatically so nothing gets cut off.</li>
+<li>Keep transparent background ticked if you will paste the signature over a document. Untick it for a plain white background.</li>
+<li>Tap Download PNG, then insert the image into your PDF or document and drag it onto the signature line.</li>
+</ol>
+<h3>Drawing your own</h3>
+<p>Tap Draw my own instead and the box becomes a drawing pad. Sign slowly with a finger on a phone or a mouse on a laptop. Slow strokes look steadier than fast ones, and most people need two or three tries. Clear drawing wipes the pad without touching your typed version. A drawn signature looks personal in a way a font never will, because fonts repeat the same letter shapes for everyone.</p>
+<h2>Common uses</h2>
+<ul>
+<li>Signing offer letters, joining forms and HR paperwork that arrive as PDFs.</li>
+<li>Adding a signature to invoices, quotations and delivery notes you send customers.</li>
+<li>College and school forms, hostel applications and permission letters.</li>
+<li>Email sign-offs and letters where a handwritten touch looks warmer than plain text.</li>
+<li>Watermarking your own photos or artwork with a small signature in a corner.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>This image proves nothing about who placed it. Anyone can type any name here, which is exactly why serious documents use verified e-signature services that record identity, time and document changes. A pasted picture also gives no protection if someone edits the document after you sign. Treat it like a scanned pen signature, because that is all it is.</p>
+<p>Some receivers insist on wet ink, a specific portal, or a signature that matches bank records. A font signature will not match your bank specimen, and a mismatch can delay cheques and account changes. When in doubt, ask the receiver before you send. Also keep your signature PNG private. Anyone holding the file can paste your signature anywhere, so store it like a password and delete copies from shared folders and chat threads.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is a typed signature legally valid?</h3>
+<p>It depends on the country, the document and the receiver. Many everyday agreements accept an image of a signature as a sign of intent. Property, court and banking documents often need more. This tool cannot give legal advice, so confirm with the receiver for anything valuable.</p>
+<h3>Why does my long name look small?</h3>
+<p>The tool shrinks the text to fit the 900 pixel wide canvas so no letters get clipped. Shorten to initials plus surname, or accept the smaller size. On the final document you can scale the image up, though very large scaling will soften the edges.</p>
+<h3>Transparent or white background?</h3>
+<p>Transparent is best for placing over documents, because the page shows through around the strokes. White is safer for email and for systems that flatten images badly. If a portal shows a black box around your signature, switch to white and download again.</p>
+<h3>Does my name get uploaded anywhere?</h3>
+<p>No. The drawing and the PNG export happen on your device. The handwriting fonts load from Google Fonts, but your name and signature never leave the browser.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://tools.sreecharan.in/2026/05/pdf-sign-sign-pdf-online-free.html">Sign PDF</a> to place your signature straight onto a PDF page.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/text-to-handwriting-converter.html">Text to Handwriting Converter</a> for full handwritten pages.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/image-resizer-resize-to-exact-kb-pixels.html">Image Resizer</a> to shrink the PNG to a portal size limit.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/image-to-base64-encode-images-online.html">Image to Base64</a> to embed the signature in HTML or email.</li>
+</ul>
+</article>
+<script>(function(){var nameEl=document.getElementById('sg-name'),fontEl=document.getElementById('sg-font'),colorEl=document.getElementById('sg-color'),sizeEl=document.getElementById('sg-size'),transEl=document.getElementById('sg-transparent'),cv=document.getElementById('sg-canvas'),msg=document.getElementById('sg-msg'),ctx=cv.getContext('2d'),mode='type',drawing=false,last=null;
+function fitSize(text,font,base,maxW){var s=base;ctx.font='600 '+s+'px "'+font+'",cursive';while(ctx.measureText(text).width>maxW&&s>18){s-=4;ctx.font='600 '+s+'px "'+font+'",cursive';}return s;}
+function render(){if(mode!=='type')return;ctx.clearRect(0,0,cv.width,cv.height);if(!transEl.checked){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);}var text=nameEl.value.trim()||'Your Name';var s=fitSize(text,fontEl.value,Number(sizeEl.value),cv.width-80);ctx.font='600 '+s+'px "'+fontEl.value+'",cursive';ctx.fillStyle=colorEl.value;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,cv.width/2,cv.height/2);}
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+cv.addEventListener('pointerdown',function(e){if(mode!=='draw')return;drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',function(e){if(mode!=='draw'||!drawing)return;var p=pos(e);ctx.strokeStyle=colorEl.value;ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+cv.addEventListener('pointerup',function(){drawing=false;});
+[nameEl,fontEl,colorEl,sizeEl,transEl].forEach(function(el){el.addEventListener('input',render);});
+document.getElementById('sg-draw').addEventListener('click',function(){mode='draw';ctx.clearRect(0,0,cv.width,cv.height);if(!transEl.checked){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);}msg.textContent='Drawing pad is on. Sign inside the box with a finger or mouse.';});
+document.getElementById('sg-clear').addEventListener('click',function(){mode='type';render();msg.textContent='Back to the typed signature.';});
+document.getElementById('sg-download').addEventListener('click',function(){var a=document.createElement('a');a.download='signature.png';a.href=cv.toDataURL('image/png');a.click();msg.textContent='Signature PNG downloaded. Keep the file private, anyone with it can paste your signature.';});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
+render();
+window.__toolboxSignature={fitSize:fitSize};
+})();</script>

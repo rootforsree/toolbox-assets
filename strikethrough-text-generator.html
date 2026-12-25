@@ -1,0 +1,60 @@
+<style>.st{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.st *{box-sizing:border-box}.st-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.st-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.st label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.st textarea,.st select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.st textarea{min-height:90px;resize:vertical}.st-out{min-height:90px;font-size:18px}.st-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.st button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.st button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.st-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.st-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.st-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.st-art h2{font-size:1.4rem;margin:28px 0 14px}.st-art h3{font-size:1.1rem;margin:22px 0 8px}.st-art p,.st-art li{color:var(--text-secondary,#d6d2c6)}.st-art a{color:#fb923c}@media(max-width:640px){.st-card{padding:16px}.st button{flex:1 1 42%}}</style><div class="st"><div class="st-card">
+<div class="st-sub">Cross out text with a line through it, ready to paste into WhatsApp, Instagram, Discord or anywhere plain text goes. Underline and slash styles included. Everything runs in your browser.</div>
+<label for="st-text">Your text</label><textarea id="st-text">Old price 999, new price 499</textarea>
+<label for="st-style">Line style</label><select id="st-style"><option value="strike">Strikethrough, line through the middle</option><option value="underline">Underline, single line below</option><option value="double">Double underline</option><option value="slash">Slash through each letter</option></select>
+<label for="st-out">Result, tap Copy and paste anywhere</label><textarea class="st-out" id="st-out" readonly></textarea>
+<div class="st-btns"><button id="st-copy" type="button">Copy result</button><button id="st-remove" type="button" class="sec">Remove lines from pasted text</button></div>
+<div class="st-msg" id="st-msg" role="status"></div>
+<div class="st-warn">The line is made of combining Unicode characters added after every letter. A few older apps show them as boxes or drop them. Screen readers may read the text oddly, so keep important details in plain text as well.</div>
+</div></div>
+<article class="st-art">
+<h2>How strikethrough text works</h2>
+<p>WhatsApp has bold and italic shortcuts, but no strikethrough button. Instagram captions have no formatting at all. This tool fakes the line with Unicode combining characters: invisible marks that attach to the letter before them and draw a line through it. Because the marks are part of the text itself, the crossed out look survives copy and paste into chats, captions, comments and usernames.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Type or paste your text.</li>
+<li>Pick a line style. Strikethrough crosses the middle, underline sits below, double underline adds two lines, and slash cuts diagonally like a cancelled stamp.</li>
+<li>Check the result box. It updates as you type.</li>
+<li>Tap Copy result and paste it into WhatsApp, Instagram, Discord, Telegram or a document.</li>
+<li>To clean text someone sent you, paste it in the top box and tap Remove lines. The plain text appears in the result box.</li>
+</ol>
+<h2>Common uses</h2>
+<ul>
+<li>Showing an old price crossed out next to a sale price in WhatsApp business messages and Instagram sale posts.</li>
+<li>Marking finished items in a shared to-do list without deleting them, so everyone sees progress.</li>
+<li>Jokes and edits in comments, like crossing out the honest word and writing the polite one.</li>
+<li>Correcting a message in public while keeping the original visible, which reads as transparent.</li>
+<li>Underlining headings in plain text notes, bios and README files where markdown is not rendered.</li>
+<li>Cancelled, sold out and slot filled notices in group chats and channel posts.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>Combining marks double the character count, because every letter carries an extra invisible character. A 100 character caption becomes 200 characters against platform limits. Some fonts position the line a little high or low, and on a few older Android phones the marks render as dotted circles. Test with one short word before sending a long crossed out paragraph to a big group.</p>
+<p>Search also suffers. A crossed out word will not match the plain word in chat search, because the characters differ. Screen readers can stumble over the marks and read letter by letter. And never use strikethrough to hide information in a document that matters: the original text is still fully there, readable and copyable, which is the point for jokes and prices but a trap for anything sensitive.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does it work on WhatsApp?</h3>
+<p>Yes. Paste the copied result into any chat, status or group name. WhatsApp shows the line on Android, iPhone and desktop. It also works in Instagram captions and bios, Discord, Telegram and X posts.</p>
+<h3>Why is there a line through the spaces too?</h3>
+<p>The mark attaches to every character including spaces, which keeps the line unbroken across words. That continuous line is what makes it look like real strikethrough instead of separate crossed letters.</p>
+<h3>How do I remove the line from text I received?</h3>
+<p>Paste the crossed out text into the top box and tap Remove lines from pasted text. The tool strips the combining marks and gives you the clean original, ready to copy.</p>
+<h3>Is my text uploaded?</h3>
+<p>No. Adding and removing the marks happens in your browser. Nothing is sent or stored.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://tools.sreecharan.in/2026/12/case-converter-uppercase-lowercase.html">Case Converter</a> for uppercase, lowercase and title case.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/word-counter-live-word-character.html">Word Counter</a> to check length before posting a caption.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/markdown-to-html-and-html-to-markdown.html">Markdown to HTML Converter</a> for real formatting in documents.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/diff-checker-compare-text-find-changes.html">Diff Checker</a> to compare two versions of a text properly.</li>
+</ul>
+</article>
+<script>(function(){var textEl=document.getElementById('st-text'),styleEl=document.getElementById('st-style'),out=document.getElementById('st-out'),msg=document.getElementById('st-msg');
+var MARKS={strike:'\u0336',underline:'\u0332',double:'\u0333',slash:'\u0338'};
+function applyMark(text,mark){return Array.from(text).map(function(ch){return ch==='\n'?ch:ch+mark;}).join('');}
+function removeMarks(text){return text.replace(/[\u0332\u0333\u0336\u0338]/g,'');}
+function render(){out.value=applyMark(textEl.value,MARKS[styleEl.value]);msg.textContent='Result is '+out.value.length+' characters including the invisible line marks.';}
+[textEl,styleEl].forEach(function(el){el.addEventListener('input',render);});
+document.getElementById('st-copy').addEventListener('click',function(){out.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(function(){msg.textContent='Copied. Paste it into WhatsApp, Instagram or anywhere.';});}else{document.execCommand('copy');msg.textContent='Copied. Paste it anywhere.';}});
+document.getElementById('st-remove').addEventListener('click',function(){out.value=removeMarks(textEl.value);msg.textContent='Lines removed. The clean text is in the result box.';});
+render();
+window.__toolboxStrikethrough={applyMark:applyMark,removeMarks:removeMarks,MARKS:MARKS};
+})();</script>

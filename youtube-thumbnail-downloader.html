@@ -1,0 +1,70 @@
+<style>.yt{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.yt *{box-sizing:border-box}.yt-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.yt-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.yt label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.yt textarea,.yt input[type=text],.yt input[type=number],.yt input[type=url],.yt select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.yt textarea{min-height:90px;resize:vertical}.yt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.yt-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.yt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.yt button,.yt-dl{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;text-decoration:none}.yt button.sec,.yt-dl.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.yt-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.yt-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.yt-out{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;margin-top:10px;line-height:1.65;word-break:break-word}.yt-out b{color:#fb923c}.yt table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.yt td,.yt th{border:1px solid rgba(255,255,255,.14);padding:10px;text-align:left;word-break:break-all}.yt th{color:#fb923c;width:38%}.yt-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700}.yt-check input{width:22px;height:22px;flex:0 0 auto}.yt-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.yt-art h2{font-size:1.4rem;margin:28px 0 14px}.yt-art h3{font-size:1.1rem;margin:22px 0 8px}.yt-art p,.yt-art li{color:var(--text-secondary,#d6d2c6)}.yt-art a{color:#fb923c}.yt img{max-width:100%;height:auto;border-radius:10px;display:block}@media(max-width:640px){.yt-card{padding:16px}.yt-row,.yt-row3{grid-template-columns:1fr}.yt button{flex:1 1 42%}}</style><div class="yt"><div class="yt-card">
+<div class="yt-sub">Paste a YouTube video link or video ID and get the public thumbnail image in every size YouTube publishes. Open or save the size you need. The link is read in your browser; the images load from YouTube.</div>
+<label for="yt-input">YouTube video URL or video ID</label><input type="text" id="yt-input" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+<div id="yt-results"></div>
+<div class="yt-msg" id="yt-msg" role="status"></div>
+<div class="yt-warn">Thumbnails are public images that YouTube serves for every video. Not every size exists for every video: older or low resolution uploads may have no maxres image, and YouTube then returns a small grey placeholder instead. This tool flags that when it detects it. Use thumbnails you have the rights to use.</div>
+</div></div>
+<article class="yt-art">
+<h2>How to download a YouTube thumbnail</h2>
+<p>Every YouTube video has a thumbnail image, and YouTube serves that image from a predictable public address built from the video ID. There is no secret and no server trick: the image files already sit on YouTube image servers so that embeds, search results and social previews can show them. This tool reads the video ID out of any link you paste, builds the image address for each published size, and shows you the pictures so you can open or save the one you need. Nothing is uploaded and no account is needed.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Copy the video link from YouTube. Watch links, youtu.be short links, Shorts links, live links and embed links all work, and so does the bare 11 character video ID.</li>
+<li>Paste it into the box. The tool extracts the ID and loads the thumbnail in each size YouTube publishes.</li>
+<li>Pick a size. Maxres is 1280 by 720 and suits blog headers and presentations. SD is 640 by 480, HQ is 480 by 360, MQ is 320 by 180, and the default is a tiny 120 by 90.</li>
+<li>Tap Open image to view it full size, then save it with a right click or long press. The Save button tries to download the file directly and falls back to opening it when the browser blocks that.</li>
+<li>If the maxres picture looks like a small grey placeholder, that video has no maxres thumbnail. Use the largest size that shows the real picture instead.</li>
+</ol>
+<p>The video ID is the 11 character code in the link, for example dQw4w9WgXcQ in a watch link after v=. Shorts links carry the same ID after /shorts/. Once the ID is known, the image address follows the pattern https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg, with the size name swapped for the other sizes. That is the whole mechanism, stated plainly.</p>
+<h2>Common uses</h2>
+<ul>
+<li>Blog posts and newsletters that link to a video and need a sharp header image.</li>
+<li>Presentations and class slides that reference a video without embedding the player.</li>
+<li>Creators checking how their own thumbnail looks at small sizes before publishing.</li>
+<li>Designers building a portfolio or media kit from videos they made.</li>
+<li>Archiving the thumbnail of your own uploads alongside your project files.</li>
+<li>Checking whether a video has a full HD thumbnail or only a small one.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>Not every size exists for every video. Maxres thumbnails exist only when the upload and custom thumbnail were high resolution enough. When a size is missing, YouTube does not return an error; it returns a small 120 by 90 grey placeholder image, which is easy to mistake for the real thing. This tool checks the loaded image dimensions and warns you when a size came back as that placeholder, but always glance at the picture before you use it.</p>
+<p>The thumbnail belongs to the video creator. Downloading it for your own reference, a review, or a link preview is normal use; passing it off as your own artwork or using it in ads can break copyright and YouTube terms. This tool also cannot get you the video itself, private or unlisted thumbnails beyond what the public address serves, or a bigger image than YouTube published. Upscaling a small thumbnail will not invent detail that was never there.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why is the maxres image a grey placeholder?</h3>
+<p>That video has no 1280 by 720 thumbnail, usually because it is old or was uploaded at low resolution. YouTube serves a placeholder at that address instead of an error. Use the SD or HQ size, which almost every video has.</p>
+<h3>Which size should I pick?</h3>
+<p>Pick maxres when it exists and you need a large sharp image. Pick HQ or MQ for small previews where file size matters more than detail. Bigger is not better if the picture is only shown tiny.</p>
+<h3>Does this work for Shorts and live streams?</h3>
+<p>Yes. Shorts, live and embed links all contain the same 11 character video ID, and the thumbnail addresses follow the same pattern. Paste the link and the sizes load the same way.</p>
+<h3>Is my link sent to a server?</h3>
+<p>The ID is extracted in your browser. The thumbnail images then load directly from YouTube image servers, the same way they load on any page that embeds the video. Nothing you paste is stored here.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://tools.sreecharan.in/2026/12/image-resizer-resize-to-exact-kb-pixels.html">Image Resizer</a> to resize the thumbnail to exact pixels or KB.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/image-compressor-compress-jpg-png-webp.html">Image Compressor</a> to shrink JPG, PNG and WebP files.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/instagram-photo-and-reel-downloader.html">Instagram Photo and Reel Downloader</a> for your own Instagram media.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/color-palette-generator-harmonies-and.html">Color Palette Generator</a> to match colours from a thumbnail.</li>
+</ul>
+</article>
+<script>(function(){
+var SIZES=[['maxresdefault','Maxres',1280,720],['sddefault','SD',640,480],['hqdefault','HQ',480,360],['mqdefault','MQ',320,180],['default','Default',120,90]];
+function extractId(input){
+ var s=String(input).trim();if(!s)return null;
+ if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;
+ var m=s.match(/[?&]v=([A-Za-z0-9_-]{11})/);if(m)return m[1];
+ m=s.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts|live|embed|v)\/)([A-Za-z0-9_-]{11})/);if(m)return m[1];
+ return null;
+}
+function thumbUrl(id,size){return'https://img.youtube.com/vi/'+id+'/'+size+'.jpg';}
+function render(){
+ var id=extractId(document.getElementById('yt-input').value),box=document.getElementById('yt-results'),msg=document.getElementById('yt-msg');
+ if(!id){box.innerHTML='';msg.textContent=document.getElementById('yt-input').value.trim()?'No video ID found in that text. Paste a full YouTube link or the 11 character video ID.':'';return;}
+ msg.textContent='Video ID: '+id;
+ box.innerHTML=SIZES.map(function(z){var u=thumbUrl(id,z[0]);return'<div class="yt-out"><b>'+z[1]+' ('+z[2]+'x'+z[3]+')</b><p style="margin:6px 0;word-break:break-all">'+u+'</p><img src="'+u+'" alt="YouTube thumbnail '+z[1]+'" data-size="'+z[0]+'" data-w="'+z[2]+'"><div class="yt-btns"><a class="yt-dl" href="'+u+'" target="_blank" rel="noopener">Open image</a><button type="button" class="sec" data-save="'+u+'" data-name="'+id+'-'+z[0]+'.jpg">Save image</button></div><div class="yt-msg" data-note="'+z[0]+'"></div></div>';}).join('');
+ Array.prototype.forEach.call(box.querySelectorAll('img'),function(img){img.addEventListener('load',function(){var note=box.querySelector('[data-note="'+img.getAttribute('data-size')+'"]');if(img.naturalWidth===120&&Number(img.getAttribute('data-w'))>120){note.textContent='This size does not exist for this video. YouTube returned the small placeholder instead. Use a smaller size above or below that shows the real picture.';}});});
+ Array.prototype.forEach.call(box.querySelectorAll('[data-save]'),function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-save'),name=b.getAttribute('data-name');
+  fetch(u).then(function(r){return r.blob();}).then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}).catch(function(){window.open(u,'_blank');msg.textContent='Direct save was blocked by the browser, so the image opened in a new tab. Right click or long press it to save.';});});});
+}
+document.getElementById('yt-input').addEventListener('input',render);
+window.__toolboxYtThumb={extractId:extractId,thumbUrl:thumbUrl,SIZES:SIZES};
+})();</script>

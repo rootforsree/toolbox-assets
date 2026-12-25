@@ -1,0 +1,96 @@
+<style>.cg{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.cg *{box-sizing:border-box}.cg-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.cg-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cg label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.cg textarea,.cg input[type=text],.cg input[type=number],.cg input[type=url],.cg select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.cg textarea{min-height:90px;resize:vertical}.cg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.cg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cg button,.cg-dl{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;text-decoration:none}.cg button.sec,.cg-dl.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.cg-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.cg-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.cg-out{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;margin-top:10px;line-height:1.65;word-break:break-word}.cg-out b{color:#fb923c}.cg table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.cg td,.cg th{border:1px solid rgba(255,255,255,.14);padding:10px;text-align:left;word-break:break-all}.cg th{color:#fb923c;width:38%}.cg-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700}.cg-check input{width:22px;height:22px;flex:0 0 auto}.cg-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.cg-art h2{font-size:1.4rem;margin:28px 0 14px}.cg-art h3{font-size:1.1rem;margin:22px 0 8px}.cg-art p,.cg-art li{color:var(--text-secondary,#d6d2c6)}.cg-art a{color:#fb923c}.cg img{max-width:100%;height:auto;border-radius:10px;display:block}@media(max-width:640px){.cg-card{padding:16px}.cg-row,.cg-row3{grid-template-columns:1fr}.cg button{flex:1 1 42%}}</style><div class="cg"><div class="cg-card">
+<div class="cg-sub">Build a reference list entry in APA, MLA, Chicago and Harvard style from the same details. Fill what you know, then copy the style your course asks for. Everything runs in your browser.</div>
+<label for="cg-type">Source type</label><select id="cg-type"><option value="book">Book</option><option value="website">Website or web page</option><option value="journal">Journal article</option></select>
+<div class="cg-row"><div><label for="cg-first">Author first name</label><input type="text" id="cg-first" value="John"></div><div><label for="cg-last">Author last name</label><input type="text" id="cg-last" value="Smith"></div></div>
+<label for="cg-title">Title of book, page or article</label><input type="text" id="cg-title" value="The Great Book">
+<div class="cg-row"><div><label for="cg-year">Year published</label><input type="number" id="cg-year" value="2020" min="1000" max="2100"></div><div><label for="cg-container">Publisher, website name or journal name</label><input type="text" id="cg-container" value="Acme Press"></div></div>
+<div class="cg-row3"><div><label for="cg-volume">Volume (journal)</label><input type="text" id="cg-volume" placeholder="10"></div><div><label for="cg-issue">Issue (journal)</label><input type="text" id="cg-issue" placeholder="2"></div><div><label for="cg-pages">Pages (journal)</label><input type="text" id="cg-pages" placeholder="15-30"></div></div>
+<label for="cg-url">URL or DOI (website and journal)</label><input type="text" id="cg-url" placeholder="https://example.com/page or 10.1000/xyz123">
+<label for="cg-access">Date accessed (website, Harvard)</label><input type="text" id="cg-access" placeholder="25 December 2026">
+<div id="cg-results"></div>
+<div class="cg-msg" id="cg-msg" role="status"></div>
+<div class="cg-warn">This tool formats the details you type. It cannot check that the author, year or pages are correct, and course guides sometimes add local rules on top of the main style. Check the entry against your course guide before you submit.</div>
+</div></div>
+<article class="cg-art">
+<h2>How to generate a citation</h2>
+<p>A citation is the line in your reference list or bibliography that tells a reader exactly which source you used. Every style wants the same facts, such as author, year, title and publisher, but each style orders and punctuates those facts differently. That is why the same book looks different in APA and MLA. This generator takes the facts once and writes all four common styles side by side, so you can copy the one your teacher asked for and compare the others when you are unsure.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Pick the source type: book, website or journal article. The type decides which fields matter, so a journal entry uses volume, issue and pages while a book uses the publisher.</li>
+<li>Type the author first name and last name in separate boxes. Styles shorten the first name to an initial in some places and keep it full in others, so the split matters.</li>
+<li>Enter the title exactly as it appears on the source, then the year and the publisher, website name or journal name.</li>
+<li>For a journal article, add volume, issue and page range. For a website, add the full URL and, if your style asks, the date you accessed it. A DOI can go in the URL box for journal articles.</li>
+<li>Copy the finished entry from the style you need. Paste it into your document, then set the hanging indent and line spacing in your word processor, because plain copied text cannot carry that layout.</li>
+</ol>
+<p>The four results update as you type. If you leave the year blank, APA and Harvard show n.d. for no date, which is what those styles ask for when a source has no publication year. If you leave the author blank, the title moves to the front, which matches how most styles handle anonymous work.</p>
+<h2>Common uses</h2>
+<ul>
+<li>School and college essays that need APA references for psychology, nursing, education and social science subjects.</li>
+<li>Humanities coursework in MLA style, where the author full name and title order matter most.</li>
+<li>History and publishing work in Chicago bibliography style.</li>
+<li>UK and Australian university work in Harvard style, including the accessed date for websites.</li>
+<li>Checking one source against several styles before a group project settles on a single format.</li>
+<li>Building a reference list quickly when you already have the source details in front of you.</li>
+</ul>
+<h2>Honest limits</h2>
+<p>The generator formats; it does not verify. If you type the wrong year, a misspelled author or the wrong page range, the output will be neatly formatted and still wrong. Always read the details off the source itself, not off a search result snippet.</p>
+<p>One author is handled fully. Sources with two or more authors, editors, translators, chapters in edited books, conference papers and reports follow extra rules that this simple form does not cover, so treat those entries as a starting draft and check your style guide. APA also wants sentence case for article and book titles, which this tool applies, but proper nouns inside a title may need capital letters put back by hand. In-text citations, the short author and year notes inside your paragraphs, are a separate job from the reference list entry made here.</p>
+<h2>Frequently asked questions</h2>
+<h3>Which style should I use?</h3>
+<p>Use the style your course or journal names in its instructions. APA is common in social sciences, MLA in languages and literature, Chicago in history and publishing, and Harvard in many UK and Australian universities. When nobody specifies, ask, because markers do check.</p>
+<h3>Do I need the URL for a website citation?</h3>
+<p>Yes, in almost every style. A website citation without a URL cannot be found again by your reader. Paste the full address of the exact page, not just the home page, and add the accessed date if your guide asks for it.</p>
+<h3>What is a DOI and where does it go?</h3>
+<p>A DOI is a permanent identifier for a journal article, written like 10.1000/xyz123. Paste it into the URL or DOI box. APA turns it into a https://doi.org link at the end of the entry, which is the form APA asks for.</p>
+<h3>Is anything I type uploaded?</h3>
+<p>No. The formatting happens in your browser. Your source details stay on your device and nothing is stored.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://tools.sreecharan.in/2026/05/word-counter-live-word-character.html">Word Counter</a> to check essay length while you write.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/flashcard-maker-spaced-repetition-study.html">Flashcard Maker</a> for revising the sources you cite.</li>
+<li><a href="https://tools.sreecharan.in/2026/12/case-converter-uppercase-lowercase.html">Case Converter</a> to fix title capitalisation quickly.</li>
+<li><a href="https://tools.sreecharan.in/2026/05/diff-checker-compare-text-find-changes.html">Diff Checker</a> to compare two drafts of a reference list.</li>
+</ul>
+</article>
+<script>(function(){
+function v(id){return document.getElementById(id).value.trim();}
+function initial(first){return first?first.charAt(0).toUpperCase()+'.':'';}
+function sentenceCase(t){if(!t)return'';var s=t.toLowerCase();s=s.charAt(0).toUpperCase()+s.slice(1);s=s.replace(/:\s*([a-z])/g,function(m,c){return': '+c.toUpperCase();});return s;}
+function doiUrl(u){if(!u)return'';if(/^10\.\d+\//.test(u))return'https://doi.org/'+u;return u;}
+function clean(s){return s.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').replace(/\.\./g,'.').trim();}
+function cite(d){
+ var ini=initial(d.first),year=d.year||'',apaYear=year||'n.d.',out={};
+ var apaAuthor=d.last?(d.last+(ini?', '+ini:'')):'';
+ var fullAuthor=d.last?(d.last+(d.first?', '+d.first:'')):'';
+ var harvAuthor=d.last?(d.last+(ini?', '+ini:'')):'';
+ var url=doiUrl(d.url);
+ if(d.type==='book'){
+  out.APA=clean((apaAuthor?apaAuthor+' ':'')+'('+apaYear+'). '+sentenceCase(d.title)+'. '+(d.container?d.container+'.':''));
+  out.MLA=clean((fullAuthor?fullAuthor+'. ':'')+d.title+'. '+(d.container?d.container+', ':'')+(year?year+'.':''));
+  out.Chicago=clean((fullAuthor?fullAuthor+'. ':'')+d.title+'. '+(d.container?d.container+', ':'')+(year?year+'.':''));
+  out.Harvard=clean((harvAuthor?harvAuthor+' ':'')+'('+apaYear+') '+d.title+'. '+(d.container?d.container+'.':''));
+ }else if(d.type==='website'){
+  out.APA=clean((apaAuthor?apaAuthor+' ':'')+'('+apaYear+'). '+sentenceCase(d.title)+'. '+(d.container?d.container+'. ':'')+url);
+  out.MLA=clean((fullAuthor?fullAuthor+'. ':'')+'"'+d.title+'." '+(d.container?d.container+', ':'')+(year?year+', ':'')+url+'.');
+  out.Chicago=clean((fullAuthor?fullAuthor+'. ':'')+'"'+d.title+'." '+(d.container?d.container+'. ':'')+(year?year+'. ':'')+url+'.');
+  out.Harvard=clean((harvAuthor?harvAuthor+' ':'')+'('+apaYear+') '+d.title+'. '+(d.container?d.container+'. ':'')+(url?'Available at: '+url:'')+(d.access?' (Accessed: '+d.access+').':'.'));
+ }else{
+  var vol=d.volume,iss=d.issue,pages=d.pages;
+  out.APA=clean((apaAuthor?apaAuthor+' ':'')+'('+apaYear+'). '+sentenceCase(d.title)+'. '+(d.container?d.container:'')+(vol?', '+vol+(iss?'('+iss+')':''):'')+(pages?', '+pages:'')+'. '+url);
+  out.MLA=clean((fullAuthor?fullAuthor+'. ':'')+'"'+d.title+'." '+(d.container?d.container+', ':'')+(vol?'vol. '+vol+', ':'')+(iss?'no. '+iss+', ':'')+(year?year+', ':'')+(pages?'pp. '+pages+'.':'.'));
+  out.Chicago=clean((fullAuthor?fullAuthor+'. ':'')+'"'+d.title+'." '+(d.container?d.container+' ':'')+(vol?vol:'')+(iss?', no. '+iss:'')+(year?' ('+year+')':'')+(pages?': '+pages:'')+'.');
+  out.Harvard=clean((harvAuthor?harvAuthor+' ':'')+'('+apaYear+") '"+d.title+"', "+(d.container?d.container+', ':'')+(vol?vol+(iss?'('+iss+')':'')+', ':'')+(pages?'pp. '+pages+'.':'.'));
+ }
+ return out;
+}
+function render(){
+ var d={type:v('cg-type'),first:v('cg-first'),last:v('cg-last'),title:v('cg-title'),year:v('cg-year'),container:v('cg-container'),volume:v('cg-volume'),issue:v('cg-issue'),pages:v('cg-pages'),url:v('cg-url'),access:v('cg-access')};
+ var r=cite(d),html='';
+ ['APA','MLA','Chicago','Harvard'].forEach(function(s){html+='<div class="cg-out"><b>'+s+'</b><p style="margin:6px 0">'+r[s].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p><button type="button" class="sec" data-copy="'+s+'">Copy '+s+'</button></div>';});
+ document.getElementById('cg-results').innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){var t=r[b.getAttribute('data-copy')];if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}document.getElementById('cg-msg').textContent=b.getAttribute('data-copy')+' citation copied. Check it against your course guide.';});});
+}
+['cg-type','cg-first','cg-last','cg-title','cg-year','cg-container','cg-volume','cg-issue','cg-pages','cg-url','cg-access'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+render();
+window.__toolboxCitation={cite:cite,sentenceCase:sentenceCase,doiUrl:doiUrl};
+})();</script>
