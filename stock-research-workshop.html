@@ -1,12 +1,12 @@
-<style>.srw{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.srw *{box-sizing:border-box}.srw-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}.srw-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.srw-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.srw-stat{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}.srw-stat b{display:block;font-size:18px;margin-top:4px;word-break:break-word}.srw-stat span{font-size:12px;color:var(--text-secondary,#d6d2c6)}.srw label{display:block;font-size:13px;margin:12px 0 6px;color:var(--text-secondary,#d6d2c6)}.srw input{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:inherit;text-transform:uppercase}.srw-btn{min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:#f97316;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin:8px 8px 0 0}.srw-btn.ghost{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.2)}.srw-btn[aria-pressed="true"]{outline:2px solid #fff}.srw-out{margin-top:14px;font-size:16px;line-height:1.7}.srw canvas{width:100%;height:320px;display:block;margin-top:14px;background:rgba(0,0,0,.3);border-radius:12px}.srw table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.srw th,.srw td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right;min-height:44px}.srw th:first-child,.srw td:first-child{text-align:left}.srw-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.srw-art h2{font-size:1.4rem;margin:28px 0 14px}.srw-art h3{font-size:1.1rem;margin:22px 0 8px}.srw-art p,.srw-art li{color:var(--text-secondary,#d6d2c6)}.srw-art a{color:#fb923c}@media(max-width:640px){.srw-grid{grid-template-columns:1fr}.srw-stats{grid-template-columns:1fr 1fr}.srw-card{padding:16px}.srw canvas{height:260px}}</style>
+<style>.srw{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.srw *{box-sizing:border-box}.srw-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}.srw-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.srw-stat{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}.srw-stat b{display:block;font-size:18px;margin-top:4px;word-break:break-word}.srw-stat span{font-size:12px;color:var(--text-secondary,#d6d2c6)}.srw label{display:block;font-size:13px;margin:12px 0 6px;color:var(--text-secondary,#d6d2c6)}.srw input{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:inherit;text-transform:uppercase}.srw-btn{min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:#f97316;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin:8px 8px 0 0}.srw-btn.ghost{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.2)}.srw-btn[aria-pressed="true"]{outline:2px solid #fff}.srw-out{margin-top:14px;font-size:16px;line-height:1.7}.srw canvas{width:100%;height:320px;display:block;margin-top:14px;background:rgba(0,0,0,.3);border-radius:12px}.srw table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.srw th,.srw td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right}.srw th:first-child,.srw td:first-child{text-align:left}.srw-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.srw-art h2{font-size:1.4rem;margin:28px 0 14px}.srw-art h3{font-size:1.1rem;margin:22px 0 8px}.srw-art p,.srw-art li{color:var(--text-secondary,#d6d2c6)}.srw-art a{color:#fb923c}@media(max-width:640px){.srw-stats{grid-template-columns:1fr 1fr}.srw-card{padding:16px}.srw canvas{height:260px}.srw th,.srw td{padding:8px 4px;font-size:14px}}</style>
 <div class="srw"><div class="srw-card">
-<label for="srw-ticker">US stock ticker</label>
-<input id="srw-ticker" value="AAPL" maxlength="12" autocomplete="off" placeholder="AAPL, NVDA, IBM">
-<div><button class="srw-btn" id="srw-go">Research stock</button><button class="srw-btn ghost" id="srw-add">Add to watchlist</button></div>
+<label for="srw-ticker">Ticker on Hyperliquid xyz market</label>
+<input id="srw-ticker" value="NVDA" maxlength="12" autocomplete="off" placeholder="NVDA, AAPL, IBM, TSLA, MU">
+<div><button class="srw-btn" id="srw-go">Research</button><button class="srw-btn ghost" id="srw-add">Add to watchlist</button></div>
 <div role="group" aria-label="Chart range">
 <button class="srw-btn ghost" data-days="30">1M</button><button class="srw-btn ghost" data-days="90">3M</button><button class="srw-btn ghost" data-days="180">6M</button><button class="srw-btn ghost" data-days="365" aria-pressed="true">1Y</button>
 </div>
-<p class="srw-out" id="srw-status" role="status">Quote and ratios load from TradingView public scanner. Chart loads from Hyperliquid tokenized stock market. Both are free, no key, no account.</p>
+<p class="srw-out" id="srw-status" role="status">Loading live tracking prices from Hyperliquid xyz. No key, no account.</p>
 <div id="srw-quote"></div>
 <canvas id="srw-chart" width="880" height="320" aria-label="Price chart"></canvas>
 <p class="srw-out" id="srw-chart-note"></p>
@@ -14,63 +14,94 @@
 <div class="srw-card"><h3>Watchlist</h3><button class="srw-btn ghost" id="srw-refresh">Refresh watchlist</button><div id="srw-watch"></div></div>
 </div>
 <script>(function(){
-var COLS=["name","description","close","change","change_abs","volume","market_cap_basic","price_earnings_ttm","earnings_per_share_diluted_ttm","dividend_yield_recent","price_book_fq","return_on_equity","debt_to_equity","total_revenue_ttm","net_income_ttm","price_52_week_high","price_52_week_low","Recommend.All","RSI","SMA50","SMA200","sector","industry","exchange"];
-var days=365,current="AAPL";
+var API="https://api.hyperliquid.xyz/info",days=365,current="NVDA",ctxBy={},allRows=[],metaLoaded=false;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function num(v,d){return v==null||isNaN(v)?"n/a":Number(v).toLocaleString("en-US",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});}
-function money(v){if(v==null||isNaN(v))return"n/a";var a=Math.abs(v);if(a>=1e12)return"$"+(v/1e12).toFixed(2)+"T";if(a>=1e9)return"$"+(v/1e9).toFixed(2)+"B";if(a>=1e6)return"$"+(v/1e6).toFixed(2)+"M";return"$"+num(v);}
-function parseQuote(row){var o={};COLS.forEach(function(c,i){o[c]=row.d[i];});o.symbol=row.s;return o;}
-function scan(tickers){return fetch("https://scanner.tradingview.com/america/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({symbols:{tickers:tickers,query:{types:[]}},columns:COLS})}).then(function(r){if(!r.ok)throw new Error("Quote source returned "+r.status);return r.json();}).then(function(j){return (j.data||[]).map(parseQuote);});}
-function quoteFor(t){return scan(["NASDAQ:"+t,"NYSE:"+t,"AMEX:"+t]).then(function(rows){var hit=rows.filter(function(r){return r.close!=null;});if(!hit.length)throw new Error("No US listing found for "+t+". Check the ticker.");return hit[0];});}
-function verdict(q){var bits=[];if(q["Recommend.All"]!=null)bits.push(q["Recommend.All"]>0.3?"technical summary leans buy":q["Recommend.All"]<-0.3?"technical summary leans sell":"technical summary is neutral");if(q.RSI!=null)bits.push(q.RSI>70?"RSI "+num(q.RSI,0)+" is overbought territory":q.RSI<30?"RSI "+num(q.RSI,0)+" is oversold territory":"RSI "+num(q.RSI,0)+" is mid range");if(q.close!=null&&q.SMA200!=null)bits.push(q.close>q.SMA200?"price sits above the 200 day average":"price sits below the 200 day average");return bits.join(", ")+". Signals describe the past. They do not predict the future.";}
-function renderQuote(q){var up=(q.change||0)>=0;var stats=[["Price","$"+num(q.close)],["Day change",(up?"+":"")+num(q.change)+"% ("+(up?"+":"")+num(q.change_abs)+")"],["Market cap",money(q.market_cap_basic)],["P/E (TTM)",num(q.price_earnings_ttm,1)],["EPS (TTM)","$"+num(q.earnings_per_share_diluted_ttm)],["Dividend yield",q.dividend_yield_recent==null?"n/a":num(q.dividend_yield_recent)+"%"],["Price / book",num(q.price_book_fq,1)],["Return on equity",q.return_on_equity==null?"n/a":num(q.return_on_equity,1)+"%"],["Debt / equity",num(q.debt_to_equity)],["Revenue (TTM)",money(q.total_revenue_ttm)],["Net income (TTM)",money(q.net_income_ttm)],["52 week range","$"+num(q.price_52_week_low,0)+" to $"+num(q.price_52_week_high,0)],["Volume",num(q.volume,0)],["RSI (14)",num(q.RSI,1)],["50 / 200 day avg","$"+num(q.SMA50,0)+" / $"+num(q.SMA200,0)]];
-$("srw-quote").innerHTML="<h3>"+esc(q.name)+" - "+esc(q.description)+"</h3><p>"+esc(q.exchange||"")+" | "+esc(q.sector||"")+" | "+esc(q.industry||"")+"</p><div class='srw-stats'>"+stats.map(function(s){return"<div class='srw-stat'><span>"+esc(s[0])+"</span><b>"+esc(s[1])+"</b></div>";}).join("")+"</div><p class='srw-out'><strong>Signal read:</strong> "+esc(verdict(q))+"</p>";}
-function candles(t,retry){var now=Date.now();return fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"candleSnapshot",req:{coin:"xyz:"+t,interval:"1d",startTime:now-days*86400000,endTime:now}})}).then(function(r){if(r.status===429&&!retry)return new Promise(function(res){setTimeout(res,1800);}).then(function(){return candles(t,true);});if(!r.ok)throw new Error("Chart source returned "+r.status+" (rate limit, wait a minute)");return r.json();}).then(function(rows){return Array.isArray(rows)?rows:[];});}
-function draw(rows){var c=$("srw-chart"),x=c.getContext("2d"),W=c.width,H=c.height;x.clearRect(0,0,W,H);if(!rows||!rows.length){$("srw-chart-note").textContent="No chart for this ticker. The tokenized market covers large US names only. Quote and ratios above still stand.";return;}
-var closes=rows.map(function(r){return Number(r.c);}),min=Math.min.apply(null,closes),max=Math.max.apply(null,closes),pad=(max-min)*0.08||1;min-=pad;max+=pad;
+function pct(v,d){return v==null||isNaN(v)?"n/a":(v>=0?"+":"")+num(v,d==null?2:d)+"%";}
+function compact(v){if(v==null||isNaN(v))return"n/a";var a=Math.abs(v);if(a>=1e9)return num(v/1e9)+"B";if(a>=1e6)return num(v/1e6)+"M";if(a>=1e3)return num(v/1e3,1)+"K";return num(v,0);}
+function post(body,retry){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){
+if(r.status===429&&!retry)return new Promise(function(res){setTimeout(res,1800);}).then(function(){return post(body,true);});
+if(!r.ok)throw new Error("Hyperliquid returned "+r.status+(r.status===429?" (rate limit, wait a minute)":""));
+return r.json();});}
+function loadMeta(){return post({type:"metaAndAssetCtxs",dex:"xyz"}).then(function(j){
+if(!Array.isArray(j)||!j[0]||!Array.isArray(j[0].universe))throw new Error("Unexpected quote response");
+ctxBy={};j[0].universe.forEach(function(u,i){var t=u.name.replace(/^xyz:/,"");ctxBy[t]={ticker:t,delisted:!!u.isDelisted,ctx:j[1][i]||{}};});
+metaLoaded=true;return ctxBy;});}
+function candles(t){var now=Date.now();return post({type:"candleSnapshot",req:{coin:"xyz:"+t,interval:"1d",startTime:now-400*86400000,endTime:now}}).then(function(rows){return Array.isArray(rows)?rows:[];});}
+function closes(rows){return rows.map(function(r){return Number(r.c);}).filter(function(v){return isFinite(v);});}
+function sma(vals,n){if(vals.length<n)return null;var s=0;for(var i=vals.length-n;i<vals.length;i++)s+=vals[i];return s/n;}
+function rsi14(vals){if(vals.length<15)return null;var gain=0,loss=0,i,d;
+for(i=vals.length-14;i<vals.length;i++){d=vals[i]-vals[i-1];if(d>0)gain+=d;else loss-=d;}
+if(loss===0)return 100;var rs=(gain/14)/(loss/14);return 100-(100/(1+rs));}
+function ret(vals,n){if(vals.length<=n)return null;return (vals[vals.length-1]/vals[vals.length-1-n]-1)*100;}
+function verdict(price,rsi,s20,s50,r30){var bits=[];
+if(rsi!=null)bits.push(rsi>70?"RSI "+num(rsi,0)+" is overbought territory":rsi<30?"RSI "+num(rsi,0)+" is oversold territory":"RSI "+num(rsi,0)+" is mid range");
+if(s20!=null&&s50!=null)bits.push(price>s20&&s20>s50?"price and the 20 day average sit above the 50 day average, short term trend up":price<s20&&s20<s50?"price and the 20 day average sit below the 50 day average, short term trend down":"averages are mixed, no clean trend");
+if(r30!=null)bits.push("30 day move "+pct(r30,1));
+return bits.join(", ")+". Signals describe the past. They do not predict the future.";}
+function renderQuote(t,rows){var rec=ctxBy[t],c=rec.ctx,vals=closes(rows);
+var price=Number(c.midPx||c.markPx||c.oraclePx),prev=Number(c.prevDayPx);
+var day=(isFinite(price)&&prev>0)?(price/prev-1)*100:null;
+var rsi=rsi14(vals),s20=sma(vals,20),s50=sma(vals,50);
+var stats=[["Tracking price","$"+num(price)],["Day change",pct(day)+" ("+(day>=0?"+":"")+num(price-prev)+")"],["Previous day","$"+num(prev)],
+["Oracle price","$"+num(Number(c.oraclePx))],["Mark price","$"+num(Number(c.markPx))],["Day volume",compact(Number(c.dayBaseVlm))+" shares"],
+["Day volume $","$"+compact(Number(c.dayNtlVlm))],["Open interest",compact(Number(c.openInterest))],["Funding",pct(Number(c.funding)*100,4)],
+["RSI (14)",num(rsi,1)],["20 day average","$"+num(s20)],["50 day average","$"+num(s50)],
+["7 day return",pct(ret(vals,7),1)],["30 day return",pct(ret(vals,30),1)],["90 day return",pct(ret(vals,90),1)],
+["1 year return",pct(ret(vals,365),1)],["Fundamental ratios","Unavailable"],["Market","Hyperliquid xyz"]];
+$("srw-quote").innerHTML="<h3>"+esc(t)+(rec.delisted?" (delisted on xyz)":"")+"</h3><p>Tokenized tracking price from Hyperliquid xyz. It tracks the stock, it is not the official exchange tape and not a share.</p><div class='srw-stats'>"+stats.map(function(s){return"<div class='srw-stat'><span>"+esc(s[0])+"</span><b>"+esc(s[1])+"</b></div>";}).join("")+"</div><p class='srw-out'><strong>Signal read:</strong> "+esc(verdict(price,rsi,s20,s50,ret(vals,30)))+"</p><p class='srw-out'>P/E, EPS, market cap, dividend yield and balance sheet ratios are unavailable from this source. They are marked unavailable instead of guessed.</p>";}
+function draw(){var rows=allRows.slice(-days),c=$("srw-chart"),x=c.getContext("2d"),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+if(!rows.length){$("srw-chart-note").textContent="No daily candles returned for "+current+".";return;}
+var vals=closes(rows),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.08||1;min-=pad;max+=pad;
 x.strokeStyle="rgba(255,255,255,.15)";x.fillStyle="#d6d2c6";x.font="13px Manrope,sans-serif";
 for(var g=0;g<=4;g++){var y=20+(H-50)*g/4;x.beginPath();x.moveTo(56,y);x.lineTo(W-12,y);x.stroke();x.fillText("$"+num(max-(max-min)*g/4,0),4,y+4);}
 x.strokeStyle="#f97316";x.lineWidth=2.5;x.beginPath();
-closes.forEach(function(v,i){var px=56+(W-72)*i/(closes.length-1||1),py=20+(H-50)*(1-(v-min)/(max-min));if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});
+vals.forEach(function(v,i){var px=56+(W-72)*i/(vals.length-1||1),py=20+(H-50)*(1-(v-min)/(max-min));if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});
 x.stroke();
-var first=closes[0],last=closes[closes.length-1],pct=(last/first-1)*100;
-$("srw-chart-note").textContent="Chart: Hyperliquid xyz tokenized "+current+" daily closes, tracking price, not the official exchange tape. Period move "+(pct>=0?"+":"")+num(pct,1)+"% over "+closes.length+" sessions. First "+new Date(rows[0].t).toISOString().slice(0,10)+", last "+new Date(rows[rows.length-1].t).toISOString().slice(0,10)+".";}
-function load(){var t=$("srw-ticker").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,"");if(!t){$("srw-status").textContent="Type a ticker first.";return;}current=t;$("srw-status").textContent="Loading "+t+"...";
-quoteFor(t).then(function(q){renderQuote(q);$("srw-status").textContent="Quote source: TradingView public scanner, delayed or real time by exchange rules. Not investment advice.";}).catch(function(e){$("srw-status").textContent=e.message;});
-candles(t).then(draw).catch(function(e){draw([]);$("srw-chart-note").textContent="Chart unavailable: "+e.message+". Quote and ratios still load above.";});}
-function watch(){try{return JSON.parse(localStorage.getItem("srw-watch")||'["AAPL","NVDA","MSFT"]');}catch(e){return["AAPL"];}}
+$("srw-chart-note").textContent="Chart: Hyperliquid xyz tokenized "+current+" daily closes, tracking price, not the official exchange tape. Period move "+pct(ret(vals,vals.length-1),1)+" over "+vals.length+" daily candles, "+new Date(rows[0].t).toISOString().slice(0,10)+" to "+new Date(rows[rows.length-1].t).toISOString().slice(0,10)+". Tokenized markets trade on weekends, so candles are calendar days.";}
+function load(){var t=$("srw-ticker").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,"");if(!t){$("srw-status").textContent="Type a ticker first.";return;}
+current=t;$("srw-status").textContent="Loading "+t+" from Hyperliquid xyz...";
+var metaP=metaLoaded?Promise.resolve(ctxBy):loadMeta();
+metaP.then(function(){if(!ctxBy[t])throw new Error(t+" is not listed on Hyperliquid xyz. Coverage is about 160 large stocks, ETFs, indexes and commodities, not the full US market. Try NVDA, AAPL, IBM, TSLA, MSFT, MU or AMZN.");
+return candles(t);}).then(function(rows){allRows=rows;renderQuote(t,rows);draw();
+$("srw-status").textContent="Live tracking price from Hyperliquid xyz, updated "+new Date().toLocaleTimeString()+". Not investment advice.";})
+.catch(function(e){$("srw-status").textContent=e.message;$("srw-quote").innerHTML="";allRows=[];draw();});}
+function watch(){try{return JSON.parse(localStorage.getItem("srw-watch")||'["NVDA","AAPL","IBM"]');}catch(e){return["NVDA","AAPL","IBM"];}}
 function renderWatch(){var list=watch();if(!list.length){$("srw-watch").innerHTML="<p>Watchlist is empty. Add a ticker above.</p>";return;}
-var tickers=[];list.forEach(function(t){tickers.push("NASDAQ:"+t,"NYSE:"+t,"AMEX:"+t);});
-scan(tickers).then(function(rows){var by={};rows.forEach(function(r){if(r.close!=null&&!by[r.name])by[r.name]=r;});
-$("srw-watch").innerHTML="<table><tr><th>Ticker</th><th>Price</th><th>Day</th><th>P/E</th><th>RSI</th><th></th></tr>"+list.map(function(t){var q=by[t];if(!q)return"<tr><td>"+esc(t)+"</td><td colspan='4'>not found</td><td><button class='srw-btn ghost' data-del='"+esc(t)+"'>Remove</button></td></tr>";
-return"<tr><td><button class='srw-btn ghost' data-open='"+esc(t)+"'>"+esc(t)+"</button></td><td>$"+num(q.close)+"</td><td>"+num(q.change)+"%</td><td>"+num(q.price_earnings_ttm,1)+"</td><td>"+num(q.RSI,0)+"</td><td><button class='srw-btn ghost' data-del='"+esc(t)+"'>Remove</button></td></tr>";}).join("")+"</table>";
+post({type:"allMids",dex:"xyz"}).then(function(mids){
+$("srw-watch").innerHTML="<table><tr><th>Ticker</th><th>Tracking price</th><th>Day</th><th></th></tr>"+list.map(function(t){
+var p=mids["xyz:"+t],prev=ctxBy[t]?Number(ctxBy[t].ctx.prevDayPx):null,day=(p&&prev>0)?(Number(p)/prev-1)*100:null;
+if(!p)return"<tr><td>"+esc(t)+"</td><td colspan='2'>not on xyz</td><td><button class='srw-btn ghost' data-del='"+esc(t)+"'>Remove</button></td></tr>";
+return"<tr><td><button class='srw-btn ghost' data-open='"+esc(t)+"'>"+esc(t)+"</button></td><td>$"+num(Number(p))+"</td><td>"+pct(day)+"</td><td><button class='srw-btn ghost' data-del='"+esc(t)+"'>Remove</button></td></tr>";}).join("")+"</table>";
 Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){b.addEventListener("click",function(){localStorage.setItem("srw-watch",JSON.stringify(watch().filter(function(t){return t!==b.getAttribute("data-del");})));renderWatch();});});
 Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(b){b.addEventListener("click",function(){$("srw-ticker").value=b.getAttribute("data-open");load();window.scrollTo({top:0,behavior:"smooth"});});});
 }).catch(function(e){$("srw-watch").textContent="Watchlist failed: "+e.message;});}
 $("srw-go").addEventListener("click",load);
 $("srw-ticker").addEventListener("keydown",function(e){if(e.key==="Enter")load();});
 $("srw-add").addEventListener("click",function(){var t=$("srw-ticker").value.trim().toUpperCase(),list=watch();if(t&&list.indexOf(t)<0){list.push(t);localStorage.setItem("srw-watch",JSON.stringify(list));}renderWatch();});
-$("srw-refresh").addEventListener("click",renderWatch);
-Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(b){b.addEventListener("click",function(){days=Number(b.getAttribute("data-days"));Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(o){o.removeAttribute("aria-pressed");});b.setAttribute("aria-pressed","true");candles(current).then(draw).catch(function(){draw([]);});});});
+$("srw-refresh").addEventListener("click",function(){loadMeta().then(renderWatch).catch(renderWatch);});
+Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(b){b.addEventListener("click",function(){days=Number(b.getAttribute("data-days"));Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(o){o.removeAttribute("aria-pressed");});b.setAttribute("aria-pressed","true");draw();});});
 load();renderWatch();
 })();
 </script>
 <div class="srw-art"><h2>How to research a stock here</h2>
-<p>Type a US ticker and tap Research stock. You get price, day change, market cap, P/E, EPS, dividend yield, price to book, return on equity, debt to equity, revenue, net income, 52 week range, volume, RSI, and 50 and 200 day averages in one screen. A plain signal read sums up trend and momentum. The chart shows daily closes for 1 month to 1 year. Your watchlist saves in your browser and refreshes in one tap.</p>
+<p>Type a ticker and tap Research. You get the live Hyperliquid xyz tracking price, day change against the previous day price, oracle and mark prices, day volume in shares and dollars, open interest, funding, RSI 14, 20 and 50 day averages, and 7 day, 30 day, 90 day and 1 year returns computed from daily candles. The chart shows 1 month to 1 year. Your watchlist saves in your browser and refreshes every price in one batch call.</p>
 <h3>Where the data comes from, honestly</h3>
-<p>Quote and ratios come from the TradingView public scanner, a free endpoint that needs no key. Prices can be delayed by exchange rules. The chart comes from the Hyperliquid xyz tokenized stock market, a tracking price for large US names, not the official exchange tape. Small caps and many ETFs have quote and ratios but no chart. This page names both sources because pretending one perfect feed exists would be a lie. Earlier versions of this tool routed Yahoo Finance through public CORS proxies. Those proxies now demand keys or return errors, so the tool was rebuilt on sources a browser can call directly.</p>
-<h3>Reading the numbers</h3>
-<p>P/E compares price with yearly earnings per share. Lower can mean cheaper or slower growth. Return on equity shows profit per dollar of shareholder equity. Debt to equity above 2 deserves a closer look at interest coverage. RSI above 70 often marks a stretched run, below 30 a washed out one. Price above the 200 day average is the classic uptrend test. None of these alone is a buy signal.</p>
+<p>Every number on this page comes from one source your browser can call directly with no key: the Hyperliquid xyz tokenized market. Quote context comes from its metaAndAssetCtxs endpoint, watchlist prices from allMids, and the chart from candleSnapshot daily candles. A tokenized tracking price follows the stock closely, including outside US market hours, but it is not the official exchange tape and buying the token is not buying a share. Coverage is about 160 large stocks, ETFs, indexes and commodities. Small caps are not listed, and the tool says so plainly instead of failing silently.</p>
+<p>Fundamental ratios such as P/E, EPS, market cap and dividend yield are unavailable from this source, so the tool marks them unavailable. Earlier versions routed quote APIs through endpoints a browser cannot read because of CORS blocks and dead public proxies. One working source with honest labels beats three broken ones.</p>
+<h3>Reading the signals</h3>
+<p>RSI above 70 often marks a stretched run, below 30 a washed out one. Price above both the 20 and 50 day averages, with the 20 above the 50, is the classic short term uptrend shape. Period returns show momentum over fixed windows. Funding and premium show how the tokenized market itself is positioned. None of these alone is a buy signal, and tokenized prices can drift from the exchange price when US markets are closed.</p>
 <h2>Common use cases</h2><ul>
-<li><strong>Quick earnings check.</strong> P/E, EPS, revenue, and net income before a results call.</li>
-<li><strong>Dip screening.</strong> RSI, 52 week range, and distance from the 200 day average.</li>
-<li><strong>Watchlist morning scan.</strong> Price, day change, P/E, and RSI for every name you track.</li>
-<li><strong>Dividend check.</strong> Yield plus payout health through earnings and debt.</li></ul>
+<li><strong>After hours check.</strong> Tracking price and day change when US exchanges are closed.</li>
+<li><strong>Dip screening.</strong> RSI, distance from the 20 and 50 day averages, 30 day return.</li>
+<li><strong>Watchlist morning scan.</strong> Every tracked name refreshed in one batch.</li>
+<li><strong>Momentum compare.</strong> 7, 30 and 90 day returns across large names.</li></ul>
 <h2>FAQ</h2>
-<h3>Is this real time?</h3><p>Close, not guaranteed. Exchange delay rules apply to the quote source. Use your broker for trade execution prices.</p>
-<h3>Why is there no chart for my ticker?</h3><p>The chart source covers large tokenized US names only. Quote and ratios cover the full US market.</p>
-<h3>Is this investment advice?</h3><p>No. It is a research screen with named sources and honest limits. Decisions stay yours.</p>
+<h3>Is this the real stock price?</h3><p>It is a tokenized tracking price that follows the stock. It can differ slightly from the exchange price, especially after hours. Use your broker for execution prices.</p>
+<h3>Why is my ticker not found?</h3><p>The xyz market lists about 160 large names. If your ticker is not one of them, this tool cannot quote it.</p>
+<h3>Where are P/E and EPS?</h3><p>Unavailable from this source, and labeled that way. This tool covers price, volume and technical signals only.</p>
+<h3>Is this investment advice?</h3><p>No. It is a research screen with a named source and honest limits. Decisions stay yours.</p>
 <h3>Is my watchlist uploaded?</h3><p>No. It lives in your browser local storage.</p>
 <h2>Related tools</h2><ul>
 <li><a href="https://tools.sreecharan.in/2026/12/sip-calculator-india-mutual-fund.html">SIP Calculator</a></li>
