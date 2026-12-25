@@ -1,0 +1,102 @@
+/* Cron Schedule Visualizer, mobile fix batch1. Desktop untouched. */
+@media (max-width:640px){
+#tool-cron .cv-card{padding:14px}
+#tool-cron .cv-fields{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#tool-cron .cv-field{padding:8px 2px;min-width:0}
+#tool-cron .cv-field-label{font-size:8.5px;letter-spacing:.05em}
+#tool-cron #cvHeatBody{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#tool-cron .cv-heat-week,#tool-cron .cv-heat-month{min-width:540px}
+#tool-cron .cv-cheat{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+#tool-cron .cv-preset{min-height:40px}
+#tool-cron .cv-tabs{width:100%}
+#tool-cron .cv-tabs button{flex:1;min-height:44px}
+#tool-cron .cv-next-item{font-size:12px;padding:10px}
+#tool-cron .cv-input{max-width:100%}
+}
+/* CSS Grid Generator, mobile fix batch1. Desktop untouched. */
+@media (max-width:640px){
+#tool-grid-gen .gg-workspace{padding:14px}
+#tool-grid-gen .gg-preview{padding:10px;min-height:220px}
+#tool-grid-gen .gg-grid-preview{min-height:200px;min-width:0}
+#tool-grid-gen .gg-grid-cell{min-width:0;padding:2px;font-size:.65rem;overflow-wrap:anywhere}
+#tool-grid-gen .gg-track-editor{padding:12px}
+#tool-grid-gen .gg-track-input{width:64px;min-height:44px}
+#tool-grid-gen .gg-track-add{width:44px;height:44px;flex:0 0 44px}
+#tool-grid-gen .gg-track-remove{width:24px;height:24px;top:-10px;right:-10px;font-size:.75rem}
+#tool-grid-gen .gg-cell-selected .gg-cell-span-controls{opacity:1}
+#tool-grid-gen .gg-span-btn{width:28px;height:28px;font-size:.7rem}
+#tool-grid-gen .gg-template-btn{min-height:44px}
+#tool-grid-gen .gg-code-tab{min-height:44px}
+#tool-grid-gen .gg-info-card{padding:16px}
+#tool-grid-gen .gg-actions .gg-btn{min-height:44px}
+}
+/* Span buttons contain literal &#8594; text (JS textContent bug), inflating column 1 min-content. Hide literal, draw real arrows. */
+@media (max-width:640px){
+#tool-grid-gen .gg-span-btn{font-size:0!important;width:24px;height:24px;min-height:24px!important}
+#tool-grid-gen .gg-span-btn::after{font-size:14px;line-height:1}
+#tool-grid-gen .gg-span-btn:nth-child(1)::after{content:"\2192"}
+#tool-grid-gen .gg-span-btn:nth-child(2)::after{content:"\2190"}
+#tool-grid-gen .gg-span-btn:nth-child(3)::after{content:"\2193"}
+#tool-grid-gen .gg-span-btn:nth-child(4)::after{content:"\2191"}
+#tool-grid-gen .gg-grid-cell{overflow:hidden}
+}
+/* Glassmorphism Generator, mobile fix batch1. Desktop untouched. */
+@media (max-width:640px){
+#tool-glassmorphism .gm-workspace{padding:14px}
+#tool-glassmorphism .gm-layout{grid-template-columns:minmax(0,1fr)!important;gap:1rem}
+#tool-glassmorphism .gm-layout>*{min-width:0!important}
+#tool-glassmorphism .gm-preview-wrap{width:100%;max-width:100%;min-height:340px}
+#tool-glassmorphism .gm-card{width:calc(100% - 32px);max-width:280px;padding:20px}
+#tool-glassmorphism .gm-slider{height:44px;background:transparent}
+#tool-glassmorphism .gm-slider::-webkit-slider-thumb{width:24px;height:24px}
+#tool-glassmorphism .gm-slider::-moz-range-thumb{width:24px;height:24px}
+#tool-glassmorphism .gm-color-input{width:48px;height:44px;flex:0 0 48px}
+#tool-glassmorphism .gm-color-hex{min-width:0;min-height:44px}
+#tool-glassmorphism .gm-tab{min-height:44px}
+#tool-glassmorphism .gm-copy-btn,#tool-glassmorphism .gm-export-btn{min-height:44px}
+#tool-glassmorphism .gm-code-block{overflow-x:auto;padding:12px;font-size:11px}
+#tool-glassmorphism .gm-preset-btn{min-height:44px}
+#tool-glassmorphism .gm-info-card{padding:16px}
+}
+/* Invoice Generator, mobile fix batch1. Desktop untouched. */
+@media (max-width:640px){
+#tool-invoice .inv-workspace{padding:14px}
+#tool-invoice .inv-grid{grid-template-columns:minmax(0,1fr)!important;gap:1rem}
+#tool-invoice .inv-grid>*{min-width:0!important}
+#tool-invoice .inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:.4rem}
+#tool-invoice .inv-row .inv-desc{grid-column:1/-1}
+#tool-invoice .inv-row-header{display:none}
+#tool-invoice .inv-input{min-width:0;min-height:44px}
+#tool-invoice .inv-amount{display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+#tool-invoice .inv-remove-btn{width:44px!important;min-width:44px;height:44px;justify-self:stretch}
+#tool-invoice .inv-tax-row{flex-wrap:wrap;gap:.5rem}
+#tool-invoice .inv-tax-input{width:60px;min-height:44px}
+#tool-invoice .inv-currency-select{min-height:44px;padding:.3rem .35rem}
+#tool-invoice .inv-tax-row>span:last-child{white-space:nowrap}
+#tool-invoice .inv-template-btn{min-height:44px}
+#tool-invoice .inv-btn{min-height:44px}
+#tool-invoice .inv-info-card{padding:16px}
+#tool-invoice .inv-preview-content{padding:20px}
+#tool-invoice .inv-preview-meta{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem}
+#tool-invoice .inv-preview-table{display:block;overflow-x:auto}
+}
+/* Typography Scale Generator, mobile fix batch1. Append inside post <style> or theme. Desktop untouched. */
+@media (max-width:640px){
+#tool-typescale .ts-grid{grid-template-columns:minmax(0,1fr)!important}
+#tool-typescale .ts-grid>*,#tool-typescale .ts-row>*,#tool-typescale .ts-field{min-width:0!important}
+#tool-typescale .ts-card{max-width:100%;padding:12px;overflow:hidden}
+#tool-typescale .ts-row{grid-template-columns:minmax(0,1fr)!important}
+#tool-typescale .ts-range-wrap{grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+#tool-typescale .ts-range-wrap input[type=range]{min-width:0;width:100%;height:44px;margin:0}
+#tool-typescale .ts-range-num{min-width:44px}
+#tool-typescale .ts-input,#tool-typescale .ts-select{max-width:100%;min-height:44px}
+#tool-typescale .ts-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#tool-typescale .ts-stat{padding:8px 4px;min-width:0;overflow-wrap:anywhere}
+#tool-typescale .ts-prev{grid-template-columns:38px 58px minmax(0,1fr)!important;gap:8px;padding:10px 12px}
+#tool-typescale .ts-prev .text{min-width:0}
+#tool-typescale .ts-preset{min-height:40px}
+#tool-typescale .ts-visual{padding:12px 10px 28px}
+#tool-typescale .ts-code{overflow-x:auto;padding:12px}
+#tool-typescale .ts-tab{min-height:44px}
+}
+@media (max-width:640px){#tool-typescale .ts-bar:nth-child(even)::after{content:none}}
