@@ -1,0 +1,72 @@
+<style>.gp{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.gp *{box-sizing:border-box}.gp-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.gp-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.gp label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.gp input,.gp select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.gp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.gp button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.gp button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.gp-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.gp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.gp-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.gp-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.gp-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.gp-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.gp-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.gp-art h2{font-size:1.4rem;margin:28px 0 14px}.gp-art h3{font-size:1.1rem;margin:22px 0 8px}.gp-art p,.gp-art li{color:var(--text-secondary,#d6d2c6)}.gp-art a{color:#fb923c}.gp-course{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:12px}.gp-course label{margin-top:0}@media(max-width:640px){.gp-card{padding:16px}.gp-row,.gp-grid{grid-template-columns:1fr}.gp button{flex:1 1 42%}.gp-course{grid-template-columns:1fr 1fr}.gp-course .gp-name{grid-column:1/-1}}</style><div class="gp"><div class="gp-card">
+<div class="gp-sub">Work out a semester GPA on the 4.0 scale, combine it with your prior GPA for a cumulative GPA, and see what you need next term to hit a target. Everything runs in your browser.</div>
+<div id="gp-courses"></div>
+<div class="gp-btns"><button id="gp-add" type="button">Add course</button><button id="gp-sample" type="button" class="sec">Reset sample</button></div>
+<div class="gp-grid" id="gp-grid"></div>
+<div class="gp-row"><div><label for="gp-prior-gpa">Prior cumulative GPA (optional)</label><input id="gp-prior-gpa" type="number" step="any" min="0" max="4" placeholder="3.20"></div>
+<div><label for="gp-prior-credits">Prior credits earned</label><input id="gp-prior-credits" type="number" step="any" min="0" placeholder="60"></div></div>
+<div class="gp-row"><div><label for="gp-target">Target cumulative GPA</label><input id="gp-target" type="number" step="any" min="0" max="4" placeholder="3.50"></div>
+<div><label for="gp-planned">Planned credits next term</label><input id="gp-planned" type="number" step="any" min="0" placeholder="15"></div></div>
+<div class="gp-row"><div><label for="gp-cgpa">CGPA on 10 point scale (optional)</label><input id="gp-cgpa" type="number" step="any" min="0" max="10" placeholder="8.5"></div>
+<div><label>Percent estimate</label><div class="gp-item"><div class="v" id="gp-percent">-</div></div></div></div>
+<div class="gp-msg" id="gp-msg" role="status"></div>
+<div class="gp-warn">Grade points here: A and A+ 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, F 0. Some schools use different values, such as A+ at 4.3 or no plus and minus grades. Check your school handbook. The CGPA percent uses the CBSE style estimate, CGPA times 9.5. It is an estimate only, not an official conversion.</div>
+</div></div><script>(function(){
+var GRADE_POINTS={"A+":4.0,"A":4.0,"A-":3.7,"B+":3.3,"B":3.0,"B-":2.7,"C+":2.3,"C":2.0,"C-":1.7,"D+":1.3,"D":1.0,"F":0};
+function semesterGpa(rows){var points=0,credits=0;
+(rows||[]).forEach(function(r){var c=parseFloat(r.credits);var p=GRADE_POINTS[r.grade];
+if(isFinite(c)&&c>0&&p!=null){points+=c*p;credits+=c;}});
+return{points:points,credits:credits,gpa:credits>0?points/credits:null};}
+function cumulative(priorGpa,priorCredits,sem){var pc=parseFloat(priorCredits),pg=parseFloat(priorGpa);
+if(!isFinite(pc)||pc<=0||!isFinite(pg)||!sem||sem.credits<=0)return sem?sem.gpa:null;
+return(pg*pc+sem.points)/(pc+sem.credits);}
+function cgpaToPercent(cgpa){var c=parseFloat(cgpa);if(!isFinite(c)||c<0)return null;return c*9.5;}
+function targetNeeded(currentGpa,currentCredits,targetGpa,plannedCredits){
+var cg=parseFloat(currentGpa),cc=parseFloat(currentCredits),t=parseFloat(targetGpa),pc=parseFloat(plannedCredits);
+if(![cg,cc,t,pc].every(isFinite)||pc<=0||cc<0)return null;
+return(t*(cc+pc)-cg*cc)/pc;}
+function fmt(n){if(n==null||!isFinite(n))return "-";return String(Math.round(n*100)/100);}
+window.__toolboxGpa={GRADE_POINTS:GRADE_POINTS,semesterGpa:semesterGpa,cumulative:cumulative,cgpaToPercent:cgpaToPercent,targetNeeded:targetNeeded,fmt:fmt};
+var coursesEl=document.getElementById("gp-courses"),grid=document.getElementById("gp-grid"),msg=document.getElementById("gp-msg");
+var priorGpaEl=document.getElementById("gp-prior-gpa"),priorCrEl=document.getElementById("gp-prior-credits");
+var targetEl=document.getElementById("gp-target"),plannedEl=document.getElementById("gp-planned");
+var cgpaEl=document.getElementById("gp-cgpa"),percentEl=document.getElementById("gp-percent");
+var GRADES=Object.keys(GRADE_POINTS);
+function addRow(name,credits,grade){var row=document.createElement("div");row.className="gp-course";
+row.innerHTML='<div class="gp-name"><label>Course</label><input class="gp-cname" type="text"></div>'+
+'<div><label>Credits</label><input class="gp-ccredits" type="number" step="any" min="0"></div>'+
+'<div><label>Grade</label><select class="gp-cgrade">'+GRADES.map(function(g){return '<option value="'+g+'">'+g+"</option>";}).join("")+"</select></div>"+
+'<button type="button" class="sec gp-remove">Remove</button>';
+row.querySelector(".gp-cname").value=name||"";
+row.querySelector(".gp-ccredits").value=credits==null?"":credits;
+row.querySelector(".gp-cgrade").value=grade||"A";
+row.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",render);el.addEventListener("change",render);});
+row.querySelector(".gp-remove").addEventListener("click",function(e){e.currentTarget.blur();row.remove();render();});
+coursesEl.appendChild(row);}
+function readRows(){return Array.prototype.map.call(coursesEl.querySelectorAll(".gp-course"),function(row){
+return{name:row.querySelector(".gp-cname").value,credits:row.querySelector(".gp-ccredits").value,grade:row.querySelector(".gp-cgrade").value};});}
+function card(k,v){return '<div class="gp-item"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+function render(){var sem=semesterGpa(readRows());
+var cum=cumulative(priorGpaEl.value,priorCrEl.value,sem);
+var hasPrior=parseFloat(priorCreditsValue())>0&&isFinite(parseFloat(priorGpaEl.value));
+function priorCreditsValue(){return priorCrEl.value;}
+var baseGpa=hasPrior?cum:sem.gpa;
+var baseCredits=(hasPrior?parseFloat(priorCrEl.value):0)+sem.credits;
+var need=targetNeeded(baseGpa,baseCredits,targetEl.value,plannedEl.value);
+grid.innerHTML=card("Semester GPA",fmt(sem.gpa))+card("Semester credits",fmt(sem.credits))+
+card("Cumulative GPA",fmt(cum))+card("GPA needed next term",need==null?"-":fmt(need));
+var pct=cgpaToPercent(cgpaEl.value);
+percentEl.textContent=pct==null?"-":fmt(pct)+"% (estimate, CGPA x 9.5)";
+var notes=[];
+if(sem.gpa!=null)notes.push("Semester GPA "+fmt(sem.gpa)+" from "+fmt(sem.credits)+" credits and "+fmt(sem.points)+" grade points.");
+if(hasPrior)notes.push("Cumulative GPA "+fmt(cum)+" after adding this semester to your prior record.");
+if(need!=null){if(need>4)notes.push("Target note: you would need "+fmt(need)+" next term, which is above the 4.0 maximum, so that target cannot be reached in one term at those credits.");
+else if(need<0)notes.push("Target note: you are already above that target, even before next term.");
+else notes.push("Target note: average "+fmt(need)+" across the planned credits to reach the target.");}
+msg.textContent=notes.join(" ")||"Add at least one course with credits above zero.";}
+document.getElementById("gp-add").addEventListener("click",function(e){e.currentTarget.blur();addRow("",3,"A");render();});
+function sample(){coursesEl.innerHTML="";addRow("Maths",4,"A");addRow("Physics",3,"B+");addRow("English",3,"A-");render();}
+document.getElementById("gp-sample").addEventListener("click",function(e){e.currentTarget.blur();sample();});
+[priorGpaEl,priorCrEl,targetEl,plannedEl,cgpaEl].forEach(function(el){el.addEventListener("input",render);});
+sample();
+})();</script><div class="gp-art"><h2>How to use the GPA calculator</h2><p>Add one row per course. Type the course name if you want a label, enter its credits, and pick the grade you earned or expect. The semester GPA updates as you type, along with total credits and grade points. Use the Add course button for more rows and Remove to delete a row. If you already have a cumulative GPA, enter it with the credits you have earned so far, and the tool combines that record with this semester. To plan ahead, enter a target cumulative GPA and the credits you plan to take next term. The tool then shows the average grade points you need across those credits. Students with a CGPA on a 10 point scale can also enter it to see a percent estimate.</p><h2>How GPA maths works</h2><p>Each grade is worth grade points per credit. An A is 4.0, a B is 3.0, a C is 2.0, a D is 1.0 and an F is 0, with plus and minus grades in between. Multiply each course grade points by its credits, add those products, then divide by total credits. For example, a 4 credit A, a 3 credit B+ and a 3 credit A- give 16 plus 9.9 plus 11.1, which is 37 points over 10 credits, so the semester GPA is 3.70. Cumulative GPA is the same idea over your whole record: prior grade points plus new grade points, divided by prior credits plus new credits. Credits are the weight, which is why a 4 credit course moves your GPA more than a 1 credit lab.</p><h2>Common use cases</h2><ul><li><strong>Checking a semester.</strong> Enter expected grades before results day and see where the term lands.</li><li><strong>Protecting a scholarship.</strong> Test which grade you can afford in one hard course while staying above a cutoff.</li><li><strong>Planning a comeback.</strong> Use the target box to see whether a goal GPA is reachable next term or needs more time.</li><li><strong>Comparing offers.</strong> Convert a 10 point CGPA to a rough percent when a form asks for one.</li></ul><h2>Honest limits</h2><p>Schools set their own rules. Some give A+ a value of 4.3, some ignore plus and minus grades, some exclude pass or fail courses, and repeated courses may replace or average the old grade. This calculator uses the common scale listed in the orange box and counts every row you enter, so match it against your school handbook before trusting it for a formal decision. The CGPA percent is the CBSE style estimate, CGPA times 9.5, so 8.5 becomes about 80.75 percent. Boards and universities publish their own conversions, and an official transcript conversion beats this estimate every time. The target answer can exceed 4.0, which simply means the goal is not reachable in that many credits. Nothing is uploaded. Your grades stay in your browser.</p><h2>FAQ</h2><h3>Is a 3.7 GPA good?</h3><p>On a 4.0 scale, 3.7 sits between A- and A average. Many honours and scholarship cutoffs sit near 3.5, so 3.7 is usually strong, but each program sets its own bar.</p><h3>Do credits matter, or only grades?</h3><p>Credits matter a lot. GPA is a weighted average, so an A in a 4 credit course counts four times as much as an A in a 1 credit course.</p><h3>How do I raise my cumulative GPA?</h3><p>Earn high grades in high credit courses. As total credits grow, each new term moves the cumulative number less, which is why early terms matter most.</p><h3>How do I convert CGPA to percent?</h3><p>A common CBSE style estimate multiplies CGPA by 9.5. Treat it as an estimate only and use your board or university formula when one exists.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/12/percentage-calculator-percent-of.html">Percentage Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/05/flashcard-maker-spaced-repetition-study.html">Flashcard Maker</a></li><li><a href="https://tools.sreecharan.in/2026/05/pomodoro-timer-focus-productivity.html">Pomodoro Timer</a></li><li><a href="https://tools.sreecharan.in/2026/05/spreadsheet-excel-formulas-charts-xlsx.html">Spreadsheet</a></li></ul></div>
