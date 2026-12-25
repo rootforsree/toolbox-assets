@@ -1,0 +1,57 @@
+<style>.rn{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.rn *{box-sizing:border-box}.rn-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.rn-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.rn label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.rn textarea,.rn input,.rn select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.rn textarea{min-height:96px;resize:vertical;line-height:1.6}.rn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rn-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.rn button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.rn button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.rn-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.rn-out{margin-top:16px;border:1px solid rgba(249,115,22,.5);border-radius:12px;padding:16px;font-size:20px;font-weight:700;line-height:1.6;word-break:break-word;white-space:pre-wrap}.rn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.rn-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.rn-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.rn-item .v{font-size:19px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.rn-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.rn-art h2{font-size:1.4rem;margin:28px 0 14px}.rn-art h3{font-size:1.1rem;margin:22px 0 8px}.rn-art p,.rn-art li{color:var(--text-secondary,#d6d2c6)}.rn-art a{color:#fb923c}@media(max-width:640px){.rn-card{padding:16px}.rn-row,.rn-grid{grid-template-columns:1fr}.rn button{flex:1 1 42%}.rn-out{font-size:17px}}</style><div class="rn"><div class="rn-card">
+<div class="rn-sub">Convert a number from 1 to 3999 into Roman numerals, or type Roman numerals to get the number back. A breakdown shows what each part is worth. Everything runs in your browser.</div>
+<div class="rn-row"><div><label for="rn-num">Number, 1 to 3999</label><input id="rn-num" inputmode="numeric" placeholder="For example 2026"></div>
+<div><label for="rn-roman">Roman numerals</label><input id="rn-roman" placeholder="For example MMXXVI" autocapitalize="characters"></div></div>
+<div class="rn-out" id="rn-out">Type a number or Roman numerals above.</div>
+<div class="rn-grid" id="rn-grid"></div>
+<div class="rn-msg" id="rn-msg" role="status"></div>
+<div class="rn-btns"><button id="rn-copy" type="button">Copy result</button><button id="rn-sample" type="button" class="sec">Sample 2026</button><button id="rn-clear" type="button" class="sec">Clear</button></div>
+</div></div><script>(function(){
+var TABLE=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function toRoman(n){n=Number(n);if(!Number.isInteger(n)||n<1||n>3999)return null;var out='';
+for(var i=0;i<TABLE.length;i++){while(n>=TABLE[i][0]){out+=TABLE[i][1];n-=TABLE[i][0];}}return out;}
+var VALUES={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+var VALID=/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+function isValidRoman(s){s=String(s).trim().toUpperCase();return s.length>0&&VALID.test(s);}
+function fromRoman(s){s=String(s).trim().toUpperCase();if(!isValidRoman(s))return null;var total=0;
+for(var i=0;i<s.length;i++){var cur=VALUES[s[i]],next=i+1<s.length?VALUES[s[i+1]]:0;
+total+=cur<next?-cur:cur;}return total;}
+function breakdown(n){n=Number(n);if(!Number.isInteger(n)||n<1||n>3999)return[];var parts=[];
+[1000,100,10,1].forEach(function(place){var digit=Math.floor(n/place)%10;
+if(digit)parts.push({symbol:toRoman(digit*place),value:digit*place});});
+return parts;}
+var numEl=document.getElementById('rn-num'),romanEl=document.getElementById('rn-roman'),out=document.getElementById('rn-out'),grid=document.getElementById('rn-grid'),msg=document.getElementById('rn-msg');
+function show(n){var roman=toRoman(n);out.textContent=n+' = '+roman;msg.textContent='';
+grid.innerHTML=breakdown(n).map(function(p){return '<div class="rn-item"><div class="k">'+p.symbol+'</div><div class="v">'+p.value+'</div></div>';}).join('');}
+function clearOut(text){out.textContent=text;grid.innerHTML='';}
+numEl.addEventListener('input',function(){var s=numEl.value.trim();if(!s){romanEl.value='';clearOut('Type a number or Roman numerals above.');msg.textContent='';return;}
+if(!/^\d+$/.test(s)){clearOut('Check the number.');msg.textContent='Type a whole number from 1 to 3999, digits only.';return;}
+var n=parseInt(s,10);if(n<1||n>3999){clearOut('Out of range.');msg.textContent='Roman numerals in standard form cover 1 to 3999. There is no standard symbol for zero, and 4000 would need a bar over a letter.';return;}
+romanEl.value=toRoman(n);show(n);});
+romanEl.addEventListener('input',function(){var s=romanEl.value.trim().toUpperCase();if(!s){numEl.value='';clearOut('Type a number or Roman numerals above.');msg.textContent='';return;}
+var n=fromRoman(s);if(n===null){clearOut('Check the Roman numerals.');msg.textContent='That is not a valid Roman numeral. Use I, V, X, L, C, D and M, repeat a letter at most three times, and subtract only IV, IX, XL, XC, CD or CM.';return;}
+numEl.value=String(n);show(n);});
+document.getElementById('rn-copy').addEventListener('click',function(e){e.currentTarget.blur();
+if(!numEl.value||!romanEl.value){msg.textContent='Nothing to copy yet.';return;}
+var text=numEl.value+' = '+romanEl.value;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg.textContent='Result copied.';},function(){msg.textContent=text;});}else{msg.textContent=text;}});
+document.getElementById('rn-sample').addEventListener('click',function(e){e.currentTarget.blur();numEl.value='2026';numEl.dispatchEvent(new Event('input'));});
+document.getElementById('rn-clear').addEventListener('click',function(e){e.currentTarget.blur();numEl.value='';romanEl.value='';clearOut('Type a number or Roman numerals above.');msg.textContent='';});
+window.__toolboxRoman={toRoman:toRoman,fromRoman:fromRoman,breakdown:breakdown,isValidRoman:isValidRoman};
+})();</script><div class="rn-art"><h2>How to use the Roman numeral converter</h2>
+<p>Type a number from 1 to 3999 and the Roman numerals appear beside it, with a breakdown under the result showing the value of each part. Type Roman numerals instead and the number comes back the same way. For example, 2026 is MMXXVI, and the breakdown reads MM is 2000, XX is 20 and VI is 6. Lowercase Roman letters work too. Copy result puts the pair on your clipboard in the form 2026 = MMXXVI.</p>
+<h2>How Roman numerals work</h2>
+<p>Seven letters carry the values: I is 1, V is 5, X is 10, L is 50, C is 100, D is 500 and M is 1000. Letters mostly add up from left to right, largest first, so XVI is 10 plus 5 plus 1, which is 16. A smaller letter before a larger one subtracts instead, which gives the six standard pairs IV for 4, IX for 9, XL for 40, XC for 90, CD for 400 and CM for 900. No letter repeats more than three times in a row, which is why 4 is IV and never IIII on a standard numeral, and why the standard range ends at 3999, written MMMCMXCIX.</p>
+<h2>Common use cases</h2>
+<ul><li><strong>Years and dates.</strong> Read the year on a building, a film credit or a monument, or write one for a design.</li>
+<li><strong>Chapters, outlines and lists.</strong> Number sections the classic way and check the sequence.</li>
+<li><strong>Clock faces and watches.</strong> Match the numerals on a dial to the hour they mark.</li>
+<li><strong>School and puzzles.</strong> Verify homework answers and decode a numeral clue.</li></ul>
+<h2>Honest limits</h2>
+<p>Standard Roman numerals cover 1 to 3999. There is no symbol for zero, because the system grew up for counting things that exist. Values of 4000 and up historically used a bar over a letter to multiply it by a thousand, and this tool sticks to the standard letters instead of guessing which bar convention you want. Invalid forms like IIII, VX or IC are rejected with an explanation rather than silently accepted, since accepting them would teach the wrong rule. Nothing you type is uploaded. Conversion happens on your device.</p>
+<h2>FAQ</h2>
+<h3>What is 2026 in Roman numerals?</h3><p>2026 is MMXXVI: MM for 2000, XX for 20 and VI for 6.</p>
+<h3>Why is 4 written IV and not IIII?</h3><p>The subtractive rule puts I before V to mean 5 minus 1. Clock faces are the famous exception and often show IIII for style.</p>
+<h3>What is the largest standard Roman numeral?</h3><p>3999, written MMMCMXCIX. After that the standard letters run out, because M cannot repeat a fourth time.</p>
+<h3>Is anything uploaded?</h3><p>No. The converter runs fully in your browser and your input stays on your device.</p>
+<h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/unit-converter-convert-200-units.html">Unit Converter</a></li><li><a href="https://tools.sreecharan.in/2026/05/flashcard-maker-spaced-repetition-study.html">Flashcard Maker</a></li><li><a href="https://tools.sreecharan.in/2026/05/word-counter-live-word-character.html">Word Counter</a></li><li><a href="https://tools.sreecharan.in/2026/05/cipher-workbench-80-decoder-encoder-ops.html">Cipher Workbench - 80+ Decoder Encoder Ops</a></li></ul></div>
