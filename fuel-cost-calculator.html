@@ -1,0 +1,53 @@
+<style>.fc{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.fc *{box-sizing:border-box}.fc-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.fc-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.fc label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.fc input,.fc select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.fc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.fc button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.fc button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.fc-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.fc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.fc-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.fc-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.fc-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.fc-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.fc-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.fc-art h2{font-size:1.4rem;margin:28px 0 14px}.fc-art h3{font-size:1.1rem;margin:22px 0 8px}.fc-art p,.fc-art li{color:var(--text-secondary,#d6d2c6)}.fc-art a{color:#fb923c}.fc-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}.fc-check input{width:22px;height:22px;min-height:22px;flex:0 0 auto}@media(max-width:640px){.fc-card{padding:16px}.fc-row,.fc-grid{grid-template-columns:1fr}.fc button{flex:1 1 42%}}</style><div class="fc"><div class="fc-card">
+<div class="fc-sub">Work out how much fuel a trip needs and what it costs: total cost, cost per kilometre or mile, and the split per person. Everything runs in your browser.</div>
+<label for="fc-unit">Units</label>
+<select id="fc-unit"><option value="kml">Kilometres and litres (km per litre)</option><option value="mpg">Miles and US gallons (mpg)</option></select>
+<div class="fc-row"><div><label for="fc-distance" id="fc-distance-label">Trip distance (km, one way)</label><input id="fc-distance" type="number" step="any" min="0" value="300"></div>
+<div><label for="fc-efficiency" id="fc-efficiency-label">Mileage (km per litre)</label><input id="fc-efficiency" type="number" step="any" min="0" value="15"></div></div>
+<div class="fc-row"><div><label for="fc-price" id="fc-price-label">Fuel price (Rs per litre)</label><input id="fc-price" type="number" step="any" min="0" value="100"></div>
+<div><label for="fc-people">People splitting the cost</label><input id="fc-people" type="number" step="1" min="1" value="1"></div></div>
+<label class="fc-check"><input id="fc-roundtrip" type="checkbox"> Round trip (double the distance)</label>
+<div class="fc-grid" id="fc-grid"></div>
+<div class="fc-msg" id="fc-msg" role="status"></div>
+<div class="fc-warn">This is an estimate. It assumes your mileage stays steady for the whole trip. City traffic, hills, air conditioning, heavy loads and fuel price changes on the way will move the real number.</div>
+</div></div><script>(function(){
+function calculate(opts){opts=opts||{};
+var distance=parseFloat(opts.distance)||0;
+var efficiency=parseFloat(opts.efficiency)||0;
+var price=parseFloat(opts.price)||0;
+var people=Math.max(1,Math.round(parseFloat(opts.people)||1));
+var totalDistance=opts.roundTrip?distance*2:distance;
+var fuel=efficiency>0?totalDistance/efficiency:0;
+var totalCost=fuel*price;
+var costPerDistance=totalDistance>0?totalCost/totalDistance:0;
+return{distance:distance,totalDistance:totalDistance,efficiency:efficiency,price:price,
+people:people,fuel:fuel,totalCost:totalCost,costPerDistance:costPerDistance,
+perPerson:totalCost/people,unit:opts.unit==="mpg"?"mpg":"kml"};}
+function fmt(n,d){if(!isFinite(n))return "-";return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);}
+window.__toolboxFuelCost={calculate:calculate,fmt:fmt};
+var unitEl=document.getElementById("fc-unit"),distanceEl=document.getElementById("fc-distance"),
+efficiencyEl=document.getElementById("fc-efficiency"),priceEl=document.getElementById("fc-price"),
+peopleEl=document.getElementById("fc-people"),roundTripEl=document.getElementById("fc-roundtrip");
+var grid=document.getElementById("fc-grid"),msg=document.getElementById("fc-msg");
+function card(k,v){return '<div class="fc-item"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+function render(){var mpg=unitEl.value==="mpg";
+document.getElementById("fc-distance-label").textContent=mpg?"Trip distance (miles, one way)":"Trip distance (km, one way)";
+document.getElementById("fc-efficiency-label").textContent=mpg?"Mileage (miles per US gallon)":"Mileage (km per litre)";
+document.getElementById("fc-price-label").textContent=mpg?"Fuel price (dollars per US gallon)":"Fuel price (Rs per litre)";
+var r=calculate({distance:distanceEl.value,efficiency:efficiencyEl.value,price:priceEl.value,
+people:peopleEl.value,roundTrip:roundTripEl.checked,unit:unitEl.value});
+var distUnit=mpg?"miles":"km",fuelUnit=mpg?"US gallons":"litres",cur=mpg?"$":"Rs ";
+grid.innerHTML=card("Fuel needed",fmt(r.fuel,2)+" "+fuelUnit)+
+card("Total fuel cost",cur+fmt(r.totalCost,2))+
+card("Cost per "+(mpg?"mile":"km"),cur+fmt(r.costPerDistance,2))+
+card("Cost per person",cur+fmt(r.perPerson,2))+
+card("Total distance counted",fmt(r.totalDistance,1)+" "+distUnit)+
+card("Fuel per person (share)",fmt(r.fuel/r.people,2)+" "+fuelUnit);
+msg.textContent="A "+fmt(r.totalDistance,1)+" "+distUnit+" trip at "+fmt(r.efficiency,2)+" "+
+(mpg?"mpg":"km per litre")+" needs about "+fmt(r.fuel,2)+" "+fuelUnit+" of fuel. At "+cur+fmt(r.price,2)+
+" per "+(mpg?"gallon":"litre")+" that is "+cur+fmt(r.totalCost,2)+" in total"+
+(r.people>1?(", or "+cur+fmt(r.perPerson,2)+" each for "+r.people+" people.") : ".");}
+[distanceEl,efficiencyEl,priceEl,peopleEl].forEach(function(el){el.addEventListener("input",render);});
+unitEl.addEventListener("change",render);roundTripEl.addEventListener("change",render);
+render();
+})();</script><div class="fc-art"><h2>How to use the fuel cost calculator</h2><p>Pick your units first: kilometres and litres, or miles and US gallons. Enter the one way trip distance, your vehicle mileage, and the current fuel price. Turn on round trip if you are coming back the same way, and enter how many people are splitting the cost. The results update as you type. A 300 km trip in a car that gives 15 km per litre needs exactly 20 litres of fuel. At Rs 100 per litre, the trip costs Rs 2,000, which is about Rs 6.67 per kilometre. Split between four people, each person pays Rs 500. The maths is simple division and multiplication: distance divided by mileage gives fuel needed, and fuel needed times price gives total cost.</p><h2>Finding your real mileage</h2><p>The mileage number you enter decides everything, so use your real figure, not the brochure figure. The honest way to measure it is the tank to tank method. Fill the tank fully, note the odometer reading, drive normally for a few hundred kilometres, then fill fully again. Divide the kilometres driven by the litres you just added. That is your true mileage for that kind of driving. Do it once for city use and once for a highway run, because the two numbers can differ by 30 percent or more. Many cars also show a trip average on the dashboard, which is close enough for planning if you have checked it against a tank to tank test at least once.</p><h2>Common use cases</h2><ul><li><strong>Road trip budgeting.</strong> Know the fuel bill before you leave, and carry enough margin for detours.</li><li><strong>Splitting with friends.</strong> Divide the fuel cost fairly instead of guessing at the end.</li><li><strong>Comparing two routes.</strong> A longer highway route can cost less than a shorter city route if mileage improves enough.</li><li><strong>Car versus train or flight.</strong> Compare the true driving cost against ticket prices for the same trip.</li></ul><h2>Honest limits</h2><p>This calculator assumes one steady mileage number for the whole trip. Real driving is not steady. Stop and go city traffic burns far more fuel per kilometre than a smooth highway cruise. Air conditioning, a full boot, roof luggage, hills, headwinds, low tyre pressure and aggressive acceleration all push consumption up. Fuel prices also change between cities and across a long route, so the price you enter is only as good as the pump you actually stop at. Tolls, parking, food and wear on the vehicle are not included here, and on many Indian highways tolls can rival the fuel bill itself. Treat the result as a planning estimate with a sensible margin, not a promise. Nothing you enter is uploaded. The maths runs in your browser.</p><h2>FAQ</h2><h3>How do I calculate fuel cost for a trip?</h3><p>Divide the distance by your mileage to get fuel needed, then multiply by the fuel price. For example, 300 km at 15 km per litre is 20 litres, and at Rs 100 per litre that is Rs 2,000.</p><h3>What mileage should I enter?</h3><p>Use your measured tank to tank mileage for similar driving. Brochure and ARAI figures are usually optimistic compared with real traffic.</p><h3>Does the round trip option change the price per kilometre?</h3><p>No. It doubles the distance, fuel and total cost, but the cost per kilometre stays the same because both sides double.</p><h3>Can I use miles and gallons instead?</h3><p>Yes. Switch the units selector to miles and US gallons, then enter distance in miles, mileage in mpg, and price per US gallon.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/expense-tracker-track-spending-by.html">Expense Tracker</a></li><li><a href="https://tools.sreecharan.in/2026/05/unit-converter-convert-200-units.html">Unit Converter</a></li><li><a href="https://tools.sreecharan.in/2026/12/percentage-calculator-percent-of.html">Percentage Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/12/discount-calculator-percent-off-bogo.html">Discount Calculator</a></li></ul></div>
