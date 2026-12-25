@@ -1,0 +1,77 @@
+<style>.el{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.el *{box-sizing:border-box}.el-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.el-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.el label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.el input,.el select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.el-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.el-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.el button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.el button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.el-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.el-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.el-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.el-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.el-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.el-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.el-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.el-art h2{font-size:1.4rem;margin:28px 0 14px}.el-art h3{font-size:1.1rem;margin:22px 0 8px}.el-art p,.el-art li{color:var(--text-secondary,#d6d2c6)}.el-art a{color:#fb923c}.el-slab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.el-prev{overflow:auto;margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px}.el-prev table{border-collapse:collapse;width:100%;font-size:14px}.el-prev th,.el-prev td{border:1px solid rgba(255,255,255,.2);padding:8px 10px;text-align:left;white-space:nowrap}.el-prev th{background:rgba(249,115,22,.18)}@media(max-width:640px){.el-card{padding:16px}.el-row,.el-grid{grid-template-columns:1fr}.el button{flex:1 1 42%}}</style><div class="el"><div class="el-card">
+<div class="el-sub">Estimate an Indian electricity bill from units consumed. Enter your own slab rates from your bill or DISCOM tariff, because rates vary by state, DISCOM, category and sanctioned load. Everything runs in your browser.</div>
+<div class="el-warn">The slab rates below are example numbers only. They are not a current tariff for any state. Copy the slab limits, rates, fixed charge and duty from your latest bill or your DISCOM tariff order before trusting the total.</div>
+<div class="el-row"><div><label for="el-units">Units consumed (kWh)</label><input id="el-units" type="number" step="any" min="0" value="250"></div>
+<div><label for="el-free">Free or subsidised units</label><input id="el-free" type="number" step="any" min="0" value="0"></div></div>
+<label>Slab table: units up to, then rate per unit in rupees. Leave the last limit blank for all units above.</label>
+<div id="el-slabs"></div>
+<div class="el-row"><div><label for="el-fixed">Fixed charge (rupees)</label><input id="el-fixed" type="number" step="any" min="0" value="100"></div>
+<div><label for="el-duty">Electricity duty percent</label><input id="el-duty" type="number" step="any" min="0" value="5"></div></div>
+<div class="el-grid" id="el-grid"></div>
+<div class="el-prev" id="el-breakdown"></div>
+<label>Appliance estimator: watts times hours per day times days, divided by 1000, gives units</label>
+<div class="el-row"><div><label for="el-watts">Appliance watts</label><input id="el-watts" type="number" step="any" min="0" value="1500"></div>
+<div><label for="el-hours">Hours per day</label><input id="el-hours" type="number" step="any" min="0" value="6"></div></div>
+<div class="el-row"><div><label for="el-days">Days</label><input id="el-days" type="number" step="any" min="0" value="30"></div>
+<div><label>Estimated units</label><div class="el-item"><div class="v" id="el-appliance-units">-</div></div></div></div>
+<div class="el-btns"><button id="el-use-appliance" type="button" class="sec">Use appliance units as total units</button></div>
+<div class="el-msg" id="el-msg" role="status"></div>
+</div></div><script>(function(){
+function slabBill(units,slabs){var remaining=Math.max(0,parseFloat(units)||0);
+var prev=0,total=0,rows=[];
+(slabs||[]).forEach(function(s){var limit=(s.upTo==null||s.upTo===""||!isFinite(parseFloat(s.upTo)))?Infinity:parseFloat(s.upTo);
+var rate=parseFloat(s.rate)||0;
+var width=limit===Infinity?remaining:Math.max(0,Math.min(remaining,limit-prev));
+if(width>0){rows.push({from:prev,to:limit===Infinity?null:limit,units:width,rate:rate,amount:width*rate});
+total+=width*rate;remaining-=width;}
+prev=limit===Infinity?prev:limit;});
+return{energyCharge:total,rows:rows,unbilled:remaining};}
+function totalBill(opts){opts=opts||{};
+var units=Math.max(0,parseFloat(opts.units)||0);
+var free=Math.min(units,Math.max(0,parseFloat(opts.freeUnits)||0));
+var billable=units-free;
+var slab=slabBill(billable,opts.slabs);
+var fixed=parseFloat(opts.fixedCharge)||0;
+var dutyPercent=parseFloat(opts.dutyPercent)||0;
+var duty=(slab.energyCharge+fixed)*dutyPercent/100;
+var total=slab.energyCharge+fixed+duty;
+return{units:units,freeUnits:free,billable:billable,energyCharge:slab.energyCharge,
+rows:slab.rows,fixedCharge:fixed,duty:duty,total:total,
+perUnit:units>0?total/units:0};}
+function applianceUnits(watts,hoursPerDay,days){
+return(Math.max(0,parseFloat(watts)||0)*Math.max(0,parseFloat(hoursPerDay)||0)*Math.max(0,parseFloat(days)||0))/1000;}
+function rupees(n){if(!isFinite(n))return "-";return "Rs "+(Math.round(n*100)/100).toFixed(2);}
+window.__toolboxElectricity={slabBill:slabBill,totalBill:totalBill,applianceUnits:applianceUnits,rupees:rupees};
+var unitsEl=document.getElementById("el-units"),freeEl=document.getElementById("el-free");
+var fixedEl=document.getElementById("el-fixed"),dutyEl=document.getElementById("el-duty");
+var slabsEl=document.getElementById("el-slabs"),grid=document.getElementById("el-grid");
+var breakdownEl=document.getElementById("el-breakdown"),msg=document.getElementById("el-msg");
+var wattsEl=document.getElementById("el-watts"),hoursEl=document.getElementById("el-hours"),daysEl=document.getElementById("el-days");
+var applianceEl=document.getElementById("el-appliance-units");
+var DEFAULT_SLABS=[[100,3],[200,4.5],[300,6],["",7.5]];
+DEFAULT_SLABS.forEach(function(s,i){var row=document.createElement("div");row.className="el-slab";
+row.innerHTML='<div><label>Slab '+(i+1)+' units up to</label><input class="el-upto" type="number" step="any" min="0" placeholder="Above previous"></div>'+
+'<div><label>Rate per unit (Rs)</label><input class="el-rate" type="number" step="any" min="0"></div>';
+row.querySelector(".el-upto").value=s[0];row.querySelector(".el-rate").value=s[1];
+row.querySelectorAll("input").forEach(function(el){el.addEventListener("input",render);});
+slabsEl.appendChild(row);});
+function readSlabs(){return Array.prototype.map.call(slabsEl.querySelectorAll(".el-slab"),function(row){
+return{upTo:row.querySelector(".el-upto").value,rate:row.querySelector(".el-rate").value};});}
+function card(k,v){return '<div class="el-item"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+function render(){var r=totalBill({units:unitsEl.value,freeUnits:freeEl.value,slabs:readSlabs(),
+fixedCharge:fixedEl.value,dutyPercent:dutyEl.value});
+grid.innerHTML=card("Energy charge",rupees(r.energyCharge))+card("Fixed charge",rupees(r.fixedCharge))+
+card("Duty",rupees(r.duty))+card("Estimated total",rupees(r.total))+
+card("Billable units",String(r.billable))+card("Average cost per unit",rupees(r.perUnit));
+breakdownEl.innerHTML="<table><thead><tr><th>Slab</th><th>Units</th><th>Rate</th><th>Amount</th></tr></thead><tbody>"+
+(r.rows.length?r.rows.map(function(row){return "<tr><td>"+row.from+" to "+(row.to==null?"above":row.to)+"</td><td>"+row.units+"</td><td>"+rupees(row.rate)+"</td><td>"+rupees(row.amount)+"</td></tr>";}).join(""):'<tr><td colspan="4">No billable units</td></tr>')+"</tbody></table>";
+var au=applianceUnits(wattsEl.value,hoursEl.value,daysEl.value);
+applianceEl.textContent=(Math.round(au*100)/100)+" units";
+msg.textContent="Estimate for "+r.units+" units"+(r.freeUnits>0?(" with "+r.freeUnits+" free units, so "+r.billable+" billable units"):"")+
+": energy "+rupees(r.energyCharge)+", fixed "+rupees(r.fixedCharge)+", duty "+rupees(r.duty)+", total "+rupees(r.total)+
+". Duty here is charged on energy plus fixed charge. Your DISCOM may apply duty, fuel surcharge and other charges differently, so match every input to your own bill.";}
+[unitsEl,freeEl,fixedEl,dutyEl,wattsEl,hoursEl,daysEl].forEach(function(el){el.addEventListener("input",render);});
+document.getElementById("el-use-appliance").addEventListener("click",function(e){e.currentTarget.blur();
+unitsEl.value=Math.round(applianceUnits(wattsEl.value,hoursEl.value,daysEl.value)*100)/100;render();});
+render();
+})();</script><div class="el-art"><h2>How to use the electricity bill calculator for India</h2><p>Enter the units consumed in the billing period. One unit is one kilowatt hour, written kWh on most bills. Then replace the example slab rates with the rates from your own bill. A slab is a block of units priced at one rate: for example, the first 100 units at one rate, the next 100 at a higher rate, and so on. Set each slab limit and rate, leave the last limit blank so it covers everything above, then add your fixed charge and electricity duty percent. If your state or scheme gives free or subsidised units, enter them and they are removed before slabs apply. The breakdown table shows exactly how many units fell in each slab and what they cost.</p><h2>How slab billing works</h2><p>Slab billing prices units in layers, not all at the top rate. With example rates of 3 rupees up to 100 units, 4.50 rupees up to 200, and 6 rupees up to 300, a 250 unit bill costs 300 plus 450 plus 300, which is 1050 rupees of energy charge. Crossing into a higher slab only makes the extra units costlier, not the earlier ones, in most domestic tariffs. On top of energy charge, bills usually add a fixed charge linked to sanctioned load or meter type, electricity duty as a percent, and sometimes fuel surcharge, meter rent or arrears. This calculator applies duty to energy plus fixed charge and says so in the result, because DISCOMs differ on the exact base. The appliance estimator uses one formula: watts times hours per day times days, divided by 1000. A 1500 watt air conditioner running 6 hours a day for 30 days uses about 270 units.</p><h2>Common use cases</h2><ul><li><strong>Checking a high bill.</strong> Rebuild the bill slab by slab and see whether units or rates explain the jump.</li><li><strong>Planning summer usage.</strong> Estimate air conditioner, cooler and geyser units before the month ends.</li><li><strong>Comparing free unit schemes.</strong> Enter subsidised units and see the saving at your real tariff.</li><li><strong>Rented homes.</strong> Split a shared meter bill by units when the landlord charges per unit.</li></ul><h2>Honest limits</h2><p>There is no single India electricity rate. Tariffs vary by state, DISCOM, consumer category, sanctioned load, season and time of day, and they change through tariff orders. The default slabs are example numbers only, chosen to show the method. They are not a current tariff for any state, and this page does not claim otherwise. Enter your own tariff from your bill or DISCOM for a meaningful estimate. Real bills can also include fuel adjustment, time of day charges, demand charges, late payment surcharge and arrears, none modelled here. Appliance watts are nameplate values, and inverter air conditioners and refrigerators cycle, so appliance units are estimates. Nothing is uploaded. The maths runs in your browser.</p><h2>FAQ</h2><h3>How many rupees is 1 unit of electricity?</h3><p>It depends on your state, DISCOM, category and slab. The first slab is usually cheapest and higher slabs cost more per unit. Read the per unit rates printed on your bill.</p><h3>Does crossing a slab raise the price of all units?</h3><p>In most domestic slab tariffs, no. Only units inside the higher slab pay the higher rate. Check your tariff order, because a few schemes work differently.</p><h3>How do I calculate units for an appliance?</h3><p>Multiply watts by hours used per day and days, then divide by 1000. A 100 watt fan for 10 hours a day over 30 days uses 30 units.</p><h3>Why does my estimate differ from my bill?</h3><p>Common reasons are fuel surcharge, duty applied on a different base, time of day rates, arrears, or slab rates copied from an old tariff. Compare each line of your bill with the breakdown here.</p><h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/12/gst-calculator-india-add-or-remove-gst.html">GST Calculator India</a></li><li><a href="https://tools.sreecharan.in/2026/12/emi-calculator-loan-emi-interest-and.html">EMI Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/12/fd-calculator-india-fixed-deposit.html">FD Calculator India</a></li><li><a href="https://tools.sreecharan.in/2026/12/sip-calculator-india-mutual-fund.html">SIP Calculator India</a></li></ul></div>
