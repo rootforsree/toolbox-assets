@@ -1,0 +1,57 @@
+<style>.ib{max-width:920px;margin:0 auto;padding:16px 4px;font-family:Manrope,system-ui,sans-serif;color:var(--text-primary,#f5f0e6)}.ib *{box-sizing:border-box}.ib-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}.ib-sub{font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6}.ib label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}.ib textarea,.ib input,.ib select{width:100%;min-height:44px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:16px;font-family:inherit}.ib textarea{min-height:110px;resize:vertical;line-height:1.6}.ib-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ib-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ib button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:#f97316;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.ib button.sec{background:transparent;color:#fb923c;border:1px solid #f97316}.ib-msg{margin-top:12px;font-size:14px;color:var(--text-secondary,#d6d2c6);line-height:1.6;white-space:pre-wrap;word-break:break-word}.ib-out{margin-top:16px;border:1px solid rgba(249,115,22,.5);border-radius:12px;padding:16px;font-size:18px;font-weight:700;line-height:1.6;word-break:break-word;white-space:pre-wrap}.ib-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.ib-item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.ib-item .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary,#d6d2c6)}.ib-item .v{font-size:18px;font-weight:800;margin-top:4px;word-break:break-all;line-height:1.5}.ib-warn{border:1px solid rgba(249,115,22,.7);background:rgba(249,115,22,.12);border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:14px}.ib-art{line-height:1.7;max-width:920px;margin:32px auto 0;padding:0 4px;font-family:Manrope,sans-serif;color:var(--text-primary,#f5f0e6)}.ib-art h2{font-size:1.4rem;margin:28px 0 14px}.ib-art h3{font-size:1.1rem;margin:22px 0 8px}.ib-art p,.ib-art li{color:var(--text-secondary,#d6d2c6)}.ib-art a{color:#fb923c}@media(max-width:640px){.ib-card{padding:16px}.ib-row,.ib-grid{grid-template-columns:1fr}.ib button{flex:1 1 42%}.ib-out{font-size:16px}}</style><div class="ib"><div class="ib-card">
+<div class="ib-sub">Check an IBAN before you send money with it. This tool verifies the country code, the length for that country, and the mod-97 checksum, then formats the number in groups of four. It runs on your device and sends nothing.</div>
+<label for="ib-num">IBAN</label><input id="ib-num" autocomplete="off" placeholder="For example DE89 3704 0044 0532 0130 00">
+<div class="ib-btns"><button id="ib-sample-de" type="button" class="sec">Sample Germany</button><button id="ib-sample-gb" type="button" class="sec">Sample United Kingdom</button><button id="ib-copy" type="button">Copy formatted</button><button id="ib-clear" type="button" class="sec">Clear</button></div>
+<div class="ib-out" id="ib-out" role="status">Type an IBAN above.</div>
+<div class="ib-grid" id="ib-grid"></div>
+<div class="ib-msg" id="ib-msg" role="status"></div>
+</div></div><script>(function(){
+var COUNTRIES={DE:["Germany",22],GB:["United Kingdom",22],FR:["France",27],ES:["Spain",24],IT:["Italy",27],NL:["Netherlands",18],CH:["Switzerland",21],BE:["Belgium",16],AT:["Austria",20],PL:["Poland",28],SE:["Sweden",24],NO:["Norway",15],DK:["Denmark",18],FI:["Finland",18],IE:["Ireland",22],PT:["Portugal",25],GR:["Greece",27],TR:["Turkey",26],AE:["United Arab Emirates",23],SA:["Saudi Arabia",24],PK:["Pakistan",24],QA:["Qatar",29],KW:["Kuwait",30],CZ:["Czechia",24],HU:["Hungary",28],LU:["Luxembourg",20]};
+function cleanIban(s){return String(s).replace(/[\s-]/g,"").toUpperCase();}
+function formatIban(s){var c=cleanIban(s);var parts=[];for(var i=0;i<c.length;i+=4)parts.push(c.slice(i,i+4));return parts.join(" ");}
+function mod97(s){var rearranged=s.slice(4)+s.slice(0,4);var numeric="";for(var i=0;i<rearranged.length;i++){var ch=rearranged[i];numeric+=(ch>="A"&&ch<="Z")?String(ch.charCodeAt(0)-55):ch;}
+var rem=0;for(var j=0;j<numeric.length;j+=7){rem=parseInt(String(rem)+numeric.slice(j,j+7),10)%97;}return rem;}
+function validateIban(input){var s=cleanIban(input);
+if(!s)return{error:"",valid:false};
+if(!/^[A-Z0-9]+$/.test(s))return{error:"An IBAN uses letters and digits only. Remove symbols and try again.",valid:false,formatted:formatIban(s)};
+var country=s.slice(0,2);
+if(country==="IN")return{error:"India does not use IBAN. Indian bank transfers use the account number plus the IFSC code, so there is no Indian IBAN to check.",valid:false,country:country,formatted:formatIban(s)};
+if(!COUNTRIES[country])return{error:"Country code "+country+" is not in this tool country table, so length cannot be verified here. Check the first two letters.",valid:false,country:country,formatted:formatIban(s)};
+var name=COUNTRIES[country][0],expected=COUNTRIES[country][1];
+var base={country:country,countryName:name,checkDigits:s.slice(2,4),bban:s.slice(4),formatted:formatIban(s),length:s.length,expectedLength:expected};
+if(!/^[A-Z]{2}\d{2}/.test(s)){base.error="An IBAN starts with a two letter country code followed by two check digits.";base.valid=false;return base;}
+if(s.length!==expected){base.error=name+" IBANs are "+expected+" characters long. This one has "+s.length+". A digit is likely missing or extra.";base.valid=false;return base;}
+base.valid=mod97(s)===1;base.error=base.valid?"":"The mod-97 checksum failed. A character is likely mistyped. Copy the IBAN again from the source document.";
+return base;}
+window.__toolboxIban={validateIban:validateIban,formatIban:formatIban,mod97:mod97,COUNTRIES:COUNTRIES};
+var numEl=document.getElementById("ib-num"),out=document.getElementById("ib-out"),grid=document.getElementById("ib-grid"),msg=document.getElementById("ib-msg");
+function item(k,v){return '<div class="ib-item"><div class="k">'+k+'</div><div class="v">'+v+"</div></div>";}
+function render(){var r=validateIban(numEl.value);
+if(!numEl.value.trim()){out.textContent="Type an IBAN above.";grid.innerHTML="";msg.textContent="";return;}
+out.textContent=r.valid?"Valid IBAN format. Checksum and length both pass.":r.error;
+grid.innerHTML=(r.countryName?item("Country",r.countryName+" ("+r.country+")"):"")+(r.checkDigits?item("Check digits",r.checkDigits):"")+(r.bban?item("BBAN, the account part",r.bban):"")+(r.formatted?item("Formatted",r.formatted):"");
+msg.textContent=r.valid?"Valid format does not mean the account exists, is open, or belongs to the person you expect. Confirm the IBAN with the receiver through a channel you trust before sending money.":"";}
+numEl.addEventListener("input",render);
+document.getElementById("ib-sample-de").addEventListener("click",function(e){e.currentTarget.blur();numEl.value="DE89370400440532013000";render();});
+document.getElementById("ib-sample-gb").addEventListener("click",function(e){e.currentTarget.blur();numEl.value="GB29NWBK60161331926819";render();});
+document.getElementById("ib-copy").addEventListener("click",function(e){e.currentTarget.blur();var v=formatIban(numEl.value);if(!v){msg.textContent="Nothing to copy yet.";return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){msg.textContent="Formatted IBAN copied.";},function(){msg.textContent=v;});}else{msg.textContent=v;}});
+document.getElementById("ib-clear").addEventListener("click",function(e){e.currentTarget.blur();numEl.value="";render();});
+render();
+})();</script><div class="ib-art"><h2>How to use the IBAN validator</h2>
+<p>Paste the IBAN exactly as the receiver gave it to you. Spaces are fine, and lowercase letters are fine. This tool removes the spaces, reads the two letter country code, checks the length against that country, and runs the mod-97 checksum. It then shows the country, the two check digits, the BBAN account part, and the number formatted in groups of four, which is the easiest form to read back over the phone or compare against an invoice. Try the sample buttons to see a valid German IBAN, DE89 3704 0044 0532 0130 00, and a valid British one, GB29 NWBK 6016 1331 9268 19. Change one digit and watch the checksum fail.</p>
+<h2>What an IBAN is made of</h2>
+<p>IBAN stands for International Bank Account Number. The first two letters name the country. The next two digits are check digits, computed so the whole number passes a mathematical test called mod-97. The rest is the BBAN, the domestic account details for that country, which can include a bank code, a branch code and the account number. Lengths differ by country: Germany uses 22 characters, France 27, the Netherlands 18, Norway only 15, and Kuwait 30. This tool carries a table for 26 common countries, including the United Arab Emirates, Saudi Arabia, Pakistan, Qatar and Kuwait. India does not use IBAN at all. Indian transfers use the account number plus the IFSC code, so if someone gives you an IBAN starting with IN, stop and ask them to recheck their details.</p>
+<h2>Common use cases</h2>
+<ul><li><strong>Paying an overseas invoice.</strong> Catch a mistyped digit before your bank rejects the transfer or charges a repair fee.</li>
+<li><strong>Freelancers and remote workers.</strong> Check the IBAN you put on your own invoice so clients can pay you without a failed transfer.</li>
+<li><strong>Rent, tuition and family transfers.</strong> Verify the number a landlord, university or relative sent you, then confirm it with them directly.</li>
+<li><strong>Building payment forms.</strong> Test your form validation against valid and invalid samples.</li></ul>
+<h2>Honest limits</h2>
+<p>A valid format does not mean the account exists, is open, can receive your currency, or belongs to the person you expect. This tool checks shape and checksum only, on your device. It cannot look up an account, and no public tool can. Invoice fraud works by swapping a real, valid IBAN for an attacker account, and a checksum cannot catch that. Confirm payment details with the receiver through a channel you already trust, especially when bank details change by email. Countries outside the built in table are reported as unverified rather than guessed. Nothing you type is uploaded or stored.</p>
+<h2>FAQ</h2>
+<h3>Does a valid IBAN mean the account exists?</h3><p>No. It means the country, length and checksum are correct. The account could still be closed or belong to someone else.</p>
+<h3>Why does India have no IBAN?</h3><p>India uses account number plus IFSC code for bank transfers. There is no Indian IBAN format to validate.</p>
+<h3>What does mod-97 mean?</h3><p>The IBAN is rearranged, letters become numbers, and the result divided by 97 must leave remainder 1. A single mistyped character almost always breaks it.</p>
+<h3>Is my IBAN uploaded?</h3><p>No. Validation runs in your browser and nothing is sent or stored.</p>
+<h2>Related tools</h2><ul><li><a href="https://tools.sreecharan.in/2026/05/invoice-generator-create-professional.html">Invoice Generator</a></li><li><a href="https://tools.sreecharan.in/2026/12/emi-calculator-loan-emi-interest-and.html">EMI Calculator</a></li><li><a href="https://tools.sreecharan.in/2026/12/sip-calculator-india-mutual-fund.html">SIP Calculator India</a></li><li><a href="https://tools.sreecharan.in/2026/12/gst-calculator-india-add-or-remove-gst.html">GST Calculator India</a></li></ul></div>
